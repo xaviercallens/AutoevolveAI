@@ -15,6 +15,7 @@ timeline
     v0.3.0 - Hardening : Multi-Tier Semantic Gateway : Zero-Trust Attestation Gate : 295/295 Tests : 5/5 Quality Gates
     v0.4.0 - Active Reinforcement : Online GRPO / PPO Autonomous Training : Zero-Downtime vLLM Hot-Swapping : Local RTX 2080 Loop
     v0.5.0 - Formal Singularity : Lean 4 100% Closed Proofs : Multi-Agent Swarm Consensus : Fully Autonomous Autopoietic Loop
+    v0.6.0 - H-Laya-MoE : Byte-Level H-Net (3,3)-DC 7.2x Compression : OpenLaya System-1 (<35ms) + DeepSeek DAG : 4 QLoRA MoEs (<=8GB VRAM) + StrongGravity Tri-Axial Gate
 ```
 
 ---
@@ -120,6 +121,24 @@ timeline
 
 ---
 
+### Phase 6: H-Laya-MoE — Hierarchical Byte-Level Dynamic Chunking & Tri-Axial Verified Multi-MoE Swarm (`v0.6.0` — Active 🚧)
+*Full technical specification: [`docs/specs/H_LAYA_MOE_ARCHITECTURE_SPEC.md`](docs/specs/H_LAYA_MOE_ARCHITECTURE_SPEC.md).*
+*Focus: Eliminating WAN bottlenecks and BPE tokenizer fragility via byte-level hierarchical Dynamic Chunking (`(3,3)-DC`), coupling ultra-fast System 1 latent routing (`OpenLaya <35 ms`) with System 2 DAG meta-planning (`DeepSeek Reasoning`), federated citizen QLoRA MoEs (`<= 8 GB VRAM`), lease-safe GPU T4 remote `agy` CUDA telemetry (`t4_agy_dispatcher.py`), and tri-axial formal/semantic/physical epistemic certification.*
+
+- [x] **6.1 Monorepo & Antigravity Zero-Stub Rust Infrastructure (Sprint 1.1 — `HLAYA-S1-01` ✅)**:
+  - Scaffolded `sub_projects/hivemind-hlaya-moe/` with `.agent/rules/` (`00-epistemic-zero-stub`, `01-vram-and-cloud-finops`, `02-triaxial-verification`), `.agent/workflows/` (`wf1`–`wf4`), and 3 zero-stub Rust crates (`hlaya-ast-guard`, `hlaya-nanoda-bridge`, `hivemind-chunk-rpc`, `21/21` passing `cargo test --workspace`, `20/20` forbidden tokens blocked in `<= 0.044 ms`).
+- [x] **6.2 `HiveLean-2026` Curated Dataset & Epistemic Trap Suite (Sprint 1.2 — `HLAYA-S1-02` ✅, Gemini 4 Carbon `APPROVED`)**:
+  - Implemented `python/hlaya_moe/curation.py` (`6/6` pytest, `0` ruff issues), curated `10,200`-row zstd Parquet (`hivelean_2026_v1.parquet`, SHA-256 `bbfd4d11...`, Merkle `c72757f4...`) combining `10,000` `FLT_ANTHROPIC` decoupled/pruned proofs (`<= 750` bytes, `8,000` `rw` + `6,000` `have` pruned) + `200` `NS-Epistemic-Trap-Suite` (`100` `[REJECT_SEMANTIC_DRIFT]` + `100` `[REJECT_PHYSICAL_VACUITY]`), and verified `7/7` decoupled Lean 4.33.1 theorems (`0 sorryAx`, standard axioms only).
+- [ ] **6.3 Hierarchical H-Net `(3,3)-DC` Byte-Level Encoder & Appendix F Distillation (Sprint 2)**:
+  - Zero-leakage causal Mamba-2 + `(3,3)-DC` dynamic byte-level chunking (`7.2x` target compression; `500`-sequence `Hypothesis` + `mutmut` causality gate) & modular distillation onto `Qwen2.5-Coder` / `DeepSeek` within a single `16 GB` T4 GPU (`<= 15.2 GB` peak VRAM).
+- [ ] **6.4 Dual-Process Latent Orchestration & 4 Federated Citizen MoE Pools (Sprint 3)**:
+  - System 1 `OpenLaya` (`< 35 ms` latent MCTS pruning + axiomatic filtering) coupled with System 2 `DeepSeek` DAG planner over `HiveChunkPacket` FP8/QUIC transport (`>= 80%` WAN byte reduction).
+  - 4 specialized QLoRA MoE pools (`MoE-Pool-A..D`) trained via asynchronous `DiLoCo` INT8 synchronization under `<= 7.2 GB` worker VRAM (`L_0 = 8192`).
+- [ ] **6.5 StrongGravity Tri-Axial Epistemic Gate & Serverless FinOps Benchmark (Sprint 4)**:
+  - Dual-kernel verification (Lean 4.34+ + Rust `nanoda` + `leanprover/comparator`), semantic drift recall `>= 95%`, physical vacuity detection `100%`, serverless scale-to-zero (`min_replicas = 0`), and automatic Spot GPU teardown (`0` orphans).
+
+---
+
 ## 📊 Milestone Summary
 
 | Milestone | Target Version | Primary Deliverable | Status |
@@ -130,3 +149,4 @@ timeline
 | **Local LoRA Daemon** | `v0.4.0` | Autonomous DPO / GRPO + vLLM Hot-Swap on RTX 2080 | Active 🚧 |
 | **GWAYA Voice Dual-Process** | `v0.4.5` | Air-Gapped Voice AI + Laya-LoRA Gatekeeper + Scale-to-Zero | Planned 🔮 |
 | **Singularity Proof** | `v0.5.0` | 100% Lean 4 Proof Closure + Multi-Agent Swarm | Planned 🔮 |
+| **H-Laya-MoE Swarm** | `v0.6.0` | Byte-Level H-Net `(3,3)-DC` + OpenLaya/DeepSeek + 4 QLoRA MoEs (`<=8GB`) + Tri-Axial Gate | Active 🚧 |

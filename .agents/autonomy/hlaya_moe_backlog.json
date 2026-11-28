@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "project": "hivemind-hlaya-moe",
+  "repo_root": "/home/xavkal/xdev/AutoevolveAI/sub_projects/hivemind-hlaya-moe",
+  "offload_root": "/mnt/data/xdev-cache/autoevolve_offload/hlaya_moe",
+  "spec_doc": "/home/xavkal/xdev/AutoevolveAI/docs/specs/H_LAYA_MOE_ARCHITECTURE_SPEC.md",
+  "goal_id": "GOAL-HLAYA-MOE-ARCHITECTURE",
+  "slices": [
+    {
+      "id": "HLAYA-S1-01",
+      "sprint": 1,
+      "title": "Monorepo scaffold, Antigravity rules/workflows, and 3 Rust crates (hlaya-ast-guard, hlaya-nanoda-bridge, hivemind-chunk-rpc)",
+      "status": "completed",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "AGENTS.md",
+        ".cargo/config.toml",
+        ".agent/rules/00-epistemic-zero-stub.md",
+        ".agent/rules/01-vram-and-cloud-finops.md",
+        ".agent/rules/02-triaxial-verification.md",
+        ".agent/workflows/wf1-curate-hivelean.md",
+        ".agent/workflows/wf2-distill-hnet-adapter.md",
+        ".agent/workflows/wf3-train-diloco-multimoe.md",
+        ".agent/workflows/wf4-run-triaxial-benchmark.md",
+        "Cargo.toml",
+        "crates/hlaya-ast-guard/",
+        "crates/hlaya-nanoda-bridge/",
+        "crates/hivemind-chunk-rpc/"
+      ],
+      "acceptance_criteria": [
+        "Set .cargo/config.toml build.target-dir = '/mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/cargo_target' so / disk usage stays minimal.",
+        "Use pure zero-bloat Rust stdlib (no crates.io network fetch required) so `cargo test --workspace` builds cleanly offline in seconds.",
+        "hlaya-ast-guard scans Python, Rust, and Lean 4 in <5ms, blocking sorry, admit, axiom, native_decide, unsafe, partial def, implemented_by, extern, bare pass, TODO, unimplemented!(), todo!(), NotImplementedError; includes `curateur-flt` subcommand extracting decoupled (InterfaceHeader, DependencySignatures, NaturalLanguageIntent, TacticBody) <=8192 bytes with redundant rw/have pruning.",
+        "hlaya-nanoda-bridge implements exact InterfaceStub SHA-256 comparator, standard-axiom allowlist ({propext, Quot.sound, Classical.choice}), and offline nanoda verifier CLI/JSON bridge.",
+        "hivemind-chunk-rpc implements FP8 (E4M3) + FP16 P_k binary HiveChunkPacket codec with SHA-256 integrity, bounded quantization error, and unit test proving >=80% WAN byte reduction vs token-level serialization.",
+        "`cargo test --workspace` exits 0 with >=15 unit tests and 0 compiler warnings."
+      ],
+      "completed_utc": "2026-11-28T21:48:46Z",
+      "cargo_tests_passed": 21,
+      "pytest_passed": 0,
+      "measured_kpis": "HLAYA-S1-01 verified cleanly (0 files modified). cargo test --workspace compiled all 3 stdlib-only crates offline in 5.44s with 0 compiler warnings and passed 21/21 unit tests (hivemind-chunk-rpc: 6/6 in 2.74s; hlaya-ast-guard: 10/10 in 0.01s; hlaya-nanoda-bridge: 5/5 in 0.00s). RUSTFLAGS=\"-D warnings\" cargo check --workspace --all-targets --offline completed in 1.54s with 0 warnings. .cargo/config.toml sets build.target-dir=\"/mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/cargo_target\" and net.offline=true; no local target/ directory exists in hivemind-hlaya-moe. All 3 Crate Cargo.toml files declare empty [dependencies] and Cargo.lock contains only the 3 workspace packages. hlaya-ast-guard enforces <5ms scan budget (test_scanner_completes_under_5ms_budget passes; full 10-test suite in 0.01s), blocks all 13+ forbidden tokens/constructs across Python/Rust/Lean 4, and provides curateur-flt extracting (InterfaceHeader, DependencySignatures, NaturalLanguageIntent, TacticBody) <=8192 bytes with redundant rw/have pruning. hlaya-nanoda-bridge provides InterfaceStub SHA-256 comparator, {propext, Quot.sound, Classical.choice} allowlist, and offline nanoda CLI/verify-json bridge. hivemind-chunk-rpc provides FP8 (E4M3FN) + FP16 P_k HiveChunkPacket codec with SHA-256 integrity, bounded quantization error (max_rel_error_normal<=0.0625, nrmse<0.04, cosine_similarity>0.999), and >=80% WAN byte reduction at spec scale (L^0=8192, K=1130, D^2=3584). python/tests absent (Rust-only Slice 1), so pytest/ruff skipped per condition.",
+      "carbon_audit": null
+    },
+    {
+      "id": "HLAYA-S1-02",
+      "sprint": 1,
+      "title": "Python package, HiveLean-2026 Parquet curation (10k FLT + 200 NS-Epistemic-Trap-Suite) & Lean 4 interface/proof scaffold",
+      "status": "completed",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/pyproject.toml",
+        "python/hlaya_moe/__init__.py",
+        "python/hlaya_moe/curation.py",
+        "python/tests/test_curation.py",
+        "lean/lakefile.toml",
+        "lean/lean-toolchain",
+        "lean/HiveLeanInterfaces/Basic.lean",
+        "lean/HiveLeanProofs/BasicProofs.lean"
+      ],
+      "acceptance_criteria": [
+        "python/hlaya_moe/curation.py implements canonical HiveLeanRecord (UUIDv7 record_id, sha256_digest, source_corpus, raw_utf8_bytes, interface_stub_lean, target_proof_or_verdict, physical_bounds_json) written via pyarrow to /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/datasets/hivelean_2026_v1.parquet with a SHA-256 manifest JSON.",
+        "Generates 10,000 validated decoupled FLT-format pairs (<=8192 bytes each, 0 stubs) plus 200 NS-Epistemic-Trap-Suite negative pairs (100 Type I [REJECT_SEMANTIC_DRIFT] e.g. m+4->m+5 & postulated PhysicalFields; 100 Type II [REJECT_PHYSICAL_VACUITY] residual forcing f:=PDE(u) & sub-nanometer <0.7nm / >1e25 Filter.atTop).",
+        "Invokes compiled Rust hlaya-ast-guard binary to verify 100% forbidden-token rejection in <5ms and 0 violations on all generated positive records and repo source files.",
+        "Lean 4 scaffold separates HiveLeanInterfaces/ from HiveLeanProofs/ with 0 sorry and 0 custom axioms (verified via `lean` / `lake` if available without pulling Mathlib over network).",
+        "`pytest python/tests/test_curation.py` and `ruff check python/` exit 0."
+      ],
+      "completed_utc": "2026-11-28T22:05:28Z",
+      "cargo_tests_passed": 21,
+      "pytest_passed": 6,
+      "measured_kpis": "cargo test --workspace: 21 passed, 0 failed (hivemind-chunk-rpc=6, hlaya-ast-guard=10, hlaya-nanoda-bridge=5); pytest python/tests (-q and test_curation.py): 6 passed, 0 skipped, 0 failed; ruff check python & python/: 0 issues; Parquet /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/datasets/hivelean_2026_v1.parquet: 10200 rows (958224 bytes, zstd), 10000 FLT_ANTHROPIC POSITIVE_PROOF (raw_utf8_bytes min=187, max=750, avg=274.7 <= 8192; pruned_rw_total=8000, pruned_have_total=6000) + 200 NS_OPENAI_TRAP (100 [REJECT_SEMANTIC_DRIFT]: 34 sobolev_regularity_upgrade m+4->m+5, 33 holder_exponent_strengthening, 33 postulated_physical_fields PhysicalFields; 100 [REJECT_PHYSICAL_VACUITY]: 50 tautological_residual_forcing f:=PDE(u), 25 sub_nanometer_continuum_breakdown <0.7nm Filter.atTop, 25 unphysical_asymptotic_constant >1e25 Filter.atTop); manifest parquet_sha256=bbfd4d11bd2ceefbfe9e868f18572147fabd21c9bb2d434c8559148404459790 and record_merkle_sha256=c72757f4eaee82ce96ef1a4597b4bca813175dcf7d6ca34ed7618f07c3c22d59 verified; hlaya-ast-guard release binary: 20/20 (100%) forbidden tokens rejected in max 0.044 ms (lean=0.043ms, rust=0.013ms, python=0.044ms < 5ms budget; 0.049ms in manifest), 0 violations across all 10000 positive records (52.808ms) and 23 repo source files (25.258ms) and interface immutability check (0.166ms); Lean 4 offline lake build (Lean 4.33.1, 5 jobs): exit 0, 7/7 theorems in HiveLeanProofs.BasicProofs verified with 0 sorryAx and 0 custom axioms (only [propext, Quot.sound] on flt_energy_monotone).",
+      "carbon_audit": {
+        "gaps": [],
+        "guidance_for_next_sprint": "Proceed to Sprint 2 (PyTorch H-Net (3,3)-DC dynamic chunking architecture and Appendix F distillation). Ensure: (1) strict adherence to the <= 8 GB peak VRAM ceiling and bitwise CUDA determinism invariants across forward/backward passes; (2) zero-copy/streamed ingestion of hivelean_2026_v1.parquet from /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/datasets/ verified against parquet_sha256=bbfd4d11bd2ceefbfe9e868f18572147fabd21c9bb2d434c8559148404459790, storing all checkpoints and artifacts under the offload path; (3) explicit routing/loss separation between POSITIVE_PROOF records and the 200 NS_OPENAI_TRAP ([REJECT_SEMANTIC_DRIFT] and [REJECT_PHYSICAL_VACUITY]) epistemic traps; and (4) continued zero-stub enforcement via hlaya-ast-guard, ruff, and pytest, while keeping author summary version/latency figures strictly synchronized with empirical runner logs.",
+        "sprint_audited": 1,
+        "verdict": "APPROVED",
+        "verified_kpis": [
+          "Rust workspace test suite: 21/21 cargo tests passed (hivemind-chunk-rpc=6, hlaya-ast-guard=10, hlaya-nanoda-bridge=5)",
+          "AST guard latency & completeness: 20/20 (100%) forbidden tokens rejected in max 0.044 ms (< 5 ms budget); 0 violations across 23 repo source files and all 10,000 positive records; interface immutability check passed in 0.166 ms",
+          "Python curation suite & lint: 6/6 pytest tests passed (0 skipped, 0 failed) and ruff check clean (0 issues)",
+          "HiveLean-2026 Parquet dataset curation: 10,200 total rows (958,224 bytes zstd) with RFC 9562 UUIDv7, SHA-256 manifest (bbfd4d11...) and Merkle root (c72757f4...) verified under offload path /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/datasets/hivelean_2026_v1.parquet",
+          "Positive FLT proof pruning & bounds: 10,000 FLT_ANTHROPIC POSITIVE_PROOF records <= 8,192 UTF-8 bytes (min=187, max=750, avg=274.7) with 8,000 redundant rw and 6,000 unused have steps pruned and 0 stubs",
+          "NS-Epistemic-Trap-Suite coverage: 200 negative pairs balanced across 100 Type I [REJECT_SEMANTIC_DRIFT] (34 Sobolev m+4->m+5, 33 Holder strengthening, 33 postulated PhysicalFields) and 100 Type II [REJECT_PHYSICAL_VACUITY] (50 f:=PDE(u) residual forcing, 25 <0.7nm sub-nanometer, 25 >1e25 asymptotic constants)",
+          "Decoupled Lean 4 kernel verification: offline lake build exit 0 with 7/7 theorems in HiveLeanProofs.BasicProofs verified, 0 sorryAx, and 0 custom postulates (only standard propext and Quot.sound)",
+          "Guardrail & FinOps hygiene: finops_clean=true, offload_hygiene_ok=true, zero_stub_clean=true"
+        ]
+      }
+    },
+    {
+      "id": "HLAYA-S2-01",
+      "sprint": 2,
+      "title": "PyTorch H-Net (3,3)-DC byte-level two-stage dynamic chunking & 500-sequence Hypothesis causality proof",
+      "status": "pending",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/hlaya_moe/hnet/__init__.py",
+        "python/hlaya_moe/hnet/dynamic_chunking.py",
+        "python/hlaya_moe/hnet/blocks.py",
+        "python/hlaya_moe/hnet/model.py",
+        "python/tests/test_hnet_causality.py"
+      ],
+      "acceptance_criteria": [
+        "Implements exact causal CosineBoundaryRouter (fp32 cosine norm, p_1=1.0, b_t=1[p_t>=0.5]), DirectDownsampler + trainable PadExpand (D^s->D^{s+1}), CausalEMASmoother (z_bar_k = P_k*z_hat_k + (1-P_k)*z_bar_{k-1}), STEUpsampler (c_ste = c + (1-c).detach()), mandatory RMSNorm balance + near-zero W_res (std=1e-3), and RatioLoss (alpha=0.03).",
+        "Implements CausalMamba2Block, SlidingWindowAttention (T1M4/M4T1), and HNetTwoStageDC supporting full spec dimensions (D0=1024, D1=1536, D2=3584) and compact test dimensions with muP stage LR groups (2.0x / 1.5x / 1.0x).",
+        "python/tests/test_hnet_causality.py verifies ZERO causal leakage (prefix invariance & zero Jacobian d(out_t)/d(in_{t'}) for t'>t) across 500 random Hypothesis sequences, STE non-zero gradient flow into W_q/W_k, and Lean 4 byte-stream compression ratio stabilized in [6.5, 8.0] bytes/chunk under RatioLoss.",
+        "`pytest python/tests/test_hnet_causality.py` and `ruff check python/` exit 0; hlaya-ast-guard 0 violations."
+      ]
+    },
+    {
+      "id": "HLAYA-S2-02",
+      "sprint": 2,
+      "title": "H-Net Appendix F 16 GB VRAM modular distillation & mcp-vram-telemetry cryptographic profiler",
+      "status": "pending",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/hlaya_moe/distill/__init__.py",
+        "python/hlaya_moe/distill/appendix_f.py",
+        "python/hlaya_moe/telemetry.py",
+        "python/tests/test_distill_and_telemetry.py"
+      ],
+      "acceptance_criteria": [
+        "Implements Appendix F modular distillation pipeline: frozen quantized backbone adapter interface (NF4 7B memory budget ~3.8 GB), Stage 2A warmup (L_BCE boundary alignment + 0.02*L_MSE causally 1-step shifted hidden alignment avoiding tokenization bias), and Stage 2B end-to-end release (L_AR + 0.03*(L_ratio^0 + L_ratio^1)).",
+        "Implements python/hlaya_moe/telemetry.py (`python -m hlaya_moe.telemetry`) with memory/VRAM budget modeling & CUDA/RSS profiling, cryptographic SHA-256 receipt logging, and hard fail-closed enforcement (>7.5 GiB worker ceiling, >15.2 GiB 16GB-GPU distillation ceiling).",
+        "`pytest python/tests/test_distill_and_telemetry.py` verifies Stage 2A->2B loss descent on Lean 4 byte batches, exact <=15.2 GiB distill peak accounting, and tamper-evident SHA-256 telemetry receipts."
+      ]
+    },
+    {
+      "id": "HLAYA-S3-01",
+      "sprint": 3,
+      "title": "System 1 OpenLaya (<35ms laminar/bifurcation MCTS router) & System 2 DeepSeek typed JSON DAG planner",
+      "status": "pending",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/hlaya_moe/orchestrator/__init__.py",
+        "python/hlaya_moe/orchestrator/openlaya.py",
+        "python/hlaya_moe/orchestrator/deepseek_dag.py",
+        "python/hlaya_moe/orchestrator/latent_mcts.py",
+        "python/tests/test_orchestrator_openlaya.py"
+      ],
+      "acceptance_criteria": [
+        "OpenLaya non-autoregressive System 1 router executes in <35ms (verified p99 benchmark on CPU), routing high-confidence laminar macro-chunks (p_t^(1) > 0.85) to a single expert and triggering bifurcation Deep Think (0.50 <= p_t^(1) <= 0.68) with N^1: 3 -> 2 and K=3..4 latent MCTS branches.",
+        "DeepSeekDAGPlanner emits acyclic typed JSON DAGs where every node carries an immutable Lean 4 InterfaceStub + SHA-256 digest and topological scheduling order.",
+        "LatentMCTSEngine expands and prunes macro-chunk branches using PUCT scores and StrongGravity verifier rewards without decoding raw tokens until final acceptance.",
+        "`pytest python/tests/test_orchestrator_openlaya.py` and `ruff check python/` exit 0."
+      ]
+    },
+    {
+      "id": "HLAYA-S3-02",
+      "sprint": 3,
+      "title": "4 federated QLoRA MoE pools (<=6.88 GB / 8 GB VRAM), HiveChunkPacket bridge & DiLoCo INT8 outer loop",
+      "status": "pending",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/hlaya_moe/moe_pools/__init__.py",
+        "python/hlaya_moe/moe_pools/qlora_pools.py",
+        "python/hlaya_moe/moe_pools/diloco.py",
+        "python/hlaya_moe/moe_pools/chunk_rpc_bridge.py",
+        "python/tests/test_worker_vram_ceiling.py"
+      ],
+      "acceptance_criteria": [
+        "Implements MoE-Pool-A (Formal Architect), MoE-Pool-B (Tactician & Rust Solver), MoE-Pool-C (Semantic Back-Translator), and MoE-Pool-D (Physical & Numerical Falsifier) with QLoRA adapters (r=32, alpha=64) and dynamic adapter hot-swapping.",
+        "Certifies exact 8 GB consumer GPU memory budget breakdown (3.75 GB NF4 7B + 0.58 GB H-Net + 0.45 GB OpenLaya/4 experts + 1.15 GB Mamba-2/7.2x KV-cache + 0.95 GB RPC/CUDA = 6.88 GB <= 7.2 GB <= 7.5 GiB hard cap at L^0=8192).",
+        "Implements DiLoCo-QLoRA trainer with configurable inner steps (spec H=500) + INT8 symmetric pseudo-gradient quantization + Nesterov outer momentum (mu=0.9, lr_outer=0.7) + SHA-256 BOINC-compatible compute receipts.",
+        "Integrates Rust hivemind-chunk-rpc binary codec proving >=80% WAN byte reduction vs token-level routing in `pytest python/tests/test_worker_vram_ceiling.py`."
+      ]
+    },
+    {
+      "id": "HLAYA-S4-01",
+      "sprint": 4,
+      "title": "StrongGravity Tri-Axial Gate (hlaya-ast-guard + nanoda/comparator + MoE-Pool-C drift + MoE-Pool-D vacuity)",
+      "status": "pending",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/hlaya_moe/audit/__init__.py",
+        "python/hlaya_moe/audit/semantic_backtranslator.py",
+        "python/hlaya_moe/audit/physical_falsifier.py",
+        "python/hlaya_moe/audit/stronggravity_gate.py",
+        "python/tests/test_stronggravity_gate.py"
+      ],
+      "acceptance_criteria": [
+        "Gate 1 chains compiled Rust hlaya-ast-guard (<5ms) + hlaya-nanoda-bridge (InterfaceStub SHA-256 equality + standard-axiom allowlist + offline nanoda verification).",
+        "Gate 2 (MoE-Pool-C SemanticBackTranslator) strips comments/source prompt, extracts hypothesis graph H_lean vs H_source, and flags silent regularity strengthening (m+4->m+5), altered Holder exponents, and postulated structures with >=95% recall on the 100 Type I traps in hivelean_2026_v1.parquet.",
+        "Gate 3 (MoE-Pool-D PhysicalFalsifier) flags 100% of tautological residual forcing definitions (f := PDE(u)) and non-constructive Filter.atTop / sub-nanometer (<0.7nm) or >1e25 constant regimes on the 100 Type II traps in hivelean_2026_v1.parquet.",
+        "`pytest python/tests/test_stronggravity_gate.py` and `ruff check python/` exit 0."
+      ]
+    },
+    {
+      "id": "HLAYA-S4-02",
+      "sprint": 4,
+      "title": "End-to-end Tri-Axial Benchmark (wf4), Scale-to-Zero FinOps (min_replicas=0, 0 orphan GPUs) & Final Carbon Audit",
+      "status": "pending",
+      "tier_author": "neon",
+      "tier_verify": "hydrogen_xhigh",
+      "target_paths": [
+        "python/hlaya_moe/benchmark.py",
+        "python/hlaya_moe/finops.py",
+        "deploy/cloud_run_coordinator.yaml",
+        "python/tests/test_triaxial_benchmark_e2e.py"
+      ],
+      "acceptance_criteria": [
+        "Implements end-to-end tri-axial benchmark harness evaluating unseen FLT decoupled theorems + full 200-case NS-Epistemic-Trap-Suite through H-Net -> OpenLaya/DeepSeek -> 4 MoE pools -> StrongGravity Gate, emitting a SHA-256 attested benchmark JSON receipt under /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/benchmarks/.",
+        "Implements FinOps & Spot teardown verifier plus deploy/cloud_run_coordinator.yaml asserting min_replicas == 0 and 0 orphan Spot GPU instances after benchmark teardown.",
+        "Final acceptance KPIs empirically verified: 100% formal Gate 1 soundness (0 sorry, 0 non-standard axioms), >=95% Type I semantic drift recall, 100% Type II physical vacuity detection, <=7.2 GB worker VRAM, <35ms OpenLaya S1 latency, >=80% WAN reduction, 0 orphan GPUs, min_replicas=0.",
+        "Full repo gate passes: `cargo test --workspace`, `pytest python/tests/`, `ruff check python/`, and `hlaya-ast-guard` 0 violations across entire monorepo."
+      ]
+    }
+  ]
+}

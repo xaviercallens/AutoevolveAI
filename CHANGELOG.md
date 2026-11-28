@@ -2,6 +2,19 @@
 
 All notable changes to AutoevolveAI / SuperGravity are documented here.
 
+## [14.15.0] — H-Laya-MoE Architecture, Gemini 4 Tiered Autonomy & Lease-Safe GPU T4 AGY Dispatch (2026-11-28)
+
+- **H-Laya-MoE Architecture & Sprint 1.1 Rust Workspace (`sub_projects/hivemind-hlaya-moe/`, `docs/specs/H_LAYA_MOE_ARCHITECTURE_SPEC.md`, `ROADMAP.md` Phase 6):**
+  - Added canonical H-Laya-MoE specification covering byte-level H-Net `(3,3)-DC` (`7.2x` compression), dual-process `OpenLaya` (`<35ms`) + `DeepSeek` DAG latent orchestration, 4 federated citizen QLoRA MoE pools (`<= 8 GB VRAM`, `DiLoCo` INT8), and the StrongGravity Tri-Axial Epistemic Gate.
+  - Shipped **complete Gemini 4 Carbon-`APPROVED` Sprint 1 (`HLAYA-S1-01` + `HLAYA-S1-02`)**: zero-stub Rust workspace (`hlaya-ast-guard`, `hlaya-nanoda-bridge`, `hivemind-chunk-rpc`, `21/21` Cargo tests, `20/20` forbidden tokens blocked in `<= 0.044 ms`), `python/hlaya_moe/curation.py` (`6/6` pytest, `0` ruff issues) curating `10,200`-row SHA-256/Merkle verified `hivelean_2026_v1.parquet` (`10,000` pruned FLT proofs + `200` `NS-Epistemic-Trap-Suite` cases), and decoupled Lean 4.33.1 (`HiveLeanInterfaces`/`HiveLeanProofs`, `7/7` kernel-verified theorems, `0 sorryAx`).
+- **Gemini 4 Tiered Intelligence Routing & Autonomous Convergence Workflows (`.agents/workflows/`, `.agents/skills/`):**
+  - Added `model_tier_router.py` routing cleanly across **Gemini 4 Carbon (High)**, **Gemini 4 Neon (XHigh)**, **Gemini 4 Hydrogen (XHigh/High)**, and **Gemini 3.5 Flash Lite**, excluding deprecated pre-2026-11-30 models.
+  - Added tiered `run_workflow` pipelines (`hlaya_moe_sprint_loop_workflow.py`, `goal_loop_workflow.py`, `noel_improvement_workflow.py`, `neuro_controller_workflow.py`, `daily_roadmap_paper_workflow.py`) and 5 workspace skills (`gemini4-tier-router`, `autonomous-cron-orchestrator`, `goal-driven-autonomy-loop` with `goal_manager.py`, `hivemind-autonomous-workflows`, `hlaya-moe-sprint-loop`).
+  - Added durable autonomy manifest `.agents/autonomy/goals.json` and 8-slice H-Laya-MoE backlog `.agents/autonomy/hlaya_moe_backlog.json`.
+- **Lease-Safe Remote GPU T4 `agy` Session Dispatcher (`.agents/workflows/t4_agy_dispatcher.py`):**
+  - Coordinates remote NVIDIA Tesla T4 (`15,360 MiB` VRAM, `socreateai-agora-hermes-node1`, `us-east4-b`) `agy` CLI sessions strictly through `scripts/shared_gpu_lease/gpu_lease.py` with live VRAM/lease probing, non-preemptive fallback, and automatic lease release on exit.
+  - Wired into `hlaya_moe_sprint_loop_workflow.py` Phase 3B for Sprints 2–4 CUDA VRAM verification (`<= 15.2 GB` distillation / `<= 7.2 GB` worker QLoRA) and covered by deterministic unit tests (`tests/test_gemini4_autonomy_and_t4_dispatcher.py`).
+
 ## [Unreleased] — JAX ensemble MCMC for the DESI DR2 BAO fit
 
 - `scripts/desi_dr2_bao/mcmc_jax.py`: 2048-walker affine-invariant stretch-move sampler under `lax.scan`, same likelihood

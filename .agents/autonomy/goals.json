@@ -1,0 +1,408 @@
+{
+  "schema_version": "2.0.0",
+  "updated_utc": "2026-11-28T22:08:31Z",
+  "autonomy_root": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy",
+  "model_tier_policy": {
+    "carbon": {
+      "slug": "gemini-4-carbon-high",
+      "fallback_slug": "gemini-4-carbon-medium",
+      "role": "Tier 1 Maximum-Depth Frontier: mathematical/WSP synthesis, architectural roadmap design, hard failure escalation, and evidence-based goal convergence audits."
+    },
+    "neon": {
+      "slug": "gemini-4-neon-xhigh",
+      "workflow_alias": "inherit",
+      "role": "Tier 2 Production Frontier (between Carbon & Hydrogen): complex cleanroom engineering, multi-file NeuroController/JEPA authoring, triage, and attempt-1 verification repair."
+    },
+    "hydrogen_xhigh": {
+      "slug": "gemini-4-hydrogen-xhigh",
+      "workflow_alias": "pro",
+      "role": "Tier 3A High-Velocity Deep Execution: well-scoped Noel-at-Scale authoring and independent test/coverage/compliance verification."
+    },
+    "hydrogen_high": {
+      "slug": "gemini-4-hydrogen-high",
+      "workflow_alias": "flash",
+      "role": "Tier 3B High-Velocity Ops: PR commit/push/creation, backlog/plan artifact sync, PR gatekeeper merge passes, and targeted paper section scouting."
+    },
+    "flash_lite": {
+      "slug": "gemini-3.5-flash-lite",
+      "workflow_alias": "flash_lite",
+      "role": "Tier 0 Mechanical Fan-Out: parallel read-only git/backlog scouts, cross-workflow file-collision guards, and deterministic static security scanner execution."
+    },
+    "escalation_ladder": [
+      "flash_lite",
+      "hydrogen_high",
+      "hydrogen_xhigh",
+      "neon",
+      "carbon"
+    ]
+  },
+  "global_invariants": [
+    "ZERO T4 SSH: never connect to socreateai-agora-hermes-node1.",
+    "ZERO inference calls to hivemind/coder (/v1/chat/completions).",
+    "Always prefix gh, git push, and pr_gatekeeper.py with env -u GITHUB_TOKEN -u GH_TOKEN.",
+    "NEVER bypass PRSecurityScanner (CB-01..04), OwnerOrderGuardrail, or ZeroStubAudit.",
+    "NEVER touch root ROADMAP.md in HiveMind or re-evaluate locked .lock.json holdout vaults.",
+    "Non-Monetary AGPL-3.0 Charter (0.00 EUR / 0.00 USD) and Amadeus Personal-PC Compliance Rule."
+  ],
+  "goals": [
+    {
+      "id": "GOAL-HIVEMIND-PR-VELOCITY",
+      "title": "Land verified owner PRs on xaviercallens/HiveMind with zero security regressions",
+      "status": "active",
+      "priority": 1,
+      "owner_cron": "pr-gatekeeper-30m",
+      "default_tier": "hydrogen_high",
+      "escalation_tier": "carbon",
+      "stall_count": 12,
+      "max_stall_before_carbon": 2,
+      "exit_criteria": [
+        "All verified owner PRs (#1085, #1086, #1087, #1088, #1089 and subsequent workflow PRs) reach MERGED on xaviercallens/HiveMind main via pr_gatekeeper.py --merge.",
+        "0 PRSecurityScanner critical/high/medium findings and 0 OwnerOrderGuardrail violations.",
+        "GitHub Actions Swarm CI runner timeout friction diagnosed and mitigated if PRs stall >2 cycles."
+      ],
+      "evidence": {
+        "open_workflow_prs": [
+          1085,
+          1086,
+          1087,
+          1088,
+          1089,
+          1090,
+          1091,
+          1092
+        ],
+        "gatekeeper_worktree": "/home/xavkal/xdev/AutoevolveAI/sub_projects/hivemind/worktrees/pr-gatekeeper",
+        "latest_gatekeeper_receipt": "e4602b11b717536fbc7609c5382979dc1f42d2edcdb4f6e3c6c6325db295ed94",
+        "accepted_awaiting_ci": [
+          1085,
+          1086,
+          1087,
+          1088,
+          1089,
+          1090,
+          1091,
+          1092
+        ],
+        "audit_utc": "2026-11-28T21:00:31Z",
+        "pr_audit_matrix": {
+          "1085": {
+            "head": "a2c305b80057821a2860f8c283b990af2eb66bdf",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 24s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261127T200229Z.json, receipt 7475fb83, 40 passed)",
+            "swarm_ci_root_cause": "Canary rerun 46060470241 (job 141067612528) terminal CANCELLED at 2026-11-28T18:28:19Z in 25m17s (steps 1-7 45s; step 8 pytest+cov killed at 24m27s by timeout-minutes:25)",
+            "overlap_group": "disjoint"
+          },
+          "1086": {
+            "head": "1bc51dd91d5fd9ab5e7441bf30c4223d5434785a",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 20s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T122602Z.json, receipt 072ba765, 40 passed)",
+            "swarm_ci_root_cause": "Push 46122569918 (25m15s) & PR 46122574110 (25m16s) both CANCELLED at timeout-minutes:25",
+            "overlap_group": "disjoint"
+          },
+          "1087": {
+            "head": "227ee2e87b311021e0c67823c698b07f6fb61fe1",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 19s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T131137Z.json, receipt 0412b99a, 40 passed)",
+            "swarm_ci_root_cause": "Push 46145944186 (25m16s) & PR 46145948229 (25m16s) both CANCELLED at timeout-minutes:25",
+            "overlap_group": "disjoint"
+          },
+          "1088": {
+            "head": "850404811d798bbbd9734537b3af835d8f87444c",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 27s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T131137Z.json, receipt 0412b99a, 40 passed)",
+            "swarm_ci_root_cause": "Push 46146705333 (25m16s) & PR 46146722179 (25m15s) both CANCELLED at timeout-minutes:25",
+            "overlap_group": "neuro_docs_serial_1"
+          },
+          "1089": {
+            "head": "1d5fc0c4bd1de1cfe4a1898c5064c6d0d0298d8f",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 23s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T160235Z.json, receipt 23f7f26a, 40 passed)",
+            "swarm_ci_root_cause": "Push 46152283618 SUCCEEDED in 21m11s, then duplicate PR 46152288418 CANCELLED at 25m15s and overwrote required status check",
+            "overlap_group": "neuro_docs_serial_2"
+          },
+          "1090": {
+            "head": "0c7221a36d6a5d9e02664b99823425de31baddd4",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 23s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T181723Z.json, receipt 5a675220, 41 passed)",
+            "swarm_ci_root_cause": "PR 46172993915 SUCCEEDED in 20m48s, then duplicate push 46172976497 CANCELLED at 25m17s and overwrote required status check",
+            "overlap_group": "neuro_docs_serial_3"
+          },
+          "1091": {
+            "head": "06287c260bbeb15ea0fa4380102eb956a99dc425",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 20s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T184723Z.json, receipt 3da82954, 43 passed)",
+            "swarm_ci_root_cause": "Push 46176678401 (25m15s) & PR 46176700267 (25m17s) both CANCELLED at timeout-minutes:25",
+            "overlap_group": "disjoint"
+          },
+          "1092": {
+            "head": "6ce84838523a0a5b06dd23287ec375294736de6c",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "BLOCKED",
+            "owner_guardrail": "PASS (OWN-00, callensxavier@gmail.com)",
+            "pr_security_scanner": "PASS (0C/0H/0M, CI SUCCESS 21s)",
+            "gwaya_zero_stub": "PASS",
+            "gatekeeper_local": "ACCEPT (run_20261128T194722Z.json, receipt 310a10aa, 40 passed)",
+            "swarm_ci_root_cause": "PR 46182935854 SUCCEEDED in 20m23s, then duplicate push 46182930090 CANCELLED at 25m15s and overwrote required status check",
+            "overlap_group": "disjoint"
+          }
+        },
+        "swarm_ci_diagnosis": {
+          "root_cause": "Deterministic timeout-minutes:25 exhaustion on serial 1-worker coverage+pytest over 667 test files (~20.4m-25.5m) compounded by duplicate push+pull_request triggers on feat/** overwriting faster passing runs (#1089 21m11s, #1090 20m48s, #1092 20m23s all PASSED one trigger before the twin trigger timed out and overwrote the required check)",
+          "hanging_tests_found": false,
+          "gh_auth_workflow_scope": true,
+          "branch_protection": "enforce_admins=true, required_pull_request_reviews enabled (count=0, PR required), strict=false, required_checks=['5-Layer PR Security Scanner...', 'Verify 4 Core Pillars...']",
+          "governance_catch22": "Automated push to main is blocked by enforce_admins=true + required_pull_request_reviews, while PR-based edits to .github/workflows/ci_swarm_tests.yml are blocked by trusted base pr_security_gate.yml omitting author_email (CB-04 + OwnerOrderGuardrail CRITICAL). Agent halted without modifying branch protection or bypassing controls.",
+          "parallel_coverage_audit_finding": "Bare `coverage run --parallel-mode -m pytest -n auto` would fail the >=95% gate because xdist execnet workers are not instrumented without pytest-cov/COVERAGE_PROCESS_START; verified staged patch installs pytest-xdist and uses native pytest-cov (`pytest -n auto --dist loadscope --cov=src/hivemind --cov-config=pyproject.toml --cov-report=xml:artifacts/coverage.xml --cov-report=json:artifacts/coverage.json --cov-fail-under=95`), which activates DistMaster/DistWorker parallel mode + combine() automatically."
+        },
+        "canary_rerun": {
+          "pr": 1085,
+          "run_id": 46060470241,
+          "job_id": 141067612528,
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-11-28T18:03:02Z",
+          "completed_at": "2026-11-28T18:28:19Z",
+          "elapsed": "25m17s",
+          "failed_step": "Run Unit & Integration Verification Suite with >=95% Coverage Gate (cancelled at 24m27s)",
+          "url": "https://github.com/xaviercallens/HiveMind/actions/runs/46060470241"
+        },
+        "unblock_plan": [
+          "1. Owner lands verified staged patch /home/xavkal/xdev/AutoevolveAI/.agents/autonomy/patches/hivemind_ci_swarm_tests_unblock.patch (sha256 cd0146006e09f4e024452ce6550f68fe416a16f9f4e73cdc190d7afcf618225a) on main via temporary enforce_admins toggle (DELETE -> push -> POST enforce_admins): raises timeout-minutes 25->45, adds pytest-xdist with native pytest-cov (--cov=src/hivemind --cov-config=pyproject.toml --cov-fail-under=95 --dist loadscope), sets cancel-in-progress conditional on non-main, and restricts on.push.branches to [main].",
+          "2. Rebase PR #1085 alone onto new origin/main locally with git author email callensxavier@gmail.com (never GitHub update-branch noreply) to verify single-run sub-10m green Swarm CI.",
+          "3. Drain file-disjoint PRs (#1085, #1086, #1087, #1091, #1092) via env -u GITHUB_TOKEN -u GH_TOKEN HIVEMIND_PY=/home/xavkal/xdev/AutoevolveAI/sub_projects/hivemind/HiveMind/.venv/bin/python PYTHONPATH=src /home/xavkal/xdev/AutoevolveAI/sub_projects/hivemind/HiveMind/.venv/bin/python scripts/pr_gatekeeper.py --merge (avoid uv run in pr-gatekeeper worktree which creates a 5.6 GiB venv on /), then serially rebase+merge NeuroController doc-chain #1088 -> #1089 -> #1090."
+        ],
+        "nightly_cron_status": "HEALTHY (3 entries installed: memory_sync, dream, retrain)",
+        "disk_headroom": {
+          "root_avail_mib": 5827,
+          "data_avail_gib": 484
+        },
+        "autoevolve_open_prs": 0,
+        "staged_workflow_patch": {
+          "path": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/patches/hivemind_ci_swarm_tests_unblock.patch",
+          "sha256": "cd0146006e09f4e024452ce6550f68fe416a16f9f4e73cdc190d7afcf618225a",
+          "base_main_sha": "f7407aa0",
+          "git_apply_check": "PASS",
+          "yaml_valid": true,
+          "required_job_name_preserved": true,
+          "scanner_findings": 0,
+          "sanctioned_owner_land_commands": [
+            "cd /home/xavkal/xdev/AutoevolveAI/sub_projects/hivemind/worktrees/pr-gatekeeper && env -u GITHUB_TOKEN -u GH_TOKEN git fetch origin main && git reset --hard origin/main",
+            "git apply /home/xavkal/xdev/AutoevolveAI/.agents/autonomy/patches/hivemind_ci_swarm_tests_unblock.patch && git add .github/workflows/ci_swarm_tests.yml && git commit -m 'ci(swarm): raise timeout to 45m, parallelize pytest-xdist+pytest-cov, restrict push to main'",
+            "env -u GITHUB_TOKEN -u GH_TOKEN gh api -X DELETE repos/xaviercallens/HiveMind/branches/main/protection/enforce_admins",
+            "env -u GITHUB_TOKEN -u GH_TOKEN git push origin HEAD:main",
+            "env -u GITHUB_TOKEN -u GH_TOKEN gh api -X POST repos/xaviercallens/HiveMind/branches/main/protection/enforce_admins",
+            "Rebase PR #1085 locally onto new origin/main with owner email callensxavier@gmail.com (avoid GitHub update-branch noreply commit), verify green sub-10m Swarm CI, then drain disjoint #1085/#1086/#1087/#1091/#1092 and serial #1088->#1089->#1090 via pr_gatekeeper.py --merge"
+          ]
+        }
+      },
+      "last_note": "Carbon stall-breaker audit + pr_gatekeeper --merge (receipt e4602b11, merged=0, 8/8 ACCEPT): PR #1085 canary 46060470241 CANCELLED (25m17s); #1089/#1090/#1092 passed 1 trigger (~20-21m) before twin timed out. Verified governance Catch-22 (main enforce_admins=true vs base pr_security_gate CB-04) and staged verified patch hivemind_ci_swarm_tests_unblock.patch (sha256 cd014600...) using pytest-xdist+pytest-cov + timeout=45 + push=[main] for owner landing.",
+      "last_updated_utc": "2026-11-28T21:48:31Z",
+      "last_stall_reason": "pr-gatekeeper-30m Iter 12: 9 owner PRs (#1010, #1085-#1092) ACCEPT locally, 0 merged (still gated by ci_swarm_tests.yml 25m timeout; PR #1093 held OWN-06 non-owner email)"
+    },
+    {
+      "id": "GOAL-NOEL-AT-SCALE-2026",
+      "title": "Reach 100% Christmas 2026 Holiday Hack launch readiness (target 18 Dec 2026)",
+      "status": "active",
+      "priority": 2,
+      "owner_cron": "noel-at-scale-2h",
+      "workflow_script": "/home/xavkal/xdev/AutoevolveAI/.agents/workflows/noel_improvement_workflow.py",
+      "default_tier": "hydrogen_xhigh",
+      "escalation_tier": "neon",
+      "audit_tier": "carbon",
+      "stall_count": 0,
+      "max_stall_before_carbon": 2,
+      "exit_criteria": [
+        "SLICE-SCALE-DYN-49 (#1085), SLICE-SCALE-DYN-50 (#1086), SLICE-SCALE-DYN-51 (vscode autoconfig soak) and follow-on scale hardening slices merged on main with >= 95.0% standalone coverage.",
+        "Zero-inference PR #949 live quorum/arena parity, 0600 spool, SSRF redirect, and 100% Amadeus personal-PC compliance verified across all onboarding launchers.",
+        "plan_adoption_noel_2026.md and noel_improvement_backlog.json synced with zero drift."
+      ],
+      "evidence": {
+        "backlog": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/noel_improvement_backlog.json",
+        "runs_log": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/noel_improvement_runs.jsonl",
+        "merged_slices_count": 64,
+        "dyn51_pr": 1091,
+        "dyn51_sha": "06287c260bbeb15ea0fa4380102eb956a99dc425",
+        "dyn51_tests": 31,
+        "dyn51_coverage_pct": 95.65,
+        "agy_audit_readiness_gates": "1/5 (Cloud Run awaiting PR #949 revision deploy)",
+        "dyn52_pr": 1092,
+        "dyn52_sha": "6ce84838523a0a5b06dd23287ec375294736de6c",
+        "dyn52_tests": 28,
+        "dyn52_coverage_pct": 98.0,
+        "latest_pr": 1095,
+        "latest_slice": "SLICE-SCALE-DYN-53",
+        "latest_cov_pct": 99.0
+      },
+      "last_note": "Iter 3 published HiveMind PR #1095 (SLICE-SCALE-DYN-53, 28 tests, 99% cov, Hydrogen XHigh + Neon XHigh repair).",
+      "last_updated_utc": "2026-11-28T22:08:31Z"
+    },
+    {
+      "id": "GOAL-REINE-CORTEX-PILOT18-GEN35",
+      "title": "Complete & lock PILOT18 virgin vault and ship Gen-3.5 Reine-Cortex NeuroController operators",
+      "status": "active",
+      "priority": 1,
+      "owner_cron": "reine-cortex-neuro-4h",
+      "workflow_script": "/home/xavkal/xdev/AutoevolveAI/.agents/workflows/neuro_controller_workflow.py",
+      "default_tier": "neon",
+      "escalation_tier": "carbon",
+      "audit_tier": "carbon",
+      "stall_count": 0,
+      "max_stall_before_carbon": 2,
+      "exit_criteria": [
+        "PILOT18 (Qwen/Qwen2.5-1.5B, 196 layers, NF4 + D4 Hessian SVD ARM4B vs Unweighted ARM4A + <1% OFC FP16 + JS-Norm ARM5) completes ARM5 and locks single-shot virgin_vault receipt on /mnt/data offload with 0 T4 SSH.",
+        "NEURAL-CTRL-DYN-52 (#1088), NEURAL-CTRL-DYN-53 (#1089), and NEURAL-CTRL-DYN-54 (hessian_weighted_rank_budget_allocator.py) merged on main with >= 95.0% standalone coverage.",
+        "docs/NEURO_CONTROLLER_ROADMAP.md, docs/NEURO_CONTROLLER_IMPLEMENTATION_PLAN.md, and .agents/autonomy/plan_auto_open_weight_hivemind.md reflect all locked vault SHAs."
+      ],
+      "evidence": {
+        "backlog": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/neural_control_backlog.json",
+        "runs_log": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/neural_control_runs.jsonl",
+        "pilot18_out_dir": "/mnt/data/xdev-cache/autoevolve_offload/reine_cortex_pilots/pilot18_llm_guided_qwen25_15b_nf4_d4_ofc",
+        "merged_neuro_prs_count": 59,
+        "locked_vaults_pass": 17,
+        "locked_vaults_honest_fail": 1,
+        "pilot18_vault_locked": true,
+        "pilot18_lock_path": "/mnt/data/xdev-cache/autoevolve_offload/reine_cortex_pilots/pilot18_llm_guided_qwen25_15b_nf4_d4_ofc/pilot18_qwen25_15b_nf4_d4_ofc_vault.lock.json",
+        "pilot18_lock_sha256": "57ec031a0b7e5e7e1d1a21e4d48382cfeab18055f547f07a8f77c449eb37dc23",
+        "pilot18_delta_nll": -0.073691,
+        "pilot18_recovery_pct": 74.34,
+        "dyn54_pr": 1090,
+        "dyn54_sha": "0c7221a36d6a5d9e02664b99823425de31baddd4",
+        "dyn54_tests": 23,
+        "dyn54_coverage_pct": 98.65,
+        "latest_pr": 1094,
+        "latest_slice": "NEURAL-CTRL-DYN-55",
+        "latest_cov_pct": 99.59
+      },
+      "last_note": "Iter 2 published HiveMind PR #1094 (NEURAL-CTRL-DYN-55, 22 tests, 99.59% cov, Carbon+Neon+Hydrogen).",
+      "last_updated_utc": "2026-11-28T21:52:24Z"
+    },
+    {
+      "id": "GOAL-FOUNDATION-PAPER-V450",
+      "title": "Advance Foundation Paper v4.4.0 -> v4.5.0 chantiers (C1 JEPA, C2 Security/Replay, C4 Provenance, C5 Brain-Reward)",
+      "status": "active",
+      "priority": 2,
+      "owner_cron": "daily-roadmap-paper-0645",
+      "workflow_script": "/home/xavkal/xdev/AutoevolveAI/.agents/workflows/daily_roadmap_paper_workflow.py",
+      "default_tier": "neon",
+      "escalation_tier": "carbon",
+      "audit_tier": "carbon",
+      "stall_count": 0,
+      "max_stall_before_carbon": 2,
+      "exit_criteria": [
+        "DAILY-C1-S3 (#1087) merged and DAILY-C1-S4 (semantic_alveole_router.py) shipped with >= 95.0% coverage.",
+        "DAILY-C2-S1 (ALIE/Sybil red-team), DAILY-C2-S2 (Q16.16 fixed-point replay), and DAILY-C4-S1 (v4.5.0 provenance drift auditor) merged.",
+        "DAILY-C5-S1..S3 (arXiv:2602.00986 OFC value neurons & VTA dopamine intrinsic PRM) implemented and verified on deterministic CPU suites."
+      ],
+      "evidence": {
+        "backlog": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/daily_roadmap_paper_backlog.json",
+        "runs_log": "/home/xavkal/xdev/AutoevolveAI/.agents/autonomy/daily_roadmap_paper_runs.jsonl",
+        "merged_steps_count": 3,
+        "pending_steps_count": 7
+      }
+    },
+    {
+      "id": "GOAL-AUTOEVOLVE-NIGHTLY-HEALTH",
+      "title": "Maintain healthy local AutoevolveAI nightly Redis/Chroma sync, REM dream, and 05:00 continual retraining pipeline",
+      "status": "active",
+      "priority": 3,
+      "owner_cron": "host-crontab-nightly",
+      "default_tier": "flash_lite",
+      "escalation_tier": "neon",
+      "audit_tier": "carbon",
+      "stall_count": 0,
+      "max_stall_before_carbon": 2,
+      "exit_criteria": [
+        "Host crontab entries (15 */6 memory sync, 0 2 dream, 0 5 retrain) remain installed and healthy.",
+        "Latest results/nightly_training/nightly_retrain_5am_report.json status == SUCCESS and kev_retrain_decision.json APPROVED.",
+        "Root filesystem / maintains >= 500 MiB free space (offload large artifacts to /mnt/data)."
+      ],
+      "evidence": {
+        "retrain_report": "/home/xavkal/xdev/AutoevolveAI/results/nightly_training/nightly_retrain_5am_report.json",
+        "kev_decision": "/home/xavkal/xdev/AutoevolveAI/results/nightly_training/kev_retrain_decision.json",
+        "cron_setup_script": "/home/xavkal/xdev/AutoevolveAI/scripts/setup_nightly_cron.sh"
+      }
+    },
+    {
+      "id": "GOAL-HLAYA-MOE-ARCHITECTURE",
+      "title": "Implement H-Laya-MoE (H-Net (3,3)-DC 7.2x, OpenLaya <35ms + DeepSeek DAG, 4 QLoRA MoEs <=8GB VRAM, StrongGravity Tri-Axial Gate)",
+      "status": "active",
+      "priority": 2,
+      "owner_cron": "goal-loop-3h",
+      "default_tier": "neon",
+      "escalation_tier": "carbon",
+      "audit_tier": "carbon",
+      "stall_count": 0,
+      "max_stall_before_carbon": 2,
+      "exit_criteria": [
+        "Sprint 1: Rust workspace (hlaya-ast-guard, hlaya-nanoda-bridge, hivemind-chunk-rpc) + HiveLean-2026 (10,000 FLT decoupled pairs + 200 NS-Epistemic-Trap-Suite cases, 100% forbidden-token block <5ms, SHA-256 manifest).",
+        "Sprint 2: PyTorch H-Net (3,3)-DC passes 0 causal leakage over 500 Hypothesis sequences + mutmut, stabilizes 6.5-8.0 bytes/chunk on Lean 4, Appendix F distillation peak <=15.2 GB VRAM.",
+        "Sprint 3: OpenLaya (<35ms System 1) + DeepSeek DAG + 4 federated QLoRA MoE pools + HiveChunkPacket FP8/QUIC + DiLoCo INT8 verified <=7.2 GB worker VRAM at L0=8192 and >=80% WAN byte reduction.",
+        "Sprint 4: StrongGravity Tri-Axial Gate (Lean 4.34+ + nanoda + comparator + MoE-Pool-C/D) achieves 100% formal soundness (0 sorry, standard axioms only), >=95% semantic drift recall, 100% physical vacuity detection, 0 orphan Spot GPUs, and min_replicas=0."
+      ],
+      "evidence": {
+        "spec_doc": "/home/xavkal/xdev/AutoevolveAI/docs/specs/H_LAYA_MOE_ARCHITECTURE_SPEC.md",
+        "roadmap_anchor": "/home/xavkal/xdev/AutoevolveAI/ROADMAP.md#phase-6-h-laya-moe",
+        "sprint_status": {
+          "sprint_1": "completed",
+          "sprint_2": "pending",
+          "sprint_3": "pending",
+          "sprint_4": "pending"
+        },
+        "schedule": "25 23,0,1,3,4,6 * * *",
+        "window": "overnight 23:25-06:25 CET (skips 02:00 REM dream & 05:00 retrain)",
+        "sprint1_launched_utc": "2026-11-28T21:30:28Z",
+        "completed_slices": [
+          "HLAYA-S1-01",
+          "HLAYA-S1-02"
+        ],
+        "latest_slice": "HLAYA-S1-02",
+        "carbon_audit": {
+          "gaps": [],
+          "guidance_for_next_sprint": "Proceed to Sprint 2 (PyTorch H-Net (3,3)-DC dynamic chunking architecture and Appendix F distillation). Ensure: (1) strict adherence to the <= 8 GB peak VRAM ceiling and bitwise CUDA determinism invariants across forward/backward passes; (2) zero-copy/streamed ingestion of hivelean_2026_v1.parquet from /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/datasets/ verified against parquet_sha256=bbfd4d11bd2ceefbfe9e868f18572147fabd21c9bb2d434c8559148404459790, storing all checkpoints and artifacts under the offload path; (3) explicit routing/loss separation between POSITIVE_PROOF records and the 200 NS_OPENAI_TRAP ([REJECT_SEMANTIC_DRIFT] and [REJECT_PHYSICAL_VACUITY]) epistemic traps; and (4) continued zero-stub enforcement via hlaya-ast-guard, ruff, and pytest, while keeping author summary version/latency figures strictly synchronized with empirical runner logs.",
+          "sprint_audited": 1,
+          "verdict": "APPROVED",
+          "verified_kpis": [
+            "Rust workspace test suite: 21/21 cargo tests passed (hivemind-chunk-rpc=6, hlaya-ast-guard=10, hlaya-nanoda-bridge=5)",
+            "AST guard latency & completeness: 20/20 (100%) forbidden tokens rejected in max 0.044 ms (< 5 ms budget); 0 violations across 23 repo source files and all 10,000 positive records; interface immutability check passed in 0.166 ms",
+            "Python curation suite & lint: 6/6 pytest tests passed (0 skipped, 0 failed) and ruff check clean (0 issues)",
+            "HiveLean-2026 Parquet dataset curation: 10,200 total rows (958,224 bytes zstd) with RFC 9562 UUIDv7, SHA-256 manifest (bbfd4d11...) and Merkle root (c72757f4...) verified under offload path /mnt/data/xdev-cache/autoevolve_offload/hlaya_moe/datasets/hivelean_2026_v1.parquet",
+            "Positive FLT proof pruning & bounds: 10,000 FLT_ANTHROPIC POSITIVE_PROOF records <= 8,192 UTF-8 bytes (min=187, max=750, avg=274.7) with 8,000 redundant rw and 6,000 unused have steps pruned and 0 stubs",
+            "NS-Epistemic-Trap-Suite coverage: 200 negative pairs balanced across 100 Type I [REJECT_SEMANTIC_DRIFT] (34 Sobolev m+4->m+5, 33 Holder strengthening, 33 postulated PhysicalFields) and 100 Type II [REJECT_PHYSICAL_VACUITY] (50 f:=PDE(u) residual forcing, 25 <0.7nm sub-nanometer, 25 >1e25 asymptotic constants)",
+            "Decoupled Lean 4 kernel verification: offline lake build exit 0 with 7/7 theorems in HiveLeanProofs.BasicProofs verified, 0 sorryAx, and 0 custom postulates (only standard propext and Quot.sound)",
+            "Guardrail & FinOps hygiene: finops_clean=true, offload_hygiene_ok=true, zero_stub_clean=true"
+          ]
+        }
+      },
+      "last_note": "HLAYA-S1-02 completed & Sprint 1 Carbon-APPROVED: 21/21 cargo tests, 6/6 pytest, ruff 0 issues; hivelean_2026_v1.parquet curated (10,200 rows: 10k FLT_ANTHROPIC + 200 NS_OPENAI_TRAP, sha256 bbfd4d11...); hlaya-ast-guard 20/20 forbidden tokens blocked <=0.044ms (<5ms), 0 violations; Lean 4.33.1 offline lake build 7/7 theorems verified (0 sorryAx, 0 custom axioms). Ready for Sprint 2.",
+      "last_updated_utc": "2026-11-28T22:05:28Z"
+    }
+  ]
+}

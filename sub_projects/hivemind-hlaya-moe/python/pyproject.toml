@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hlaya-moe"
+version = "0.1.0"
+description = "H-Laya-MoE: Byte-level (3,3)-DC H-Net, HiveLean-2026 curation, OpenLaya orchestration, and StrongGravity tri-axial verification."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "pyarrow>=17.0.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.2.0",
+]
+dev = [
+    "hypothesis>=6.100.0",
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+hlaya-curate = "hlaya_moe.curation:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hlaya_moe*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "W"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["hlaya_moe"]

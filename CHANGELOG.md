@@ -2,6 +2,17 @@
 
 All notable changes to AutoevolveAI / SuperGravity are documented here.
 
+## [14.17.0] — Overnight Tiered Autonomy Convergence, Complete Durability Ledgers & Parallel Memory Sync (2026-11-29)
+
+- **Complete Durable Autonomy State Synced to `main` (`.agents/autonomy/`):**
+  - Added and synchronized all `19` durable autonomy manifests, pre-registered pilot specifications (`PILOT1_WSP_ALPHAEDIT_spec.json`, `PILOT13_BRAIN_REWARD_SUBSYSTEM_spec.json`), workflow backlogs (`neural_control_backlog.json`, `noel_improvement_backlog.json`, `daily_roadmap_paper_backlog.json`, `hlaya_moe_backlog.json`), JSONL run/telemetry logs (`goal_loop_runs.jsonl`, `model_tier_telemetry.jsonl`, `neural_control_runs.jsonl`, `noel_improvement_runs.jsonl`, `daily_roadmap_paper_runs.jsonl`, `hlaya_moe_runs.jsonl`, `t4_agy_dispatch_telemetry.jsonl`), living plans (`plan_adoption_noel_2026.md`, `plan_auto_open_weight_hivemind.md`, `plan_daily_roadmap_paper_chantiers.md`, `plan_pilot1_alphaedit_c2_b3.md`), staged CI unblock patch (`patches/hivemind_ci_swarm_tests_unblock.patch`), and updated `goals.json` (`0` secrets verified).
+- **Overnight HiveMind Tiered Cron Outcomes (`Gemini 4 Carbon / Neon / Hydrogen / Flash-Lite`):**
+  - Landed `6` verified owner PRs on `xaviercallens/HiveMind` `main`: NeuroController `#1099` (`NEURAL-CTRL-DYN-56`, `21dfa0d8`, `98.93%` cov) & `#1101` (`NEURAL-CTRL-DYN-57`, `34549461`, `99.33%` cov, `61`st NeuroController Code PR), Foundation Paper `#1087` (`DAILY-C1-S3`, `ea10e49e`, unblocking `DAILY-C1-S4`), and Noel-at-Scale `#1092` (`f4e63082`), `#1097` (`961c1b12`), `#1102` (`8c4cbff1`, `28` tests / `99%` standalone cov).
+  - Fixed PR `#1100` (`SLICE-SCALE-DYN-56`) deterministic full-suite `ScaleReadinessModules` reload identity test (line 569; `11` cross-suite tests passing, `96.92%` coverage) and cleanly rebased active owner PRs onto `origin/main` (`8c4cbff1`) under `callensxavier@gmail.com` with `0` security findings.
+  - Completed `goal-loop-3h` Gemini 4 Carbon audits (`UNBLOCK_REQUIRED`): re-verified `hivemind_ci_swarm_tests_unblock.patch` (`SHA-256: cd014600...`, `git apply --check exit=0`) and confirmed PR `#1103` (`ci/raise-test-timeout-45`) passes full Swarm CI in `28m 15s`.
+- **Parallel Memory Persistence (`memory.md`, Redis STM/LTM & ChromaDB):**
+  - Updated `memory.md` and executed incremental Redis STM/LTM + ChromaDB indexing via `scripts/run_cron_memory_sync.sh` in parallel with release verification.
+
 ## [14.16.0] — H-Laya-MoE Complete 4-Sprint / 8-Slice Convergence (Tesla T4 CUDA + Gemini 4 Carbon APPROVED) (2026-11-29)
 
 - **H-Laya-MoE Sprints 2–4 Shipped (`sub_projects/hivemind-hlaya-moe/`, `GOAL-HLAYA-MOE-ARCHITECTURE` → `completed`):**

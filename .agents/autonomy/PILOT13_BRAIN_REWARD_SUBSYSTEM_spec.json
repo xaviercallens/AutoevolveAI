@@ -1,0 +1,118 @@
+{
+  "experiment_id": "PILOT13-BRAIN-REWARD-SUBSYSTEM-GPU-2026-11-26",
+  "status": "READY_FOR_GPU_EXECUTION_PRE_REGISTERED",
+  "source_paper": {
+    "arxiv_id": "2602.00986v3",
+    "title": "Sparse Reward Subsystem in Large Language Models",
+    "authors": ["Guowei Xu", "Mert Yuksekgonul", "James Zou"],
+    "venue": "NeurIPS 2026",
+    "url": "https://arxiv.org/abs/2602.00986"
+  },
+  "hardware_profiles": {
+    "rtx2070-8gb": {
+      "vram_ceiling_mib": 6656,
+      "thermal_ceiling_c": 68.0,
+      "game_preemption_budget_ms": 1500,
+      "quantization": "4bit_nf4_mixed_sval_fp16",
+      "primary_models": [
+        "Qwen/Qwen3.5-0.8B",
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "Qwen/Qwen2.5-3B",
+        "google/gemma-3-4b-it"
+      ],
+      "cascade_pair": ["Qwen/Qwen3.5-0.8B", "Qwen/Qwen2.5-3B"]
+    },
+    "t4-16gb": {
+      "vram_ceiling_mib": 14500,
+      "thermal_ceiling_c": 75.0,
+      "quantization": "fp16_or_4bit_nf4",
+      "primary_models": [
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-3B",
+        "google/gemma-3-4b-it",
+        "Qwen/Qwen3.5-0.8B"
+      ],
+      "cascade_pair": ["Qwen/Qwen3.5-0.8B", "Qwen/Qwen2.5-7B-Instruct"]
+    }
+  },
+  "shared_invariants": {
+    "seeds": [20261126, 20261127, 20261128],
+    "probe_layers_value": [2, 3, 4, 5],
+    "probe_layers_dopamine_frac": [0.55, 0.65, 0.75],
+    "prune_ratios": [0.0, 0.5, 0.8, 0.9, 0.95, 0.98, 0.99],
+    "sparse_target_ratio": 0.99,
+    "general_prose_d0_guard_rel": 0.010,
+    "single_shot_vault_locks": {
+      "EXP-B1": "pilot13_b1_confound_vault.lock.json",
+      "EXP-B2": "pilot13_b2_sval_nf4_vault.lock.json",
+      "EXP-B3": "pilot13_b3_s0_cascade_vault.lock.json",
+      "EXP-B4": "pilot13_b4_dopamine_prm_vault.lock.json"
+    },
+    "zero_overlap_disjoint_splits": ["probe_train", "probe_val", "selection", "virgin_vault"]
+  },
+  "experiments": [
+    {
+      "id": "EXP-B1",
+      "name": "OFC Sparse Value-Neuron Necessity, Specificity & Massive-Activation Confound Audit",
+      "paper_ref": "arXiv:2602.00986 §3.2-§3.5 + PILOT9/PILOT12 massive-activation telemetry",
+      "controls": [
+        "Random_1pct_Ablation",
+        "WeightMagnitude_1pct_Ablation",
+        "Wanda_1pct_Ablation",
+        "MassiveActivation_Outlier_1pct_Ablation",
+        "NTP_Probe_1pct_Ablation"
+      ],
+      "metrics": [
+        "bootstrap_1000_auc_curve_vs_prune_ratio",
+        "reasoning_accuracy_drop_pts (MATH500, GSM8K, MBPP+)",
+        "factual_prose_drift (PopQA, D0_general_prose)",
+        "iou_value_vs_massive_activation",
+        "iou_value_vs_ntp_neurons",
+        "cross_dataset_and_cross_checkpoint_iou"
+      ],
+      "acceptance_criterion": "At p=0.99 (<1% neurons), value-neuron ablation causes >= 2.0x larger reasoning drop than Random, NTP, and MassiveActivation controls while factual/D0 drift stays <= 5.0 pts, AND cross-task IoU exceeds random baseline by >= 3x.",
+      "falsification_criterion": "If IoU(Value, MassiveActivation) > 0.50 AND MassiveActivation-matched ablation replicates >= 80% of the reasoning drop, declare the residual-stream magnitude confound dominant and report honestly."
+    },
+    {
+      "id": "EXP-B2",
+      "name": "S_val-Protected Mixed-Precision 4-Bit NF4 & Reine-Cortex TIES / D4 Alveole Mitosis Surgery",
+      "paper_ref": "arXiv:2602.00986 §3.4 + Reine-Cortex Gen-3 D4 (PILOT11)",
+      "arms": [
+        "FP16_Baseline",
+        "Naive_NF4_Plus_TIES",
+        "ProseP0_Hessian_NF4_Only",
+        "ProseP0_Plus_Sval_FP16_Protected_NF4"
+      ],
+      "acceptance_criterion": "ProseP0_Plus_Sval_FP16_Protected_NF4 keeps peak VRAM <= 6656 MiB (RTX 2070) with <= 16 MiB S_val FP16 overhead, reduces reasoning accuracy loss vs FP16 to <= 1.0 pt (>= +3.0 pts over Naive_NF4_Plus_TIES under aggressive pruning), and satisfies ANSE Delta E < 0 and D0 <= +1.0% on single-shot virgin_vault.",
+      "falsification_criterion": "If S_val protection yields < +0.5 pt reasoning gain over ProseP0_Hessian_NF4_Only across all 3 seeds or violates D0 <= +1.0%, report null result and retain ProseP0-only NF4."
+    },
+    {
+      "id": "EXP-B3",
+      "name": "Pre-Generation s_0 Value-Neuron Confidence Gate for Small-First OpenRouter Cascade & Pheromones Royales",
+      "paper_ref": "arXiv:2602.00986 §5.1 Table 3 + HiveMind E16 Small-First Cascade",
+      "baselines": [
+        "LCD_FullHiddenLinearProbe",
+        "VerbalConfidence",
+        "TokenConfidence_s0",
+        "QuestionLength"
+      ],
+      "acceptance_criterion": "L1-pruned <1% Layer 2-4 probe (<50 KB, 0 decoded tokens) beats all 4 baselines by >= +0.03 mean AUROC across MATH500 & ARC/MBPP+, cuts small-Bee wasted decode tokens by >= 25% at <= 0.5 pt cascade accuracy drop, and emits valid simplex Pheromones Royales domain weights (sum=1.0).",
+      "falsification_criterion": "If AUROC does not beat QuestionLength and LCD on held-out virgin_vault, or token savings < 10% at matched accuracy, gate remains off in OpenRouter."
+    },
+    {
+      "id": "EXP-B4",
+      "name": "Zero-Extra-VRAM VTA Dopamine-Neuron Intrinsic PRM (Best-of-4 Guided Search) & Dual JEPA-RPE Operculation Critic",
+      "paper_ref": "arXiv:2602.00986 §4 & §5.2 Table 4 + Paper v4.4.0 §15.4 Opportunity J3",
+      "baselines": [
+        "Greedy_K1",
+        "Random_K4",
+        "Majority_of_4",
+        "MeanLogprob_K4",
+        "MinLogprob_K4",
+        "P_true_K4"
+      ],
+      "acceptance_criterion": "L1-pruned <1% dopamine probe (|delta_t| > 0.3 trained, <= 2 MiB VRAM overhead on 8 GB RTX 2070 / 16 GB T4) achieves positive Spearman r > 0.20 on held-out TD errors, improves MATH500 / MBPP+ accuracy by >= +3.0 pts over Greedy and >= +1.5 pts over MeanLogprob across 3 seeds, and when fused with Frozen Latent JEPA (J3) rejects >= 95% of opening-template format-gaming candidates.",
+      "falsification_criterion": "If Spearman r <= 0.10 on virgin_vault or Best-of-4 accuracy fails to beat Majority_of_4 / P_true, declare intrinsic dopamine PRM insufficient at that model scale."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": "hivemind.preregistration.v1",
+  "experiment_id": "PILOT1-AND-NIGHTLY-WSP-NEURAL-CONTROL-2026-11-23",
+  "roadmap_item": "IP-300 / E-B3-MoE-C Nightly Autonomous Neural Control",
+  "registered_utc": "2026-11-23T20:42:00Z",
+  "scheduled_execution_cet": "2026-11-23T22:00:00+01:00",
+  "frozen": true,
+  "controller_model": "Gemini 4 Argon (High)",
+  "code_provenance": {
+    "s1_script": "pilot1_wsp_alphaedit_moe.py",
+    "s1_script_sha256": "aee3bb26fc87fbb5d5d3247ed4921de717fe18598a28075741f6eba6523056b9",
+    "nightly_evolver_script": "nightly_t4_neural_evolver.py",
+    "nightly_evolver_sha256": "46a6480af13ec467c72ab2fb74b5c666734e47be2526091d20078bfd6d0b000d",
+    "unit_test_suite": "test_pilot1_wsp_alphaedit_moe.py",
+    "unit_test_suite_sha256": "e2deb0286f650f45717d714df8e6b55a3291e24d44cf0b1f2dc080589c1c894b",
+    "evaluator": "scripts/crowdgpt_moe_multi_eval.py + scripts/crowdgpt_moe_paired_eval.py (unmodified CPU float32)"
+  },
+  "inputs": {
+    "parent_spec": "/mnt/disks/disk-socrateai-local-1/hivemind_work/autoresearch_moe/C2_final_spec.json",
+    "base_weights_file": "/mnt/disks/disk-socrateai-local-1/crowd_v1_cache/model_b63212a843d6.safetensors",
+    "base_weights_sha256": "1f8214ca6856280b48817402f9f8f0a3affd938d39718ade8f528f0102c2209f",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "manifest_sha256": "f4f13461f3086c09ad35f6b2b46dd4029ca382f368f4dc07c92570831484e913",
+    "c2_checkpoint": "/mnt/disks/disk-socrateai-local-1/hivemind_work/autoresearch_moe/C2_final.safetensors",
+    "c2_checkpoint_sha256": "f2f537c4c48892be1362aafef95b50d3de1012574c74124510dfdd84719584cf"
+  },
+  "disjoint_splits": {
+    "probe_calibration": {"skip_eligible": 120, "chunks": 240, "role": "Fit LN lambda, LOEO harmful expert sink set, per-layer causal attribution, QR-SVD singular-mode ratios, and OOF contrastive gates ONLY"},
+    "selection": {"skip_eligible": 40, "chunks": 240, "role": "ANSE Ratchet selection split across S1..S4"},
+    "confirm_a2_benchmark": {"skip_eligible": 80, "chunks": 240, "role": "Out-of-sample head-to-head benchmark vs Amendment A2 winner e50_r00 (-0.0857 nats)"},
+    "virgin_vault": {"skip_eligible": 160, "chunks": 240, "role": "Single-shot untouched morning vault reserved strictly for the single overall S1..S4 ANSE Ratchet Champion"},
+    "frozen_0_policy": "skip_eligible=0 (original frozen 240 chunks) is NEVER touched"
+  },
+  "overnight_scenario_generations": {
+    "S1_22h00": ["WSP_A1_ln_sink", "WSP_A2_pure_alphaedit", "WSP_A3_router_sink", "WSP_A4_hybrid_balanced", "WSP_A5_hybrid_strict_guard"],
+    "S2_layer_localized": ["WSP_S2_top8_harm_layers", "WSP_S2_top14_harm_layers", "WSP_S2_late12_layers"],
+    "S3_lora_svd_surgery": ["WSP_S3_svd_pure", "WSP_S3_svd_plus_router"],
+    "S4_per_domain_multigate": ["WSP_S4_multigate_only", "WSP_S4_multigate_hybrid"],
+    "finalize_vault": "Single-shot evaluation of the overall S1..S4 selection champion on virgin skip=160"
+  },
+  "hardware_safety": {
+    "compute_mode": "CUDA_VISIBLE_DEVICES='' CPU-only float32, threads=4, nice=19, min_avail_gb=11.0, flock wsp_eval.lock",
+    "t4_gpu_vram_touched_mib": 0
+  }
+}

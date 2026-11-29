@@ -1,0 +1,1184 @@
+{
+  "campaign": "Autonomous Nightly Open-Weight Neural Control (WSP, AlphaEdit, Sigma-Router, SVD Surgery & Safety Guards)",
+  "created_utc": "2026-11-23T20:42:00Z",
+  "worktree": "/home/xavkal/xdev/AutoevolveAI/sub_projects/hivemind/worktrees/neural-weight-control",
+  "guardrails": {
+    "min_line_coverage_pct": 95.0,
+    "cpu_only_deterministic_tests": true,
+    "never_query_live_coder_inference": true,
+    "agpl3_header_required": true,
+    "unset_github_tokens_for_gh": true
+  },
+  "slices": [
+    {
+      "id": "NEURAL-CTRL-01",
+      "title": "feat(swarm): discriminative AlphaEdit null-space weight filter, FoMoE ghost sink, and LayerNorm guard calibration",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-01-discriminative-alphaedit",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/wsp_alphaedit_control.py"
+      ],
+      "test_file": "tests/test_wsp_alphaedit_control_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/wsp_alphaedit_control.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (NEVER emit JSON key 'score' with a digit; use 'nll_mean', 'variance_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement float64 generalized-eigenvalue minimum-specialist-distortion Weight-Space Programming filters for open-weight Sparse MoE LoRA adapters (compatible with CrowdLoRAMoEMLP / SwiGLU rank-r adapters): (a) second_moment_and_mean(x_2d), (b) compute_discriminative_alphaedit_filter(m_prose, m_spec, *, eta, tau, max_rank, reg_spec) computing G^* = I - B^{1/2} Q_p diag(eta*(mu-tau)/(1+eta*(mu-tau))) Q_p^T B^{-1/2} with exact zero distortion on specialist modes (mu <= tau), (c) zero_expert_lora_b_inplace(moe_mlp, expert_indices) implementing the bitwise exact FoMoE zero-perturbation ghost-sink identity (w1_B = w2_B = w3_B = 0 => dy == 0), and (d) select_guard_optimal_lambda_ln(...) calibrating post-surgery final LayerNorm interpolation under a strict general-domain drift guard (<= +0.5% vs dense base).",
+        "Write tests/test_wsp_alphaedit_control_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage on src/hivemind/swarm/wsp_alphaedit_control.py across 5 deterministic neural-control scenarios: (S1) exact generalized eigenmode diagonalization (<1e-6 specialist distortion, exact prose mode shrinkage), (S2) bitwise zero-delta FoMoE ghost-sink verification on SwiGLU LoRA experts, (S3) final LayerNorm drift recovery vs fallback when unfeasible, (S4) end-to-end multi-layer synthetic Sparse MoE scenario proving WSP-AlphaEdit clears the <= +1.0% general-domain guard while retaining >80% specialist NLL gain where uniform WiSE-FT loses >80%, and (S5) input validation, edge cases (eta=0, max_rank=0, empty/non-2D tensors), PRSecurityScanner (0 findings), and ZeroStubAudit cleanliness."
+      ],
+      "pr": 978,
+      "head_sha": "07e3f903fb7b6a314aa02d141d8296b082e9b969"
+    },
+    {
+      "id": "NEURAL-CTRL-02",
+      "title": "feat(swarm): contrastive sigma_topk multi-gate neural controller with OOF reliability shutoff",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-02-sigma-router-gate",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/sigma_router_gate_control.py"
+      ],
+      "test_file": "tests/test_sigma_router_gate_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/sigma_router_gate_control.py with the AGPL-3.0 header in the first 300 chars, zero stubs, and zero forbidden patterns (never use JSON key 'score' with a digit).",
+        "Solve the non-monotonic sigma_topk interpolation trap (where shrinking router weights toward 0 pushes sigmoid(0)=0.50 gates open on general text): implement (a) fit_uncentered_prose_probe_with_oof(prose_fold0, prose_fold1, spec_fold0, spec_fold1, *, omega_spec, ridge_scale) solving (M_0 + omega_spec*M_spec + lambda*I) u = m_0 with 2-fold out-of-fold SNR reliability gating (shutting off cleanly to rel_weight == 0.0 on inseparable/noisy layers), (b) fit_per_domain_orthogonal_gate_vectors(prose_x, domain_x_map, pooled_spec_x, ...) fitting per-expert zero-crosstalk control directions u_{0 perp e}, and (c) apply_sigma_router_prose_control_inplace(router_linear, ...) shifting off-domain expert logits negatively on prose while protecting helpful general experts.",
+        "Write tests/test_sigma_router_gate_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across 5 scenarios: (S1) explicit reproduction of the sigma_topk lambda=0.50 gate-opening regression vs contrastive negative logit suppression closing off-domain gates to <0.05 on general prose while keeping >0.90 specialist gates, (S2) 2-fold OOF shutoff safety on pure Gaussian noise (rel_weight == 0.0, zero router mutation), (S3) per-domain orthogonal multi-gate zero cross-talk across 6 heterogeneous domains (code, math, exoplanet, stellar, cyber, prose), (S4) adaptive protection when expert_0 helps general prose vs sink attraction when expert_0 is zeroed, and (S5) validation error branches."
+      ],
+      "pr": 979,
+      "head_sha": "3ff5129a0e63b841d5d7c15151713704b29ad1ad"
+    },
+    {
+      "id": "NEURAL-CTRL-03",
+      "title": "feat(swarm): causal logit-lens layer-localized and LOEO expert attribution for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-03-layer-expert-attribution",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/layer_localized_attribution.py"
+      ],
+      "test_file": "tests/test_layer_localized_attribution_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/layer_localized_attribution.py with the AGPL-3.0 header in the first 300 chars, zero stubs, and zero forbidden patterns.",
+        "Implement training-free causal attribution for open-weight Sparse MoEs inspired by Takehi et al. (Weight-Space Programming, Nov 2026): (a) compute_leave_one_expert_out_attribution(...) measuring per-expert delta NLL on general vs specialist domains when expert B-matrices are zeroed, automatically classifying harmful off-target experts vs helpful general experts; (b) compute_per_layer_moe_bypass_attribution(...) ablating MoE deltas layer-by-layer against the frozen dense MLP to rank exact causal general-domain harm per layer; and (c) select_surgical_layer_mask(attribution, *, top_k_layers, min_harm_nats, protect_early_layers_below) localizing weight edits to harmed mid/late layers while protecting early shared-syntax layers.",
+        "Write tests/test_layer_localized_attribution_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across 5 scenarios: (S1) exact recovery of planted late-layer interference (e.g. layers 4 & 5 in a 6-layer MoE) with zero false edits on early syntax layers 0 & 1, (S2) detection of high-norm unscored rogue experts (mirroring expert_3 ||w1_B||=42.5), (S3) Regime-A harmful expert_0 vs Regime-B helpful expert_0 classification, (S4) causal mid-row target indexing (positions score_from-1..T-2 predicting targets score_from..T-1), and (S5) edge/validation branches."
+      ],
+      "pr": 981,
+      "head_sha": "19d13ca31e6d879a7351cdbe1f1cb2c67ed44a93"
+    },
+    {
+      "id": "NEURAL-CTRL-04",
+      "title": "feat(swarm): QR-SVD rank-selective LoRA singular-mode surgery (LASER) for sub-0.05% weight edits",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-04-lora-svd-surgery",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/lora_svd_mode_surgery.py"
+      ],
+      "test_file": "tests/test_lora_svd_mode_surgery_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/lora_svd_mode_surgery.py with the AGPL-3.0 header in the first 300 chars, zero stubs, and zero forbidden patterns.",
+        "Implement memory-efficient exact QR-based rank-r SVD surgery on LoRA factor pairs (B in R^{d_out x r}, A in R^{r x d_in}) without materializing full (d_out x d_in) dense matrices: (a) decompose_lora_qr_svd(w_b, w_a) -> (U_r, S_r, V_r), (b) score_singular_modes_rayleigh_ratio(v_r, m_prose, m_spec, *, reg_spec) computing exact prose-to-specialist variance ratios per singular component k in 0..r-1, and (c) apply_lora_svd_mode_surgery_inplace(...) selectively damping or truncating only the 1..max_modes_damped interfering singular modes (mu_k > tau_svd) while preserving all specialist singular modes bitwise up to float precision and reporting exact parameter-fraction modified.",
+        "Write tests/test_lora_svd_mode_surgery_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across 5 scenarios: (S1) exact equivalence between QR-SVD and dense SVD on rectangular SwiGLU dimensions, (S2) surgical removal of a single planted prose-corrupting rank-1 mode out of rank 8 while preserving the remaining 7 specialist modes to <1e-5 error, (S3) zero-norm / freshly initialized B=0 no-op safety, (S4) bf16 safetensors round-trip stability across SwiGLU (w1, w2, w3) adapters, and (S5) validation and hyperparameter boundary tests."
+      ],
+      "pr": 982,
+      "head_sha": "11b5a86f41c858c4ea0cb7d904d13630fe519822"
+    },
+    {
+      "id": "NEURAL-CTRL-05",
+      "title": "feat(swarm): 4-split anti-leakage ANSE neural-control scenario benchmark harness and receipt verifier",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-05-anse-benchmark-harness",
+      "touches_gateway": false,
+      "target_files": [
+        "scripts/hivemind_neural_control_harness.py"
+      ],
+      "test_file": "tests/test_hivemind_neural_control_harness.py",
+      "requirements": [
+        "Create scripts/hivemind_neural_control_harness.py with the AGPL-3.0 header in the first 300 chars (CPU-only deterministic execution, zero outbound network calls, zero shell=True/eval/exec, zero JSON key 'score' with a digit, passing tests/test_no_lateral_movement.py audit_source_for_lateral_movement with 0 violations).",
+        "Implement a pre-registered 4-split anti-leakage neural-control evaluation & ANSE Ratchet harness: (a) verify_pairwise_split_disjointness(probe, selection, benchmark, virgin_vault) failing closed on any (dataset_id, row) overlap or duplicate, (b) evaluate_neural_control_receipt(...) computing paired bootstrap 95% CIs (10,000 resamples, configurable seed), per-domain relative NLL drift, +1.0% domain guard, MOSTLY_CONTENT survival (mean_diff <= -0.1653 nats), and objective ANSE energy (1e6 Maximum Pain on guard failure), (c) run_anse_ratchet_selection(...) enforcing the stopping gate (0 vault queries burned when selection fails) and single-shot virgin-vault promotion, plus --json / Markdown CLI output with deterministic SHA-256 provenance receipts.",
+        "Write tests/test_hivemind_neural_control_harness.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across multi-generation ratchet progression (S1 -> S2 -> S3 -> finalize_vault), data-leakage detection, stopping-gate abort (0 vault runs burned), CLI/JSON/Markdown receipt verification, and lateral-movement / security audits."
+      ],
+      "pr": 983,
+      "head_sha": "1022cd0862cdeca2cdbf4f12a21ff5570236a5c3"
+    },
+    {
+      "id": "NEURAL-CTRL-06",
+      "title": "feat(swarm): runtime thermodynamic dense-fallback guard for open-weight MoE neural control",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-06-runtime-dense-fallback-guard",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/adaptive_steering_guard.py"
+      ],
+      "test_file": "tests/test_adaptive_steering_guard_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/adaptive_steering_guard.py with the AGPL-3.0 header in the first 300 chars, zero stubs, and zero forbidden patterns.",
+        "Implement an inference-time & hot-swap thermodynamic neural-control safety wrapper for upcycled open-weight Sparse MoE layers: (a) ThermodynamicHotSwapGate verifying Delta E = E_child - E_parent < 0 and worst-domain drift <= +1.0% before activating edited adapter/router buckets, with atomic rollback to the parent/dense state on violation; and (b) ProseConfidenceFallbackController computing per-token calibrated prose-vs-specialist confidence from the learned uncentered linear probe and smoothly damping residual MoE delta norm whenever out-of-distribution general prose confidence exceeds threshold or delta/base norm ratio spikes abnormally.",
+        "Write tests/test_adaptive_steering_guard_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across hot-swap acceptance vs rejection/rollback, out-of-distribution spike clamping, mixed-domain token batches, zero-overhead bypass when disabled, and multi-seed stress scenarios."
+      ],
+      "pr": 984,
+      "head_sha": "e33c10cf17dbbc09e20c273343b5d063812c72d7"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-01",
+      "title": "feat(swarm): self-rewriting weight-block corruption scanner and closed-loop ANSE spectral repair",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-01-self-healing-weight-repair",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/self_healing_weight_repair.py"
+      ],
+      "test_file": "tests/test_self_healing_weight_repair_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/self_healing_weight_repair.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'spectral_outlier_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free self-rewriting weight-block diagnosis & closed-loop repair for open-weight Sparse MoEs inspired by 'Language Models Can Rewrite Their Own Weights' (Nov 2026): (a) scan_moe_adapter_health(moe_layers, ...) inspecting SwiGLU LoRA factor pairs (w1_A/B, w2_A/B, w3_A/B) and router weights without gradients to detect NaN/Inf bit-flips, heavy-tailed spectral spikes (sigma_1 / median(sigma)), effective stable-rank collapse (||W||_F^2 / sigma_1^2), and dead/saturated sigma_topk router rows; (b) propose_surgical_block_repairs(...) synthesizing sub-0.05% parameter repairs (QR-SVD singular-value winsorization, finite zero-perturbation quarantine, and saturated-router logit recentering orthogonal to healthy domain subspaces); and (c) execute_self_rewriting_repair_loop(...) running the closed-loop inspect -> propose -> deterministic probe eval -> accept iff Delta E < 0 and worst_domain_drift <= +1.0% (else atomic bitwise rollback) cycle with SHA-256 provenance.",
+        "Write tests/test_self_healing_weight_repair_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) injected NaN/Inf & BF16 exponent bit-flip corruption in MoE experts detected and repaired to 100% finite outputs and NLL recovery, (S2) 100x outlier singular-mode spike repaired via QR-SVD spectral winsorization while preserving healthy modes to <1e-5 error, (S3) saturated sigma_topk router row (+25 logit firing on all domains) diagnosed and recentered without disturbing specialist routing, (S4) closed-loop self-rewriting accept vs atomic bitwise rollback when a candidate edit violates the <= +1.0% general-domain guard, and (S5) strict <0.05% parameter-edit budget accounting, validation errors, PRSecurityScanner (0 findings), and ZeroStubAudit cleanliness."
+      ],
+      "pr": 985,
+      "head_sha": "f16dfe7acc99479cd831071a6b1e703937de0d4a"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-02",
+      "title": "feat(swarm): Astra-style sub-0.02% thinking-loop neuron suppression in specialist null-space",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-02-astra-loop-suppression",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/entropy_loop_steering.py"
+      ],
+      "test_file": "tests/test_entropy_loop_steering_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/entropy_loop_steering.py with the exact AGPL-3.0 copyright header in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit), and zero network/subprocess calls.",
+        "Implement training-free Astra-style surgical weight editing to eliminate degenerative thinking loops / low-entropy repetition sinks while modifying <0.02% of model weights (inspired by MIT CSAIL GPT-6 Astra external weight editing): (a) localize_thinking_loop_channels(loop_hidden, productive_hidden, down_proj_or_lora_b, unembed_weight, ...) ranking late-layer output channels / rank-1 directions by loop-vs-productive causal logit contribution and repetition-token affinity; (b) apply_nullspace_loop_suppression_edit_inplace(...) projecting a sparse surgical damping update into the null-space of productive specialist activations (M_prod) under a strict max_edited_param_ratio <= 0.0002 budget; and (c) evaluate_repetition_and_guard_metrics(...) computing n-gram repetition-sink rate, next-token Shannon entropy floor recovery, and paired general/specialist NLL guard compliance.",
+        "Write tests/test_entropy_loop_steering_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) synthetic multi-layer transformer / MoE exhibiting a planted degenerative repetition loop ('Wait, let me recheck...') cured from >80% loop rate to <5% with <0.02% weights edited and zero gradient steps, (S2) exact specialist activation null-space preservation (<1e-5 logit drift on productive math/code states), (S3) parameter-budget enforcement capping edits strictly below max_edited_param_ratio, (S4) safety no-op when loop contrast SNR is below threshold on clean models, and (S5) input validation and security/stub compliance gates."
+      ],
+      "pr": 986,
+      "head_sha": "386f6fdcc8d507968a3c5cc3237c0368d30bc7e3"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-03",
+      "title": "feat(swarm): Ledoit-Wolf Marchenko-Pastur covariance shrinkage and condition-bounded AlphaEdit filter",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-03-marchenko-pastur-alphaedit",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/marchenko_pastur_covariance_guard.py"
+      ],
+      "test_file": "tests/test_marchenko_pastur_covariance_guard_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/marchenko_pastur_covariance_guard.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'operator_norm', 'condition_number'), and zero network/subprocess calls.",
+        "Solve the real-world p/n ~= 1 Marchenko-Pastur oblique-projection blowup discovered empirically in Pilot 1 WSP_A2 (where inverting empirical M_spec in R^2560 from N=2560 tokens yields ||G^*||_2 >> 1 and +66% general-domain NLL explosion): implement (a) compute_oracle_ledoit_wolf_moment(x_2d) computing closed-form optimal linear shrinkage M_shrunk = (1 - rho)*M_emp + rho*(tr(M_emp)/d)*I_d with exact analytical rho in [0, 1] and aspect-ratio gamma = d/N diagnostics; (b) compute_condition_bounded_alphaedit_filter(m_prose, m_spec, *, n_prose, n_spec, eta, tau, max_rank, max_operator_norm=1.05) guaranteeing ||G^*||_2 <= max_operator_norm via automatic spectral-norm damping / Euclidean fallback when oblique conditioning exceeds safety bounds; and (c) audit_filter_stability(g_mat, x_holdout_prose, x_holdout_spec) certifying out-of-sample activation variance non-amplification and specialist preservation.",
+        "Write tests/test_marchenko_pastur_covariance_guard_scenarios.py with the AGPL-3.0 header achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) explicit reproduction of the N=d Marchenko-Pastur oblique blowup (||G_naive||_2 >> 2 and out-of-sample prose explosion) cured to ||G_safe||_2 <= 1.05 and monotonic prose NLL reduction by Ledoit-Wolf + operator-norm clamping, (S2) asymptotic consistency (rho -> 0 as N >> d, recovering exact unshrunk AlphaEdit), (S3) extreme low-sample regime N=8 << d=256 shrinking safely toward isotropic Euclidean projection without NaN/Inf, (S4) multi-layer sequential application across 8 SwiGLU LoRA layers proving zero exponential norm growth across depth, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 988,
+      "head_sha": "ab925470f1d107e19462daa0bf9c6b8c641c5042"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-04",
+      "title": "feat(swarm): unified multi-stage Weight-Space Programming controller orchestrating LOEO partition, SVD, multi-gate, and fine LayerNorm",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-04-unified-wsp-controller",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/unified_wsp_neural_controller.py"
+      ],
+      "test_file": "tests/test_unified_wsp_neural_controller_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/unified_wsp_neural_controller.py with the exact AGPL-3.0 copyright header in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit), and zero network/subprocess calls.",
+        "Compose HiveMind's merged cleanroom open-weight neural-control primitives on main (wsp_alphaedit_control, layer_localized_attribution, lora_svd_mode_surgery, and sigma_router_gate_control — do NOT hard-require unmerged sibling branches so CI on main always passes cleanly!) into a deterministic, zero-gradient 5-stage WeightSpaceController pipeline reproducing the T4 Pilot 1 + S2..S4 breakthrough: Stage 1 finite/spectral preflight sanitization -> Stage 2 LOEO partition into zero-specialist-cost core FoMoE ghost sinks (delta_spec <= +0.010 nats) vs specialist-bearing marginal experts + per-layer causal E0 harm attribution -> Stage 3 layer-localized sinking, rank-r QR-SVD mode surgery, and gentle per-domain orthogonal sigma_topk multi-gate control -> Stage 4 21-point fine LayerNorm guard calibration -> Stage 5 thermodynamic ANSE acceptance gate (Delta E < 0 and worst-domain drift <= +1.0%, else atomic bitwise rollback) with deterministic SHA-256 stage receipts.",
+        "Write tests/test_unified_wsp_neural_controller_scenarios.py with the AGPL-3.0 header (guarding optional gwaya ZeroStubAudit import with try/except ImportError) achieving >= 95.0% standalone line coverage across 5 deterministic end-to-end scenarios: (S1) full 5-stage recovery of a prose-regressing multi-layer Sparse MoE (simultaneous rogue high-norm expert_3 + LayerNorm drift + late-layer prose interference) clearing <= +1.0% general guard and retaining >92% specialist NLL gain, (S2) core-vs-marginal LOEO partition outperforming naive full sinking by preserving marginal specialist expert capacity via QR-SVD + gentle multi-gate, (S3) automatic atomic bitwise rollback when a candidate fails the thermodynamic ANSE acceptance gate, (S4) deterministic idempotency & SHA-256 provenance verification across repeated runs, and (S5) input validation and security/stub compliance gates."
+      ],
+      "pr": 989,
+      "head_sha": "2cebb4cfc7adbd52915372d6bd0b5ca7911ac2a3"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-05",
+      "title": "feat(swarm): decision-energy rank-1 weight steering for training-free tool-calling and structured skill injection",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-05-decision-skill-steering",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/decision_skill_weight_steering.py"
+      ],
+      "test_file": "tests/test_decision_skill_weight_steering_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/decision_skill_weight_steering.py with the exact AGPL-3.0 copyright header in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit), and zero network/subprocess calls.",
+        "Implement training-free Decision / Energy-Based skill weight steering (the 3rd pillar of Weight-Space Programming: steering raw open weights for targeted skills such as structured tool calling without gradient descent): (a) compute_contrastive_skill_direction(pos_hidden, neg_hidden, preserve_hidden, ...) extracting a ridge-whitened skill-inducing direction in the null-space of general & specialist preserve activations; (b) search_decision_energy_rank1_edit(module_or_lora, skill_dir, unembed_target_dir, eval_energy_fn, ...) evaluating a closed-form grid of rank-1 parameter updates Delta W = alpha * u_out @ v_in^T (bounded to <0.02% effective rank/norm perturbation) under an objective Decision Energy E(alpha) combining tool-call delimiter/schema NLL gain with general-domain drift Maximum Pain (1e6 on >+1.0% regression); and (c) apply_verified_skill_edit_inplace(...) committing the energy-minimizing edit iff Delta E < 0 with atomic rollback and SHA-256 receipt.",
+        "Write tests/test_decision_skill_weight_steering_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) training-free injection of structured tool-call token preference on a multi-layer MoE/dense model lowering tool-call NLL by >25% while keeping general prose drift <= +0.5%, (S2) exact preserve-subspace orthogonality (<1e-5 drift on protected math/code activations), (S3) ANSE Maximum Pain rejection & bitwise rollback when all candidate alphas violate the +1.0% general-domain guard, (S4) LoRA factor-space rank-1 fold-in without increasing adapter rank r, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 990,
+      "head_sha": "73a75c7ff8eb11f2e0030c6b8f0dc58b8753a417"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-06",
+      "title": "feat(swarm): TIES/DARE sign-consensus and prose-nullspace task-arithmetic merger for distributed MoE rounds",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-06-ties-dare-moe-merger",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/ties_dare_moe_merger.py"
+      ],
+      "test_file": "tests/test_ties_dare_moe_merger_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/ties_dare_moe_merger.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'sign_consensus_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free task-arithmetic merging for asynchronous distributed OpenDiLoCo open-weight Sparse MoE LoRA checkpoints so worker deltas never re-introduce general-prose drift upon assimilation: (a) trim_and_elect_sign_ties(deltas, *, density_top_p=0.25) performing magnitude trimming, dominant-sign election, and disjoint mean aggregation across K peer checkpoints while neutralizing opposing gradient sign cancellations; (b) dare_rescale_and_svd_compress_lora(peer_lora_pairs, *, drop_rate, target_rank, seed) merging multiple rank-r peer SwiGLU LoRA factor pairs (B_k, A_k) back into an exact rank-r (B_merged, A_merged) adapter via deterministic DARE rescaling + exact thin QR-SVD without rank inflation; and (c) merge_moe_checkpoints_with_prose_guard(...) projecting merged adapter deltas orthogonal to general-prose principal modes (via Ledoit-Wolf shrunk M_prose) and enforcing ANSE <= +1.0% general-domain guard acceptance with atomic parent rollback and SHA-256 receipt.",
+        "Write tests/test_ties_dare_moe_merger_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) 4-peer specialist MoE merge (code, math, exoplanet, stellar) outperforming naive uniform averaging on multi-domain NLL by resolving sign conflicts while clearing <= +1.0% general-domain guard, (S2) exact rank-r preservation when merging K=4 rank-8 SwiGLU LoRA adapters via QR-SVD without materializing dense matrices, (S3) Byzantine / noisy peer outlier resilience via TIES trim + sign election + ANSE rollback on poisoned delta, (S4) router_frag LayerNorm tail protection preventing cumulative LayerNorm drift across multi-round merges, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 991,
+      "head_sha": "6a08b04c8a25eb616877d6966d2ad5d0b99bb3aa"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-07",
+      "title": "feat(swarm): quantization-compensated Weight-Space Programming and LoftQ prose-nullspace LoRA error absorption",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-07-quant-compensated-wsp",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/quantization_compensated_wsp.py"
+      ],
+      "test_file": "tests/test_quantization_compensated_wsp_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/quantization_compensated_wsp.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'quant_error_fro', 'anse_energy'), and zero network/subprocess calls.",
+        "Ensure Weight-Space Programming edits survive 4-bit/8-bit consumer-GPU quantization (HiveMind 8 GB VRAM Golden Invariant) without re-violating the <= +1.0% general-domain guard: implement (a) symmetric_group_quantize_dequantize(weight, *, bits=4, group_size=32) deterministic CPU block quantizer (supporting 4-bit and 8-bit groupwise quantization with exact Frobenius & max-abs error diagnostics); (b) compensate_quantization_error_via_lora_svd(w_target, *, rank, bits=4, group_size=32, num_alternating_steps=3, m_prose=None, prose_weight=2.0) alternating LoftQ-style quantized base + thin QR-SVD rank-r LoRA residual decomposition with optional prose-covariance right-weighting so quantization error along general-prose principal modes is preferentially absorbed into the high-precision LoRA adapter; and (c) quantize_and_verify_moe_wsp_layer(...) quantizing edited MoE/dense layers under an ANSE <= +1.0% general-domain drift guard with atomic FP32/BF16 fallback and deterministic SHA-256 provenance receipt.",
+        "Write tests/test_quantization_compensated_wsp_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) 4-bit groupwise quantization of a WSP-edited MoE layer where naive round-to-nearest re-breaks the general-prose guard (>+1.5% drift) while LoftQ prose-weighted rank-8 LoRA compensation restores <= +0.25% general drift and preserves >95% specialist NLL gain, (S2) monotonic quantization residual Frobenius error decrease across alternating LoftQ steps, (S3) 8-bit vs 4-bit group-size boundary handling (including non-divisible column dimensions via clean padding/slicing), (S4) ANSE Maximum Pain rejection & atomic fallback when extreme 4-bit distortion violates the +1.0% guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 993,
+      "head_sha": "77b9ebc71ade2f41d6c858ac6c44b791722be16b"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-08",
+      "title": "feat(swarm): weight-space Representation Engineering circuit breaker and false-refusal abliteration for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-08-repe-circuit-breaker",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/representation_circuit_breaker.py"
+      ],
+      "test_file": "tests/test_representation_circuit_breaker_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/representation_circuit_breaker.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'trigger_suppression_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free Weight-Space Representation Engineering (LAT / Circuit Breakers) for open-weight Sparse MoEs to neutralize planted backdoor/hijack trigger directions while eliminating false over-refusals on benign cybersecurity/code prompts (E7_cyber / E1_code) with zero gradient descent: (a) extract_lat_control_direction(pos_acts, neg_acts, *, protect_acts=None, shrink_protect=True) computing Linear Artificial Tomography (LAT) paired-difference principal directions projected strictly into the null-space of protected general & specialist activations; (b) apply_weight_space_circuit_breaker_inplace(out_proj_or_lora_b, hijack_dir, false_refusal_dir, *, hijack_damp=1.0, false_refusal_damp=0.85, max_norm_delta_ratio=0.05) surgically orthogonalizing output weight columns / SwiGLU w2_B factors against hijack directions and false-refusal directions under a strict norm-delta budget; and (c) execute_verified_circuit_breaker(...) gating commit on ANSE <= +1.0% general/specialist NLL guard compliance with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_representation_circuit_breaker_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) simultaneous >90% neutralization of a planted prompt-hijack trigger circuit and recovery of benign cybersecurity specialist NLL from false-refusal suppression while keeping general prose drift <= +0.3%, (S2) exact protected-subspace invariance (<1e-5 output drift on protected math/code states), (S3) norm-budget clamping and ANSE rollback when an uncalibrated direction harms general prose, (S4) SwiGLU LoRA w2_B rank-preserving surgery without dense matrix materialization, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 994,
+      "head_sha": "d213f7a9b45db41c41a4e5b26bf0496c43b10cc2"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-09",
+      "title": "feat(swarm): deterministic safetensors open-weight MoE surgery doctor and offline ANSE preflight CLI",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-09-wsp-checkpoint-doctor",
+      "touches_gateway": false,
+      "target_files": [
+        "scripts/hivemind_wsp_checkpoint_doctor.py"
+      ],
+      "test_file": "tests/test_hivemind_wsp_checkpoint_doctor.py",
+      "requirements": [
+        "Create scripts/hivemind_wsp_checkpoint_doctor.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'norm_ratio', 'anse_energy'), zero outbound network calls, and passing tests/test_no_lateral_movement.py audit_source_for_lateral_movement with 0 violations.",
+        "Provide an offline CPU-only open-weight Sparse MoE checkpoint inspector & preflight surgical doctor for CrowdLoRA bucket checkpoints (.safetensors or in-memory tensor dicts): (a) inspect_moe_bucket_safetensors(buckets_or_path, *, num_layers, num_experts, rank, hidden_dim, inter_dim) auditing per-layer/per-expert Frobenius norms, FoMoE zero-sink status, router_frag LayerNorm tail drift vs 1.0, singular-value spectral spikes, and rogue high-norm unscored experts (like expert_3 ||w1_B||=42.5); (b) apply_offline_ghost_sink_and_ln_surgery(buckets, *, sink_experts, active_layers=None, lambda_ln=0.65, base_ln_tail=None) producing a sanitized checkpoint dict with exact parameter-edit ratio and SHA-256 provenance without requiring GPU VRAM; and (c) CLI (--inspect / --apply-surgery / --json / Markdown) with exit code 2 when corrupted/rogue blocks fail health thresholds.",
+        "Write tests/test_hivemind_wsp_checkpoint_doctor.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) detection of rogue high-norm expert_3 + LayerNorm tail drift + NaN corruption on a synthetic multi-layer bucket safetensors file, (S2) layer-localized ghost-sink + lambda_ln=0.65 surgery reproducing exact zero expert B-matrices on active layers while preserving non-active layers bitwise, (S3) safetensors disk round-trip & SHA-256 determinism, (S4) CLI --inspect / --apply-surgery / --json exit codes (0 healthy, 2 unhealthy), and (S5) lateral-movement AST audit, PRSecurityScanner (0 findings), and FORBIDDEN_ADDED cleanliness."
+      ],
+      "pr": 995,
+      "head_sha": "217c4097ecd7534be2e0d461d51662221dfa108e"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-10",
+      "title": "feat(swarm): cross-layer residual interference cancellation and beneficial-anchor layer protection for Sparse MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-10-cross-layer-residual-anchor",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/cross_layer_residual_nullspace.py"
+      ],
+      "test_file": "tests/test_cross_layer_residual_nullspace_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/cross_layer_residual_nullspace.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'anchor_gain_nats', 'anse_energy'), and zero network/subprocess calls.",
+        "Generalize the empirical T4 Stage S2 discovery (where layer 17 contributes -0.2516 nats of general-domain E0 benefit while adjacent layers 18-19 inject +0.0279 nats of constructive prose drift) into a training-free Cross-Layer Residual Stream Controller: (a) identify_beneficial_anchor_and_interfering_layers(layer_e0_harm_nats, *, anchor_threshold_nats=-0.015, harm_threshold_nats=0.002) partitioning MoE depth into protected beneficial anchor layers, neutral layers, and interfering layers; (b) project_downstream_lora_b_orthogonal_to_anchor(anchor_deltas, downstream_lora_b, *, protect_specialist_deltas=None, max_rank_proj=8) modifying downstream interfering w2_B factors so their general-prose output deltas cannot destructively overwrite upstream beneficial anchor representations while preserving specialist subspaces; and (c) optimize_cross_layer_residual_surgery(...) committing edits only when ANSE Delta E < 0 and worst-domain drift <= +1.0% with atomic rollback and SHA-256 receipt.",
+        "Write tests/test_cross_layer_residual_nullspace_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) synthetic 8-layer MoE with a planted beneficial anchor layer (layer 5) overwritten by interfering layers 6-7, proving anchor protection + downstream orthogonalization outperforms uniform sinking on both E0 and specialist NLL, (S2) exact bitwise preservation of anchor layer weights, (S3) specialist residual subspace preservation (<1e-5 specialist delta distortion), (S4) ANSE Maximum Pain rollback on infeasible guard violation, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 996,
+      "head_sha": "c69aa43fee511b39e9a4aabd97702f4f5a72e6df"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-11",
+      "title": "feat(swarm): Wanda/OBS activation-weighted LoRA surgical sparsification with prose-curvature guard",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-11-wanda-obs-lora-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/fisher_kfac_diagonal_surgeon.py"
+      ],
+      "test_file": "tests/test_fisher_kfac_diagonal_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/fisher_kfac_diagonal_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'saliency_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free Wanda / Optimal-Brain-Surgeon (OBS) activation-weighted parameter surgery for open-weight Sparse MoE LoRA adapters to surgically zero only prose-inflating / low-specialist-saliency coordinates while compensating remaining coordinates in closed form: (a) compute_discriminative_wanda_saliency(weight_delta, x_prose, x_spec, *, eps=1e-8) scoring each weight coordinate (i, j) by its specialist-vs-prose Wanda activation-weighted saliency |Delta W_{ij}| * ||x_spec_j||_2 / (||x_prose_j||_2 + eps); (b) apply_obs_compensated_row_surgery(weight_delta, mask_zero, h_spec_inv_diag_or_woodbury) pruning low-saliency / prose-harming coordinates with closed-form diagonal/Woodbury Optimal Brain Surgeon second-order compensation on specialist activations; and (c) execute_wanda_obs_moe_surgery(...) gating commit on ANSE <= +1.0% general-domain guard and specialist NLL retention with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_fisher_kfac_diagonal_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) surgical removal of prose-corrupting weight coordinates outperforming naive magnitude pruning on specialist NLL while clearing <= +1.0% general-prose guard, (S2) OBS second-order compensation strictly lowering specialist reconstruction error vs uncompensated masking, (S3) budget enforcement on edited parameter fraction, (S4) ANSE Maximum Pain atomic rollback on over-pruning, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 997,
+      "head_sha": "18b5e32d50175e4f33e0929fc9b7244b7c894f8b"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-12",
+      "title": "feat(swarm): AlphaEdit-MEMIT multi-layer closed-form SwiGLU fact and skill editor in general-prose null-space",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-12-alphaedit-memit-moe",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/rome_memit_knowledge_editor.py"
+      ],
+      "test_file": "tests/test_rome_memit_knowledge_editor_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/rome_memit_knowledge_editor.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'edit_efficacy_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free AlphaEdit-MEMIT closed-form multi-layer FFN/LoRA weight editing for open-weight SwiGLU / Sparse MoE models (distributing targeted key-value residual updates across critical mid/late layers strictly inside the null-space of preserved general-prose & existing specialist keys): (a) compute_nullspace_projector_from_keys(preserve_keys, *, sv_threshold=1e-2) extracting exact SVD null-space projector P_0 of preserved key activations; (b) solve_alphaedit_memit_layer_delta(k_edit, r_residual, p_null, c_key_cov, *, reg_lambda=1e-2) solving the closed-form AlphaEdit normal equation Delta W = R K^T P_0 (K P_0 K^T P_0 + C P_0 + lambda I)^{-1} P_0 with zero distortion on preserved null-space keys; and (c) distribute_multilayer_memit_moe_edits(...) spreading residual targets across selected layers/experts with rank-preserving SwiGLU LoRA w2 fold-in, ANSE <= +1.0% general-domain guard verification, atomic rollback, and SHA-256 provenance receipt.",
+        "Write tests/test_rome_memit_knowledge_editor_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) simultaneous batch injection of multiple targeted key-value skill associations across 3 mid-to-late MoE layers achieving >90% target efficacy while keeping general-prose drift <= +0.2%, (S2) exact null-space preservation (<1e-5 output drift on protected general/specialist keys vs naive unprojected MEMIT breaking general prose), (S3) multi-layer residual damping stability vs single-layer ROME norm spike, (S4) ANSE Maximum Pain rollback on conflicting/infeasible edits, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 999,
+      "head_sha": "c859a9f0205c4422c7ed96df47bf1ab8fdd5f0e0"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-13",
+      "title": "feat(swarm): DeepSeek-V3 auxiliary-loss-free router bias weight calibration for open-weight sigma_topk MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-13-router-bias-load-balance",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/moe_load_balance_bias_controller.py"
+      ],
+      "test_file": "tests/test_moe_load_balance_bias_controller_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/moe_load_balance_bias_controller.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'load_cv', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free DeepSeek-V3-style auxiliary-loss-free router bias weight calibration for open-weight sigma_topk Sparse MoE routers to cure router collapse & dead-expert starvation without corrupting expert weight subspaces or general-prose gates: (a) measure_expert_topk_utilization(router_logits, *, top_k=2, active_experts=None) computing exact token-routing fractions, Gini/CV load imbalance, and dead-expert counts; (b) calibrate_router_bias_auxiliary_free(router_linear_or_bias, mlp_inputs, *, target_utilization=None, protect_sink_experts=(), max_iters=25, step_size=0.15) iteratively adjusting only the E-parameter router bias vector (<= 0.001% of layer parameters) to equalize active specialist utilization while keeping FoMoE ghost sinks properly routed on prose; and (c) apply_verified_router_bias_calibration_inplace(...) gating commit on ANSE <= +1.0% general-domain guard and improved/preserved specialist NLL with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_moe_load_balance_bias_controller_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) collapsed 8-expert sigma_topk router (1 expert taking >90% traffic, 3 dead specialists) rebalanced to <0.15 CV utilization in <25 bias-only iterations while improving multi-domain specialist NLL and clearing <= +1.0% general guard, (S2) exact preservation of FoMoE ghost-sink routing on general prose, (S3) strictly <0.01% parameter modification (router matrix W untouched bitwise, only bias b updated), (S4) ANSE Maximum Pain atomic rollback on forced adverse target distribution, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1000,
+      "head_sha": "d3577dd213e95a8237478e0a6a606dbcbee5193a"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-14",
+      "title": "feat(swarm): post-surgery final LayerNorm and unembedding temperature/ECE weight calibration for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-14-ln-temperature-calibration",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/logit_calibration_temperature_surgeon.py"
+      ],
+      "test_file": "tests/test_logit_calibration_temperature_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/logit_calibration_temperature_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free post-surgery final LayerNorm / RMSNorm scale-and-bias calibration to eliminate logit overconfidence (Expected Calibration Error / Brier / NLL inflation) after MoE expert sinking or LoRA merging by folding optimal scalar/channelwise temperature directly into final norm weights with zero runtime overhead: (a) compute_token_nll_and_ece(logits, targets, *, num_bins=15) computing exact next-token NLL, Expected Calibration Error (ECE), and Shannon entropy; (b) optimize_guard_constrained_ln_scale_and_interpolation(base_ln_w, base_ln_b,moe_ln_w, moe_ln_b, pre_ln_prose, targets_prose, pre_ln_spec, targets_spec, unembed_fn, *, general_guard_rel=0.005) jointly searching (lambda_ln, tau_temp) and folding 1/tau_temp directly into final LayerNorm weights/bias; and (c) apply_verified_ln_temperature_surgery_inplace(...) committing only when ANSE Delta E < 0 and general drift <= +1.0% with atomic rollback and SHA-256 receipt.",
+        "Write tests/test_logit_calibration_temperature_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) overconfident post-surgery MoE logits calibrated via folded LayerNorm temperature + lambda_ln interpolation, simultaneously lowering ECE by >40%, preserving specialist NLL gain, and clearing <= +0.5% general guard, (S2) exact mathematical equivalence between runtime logit division by tau and zero-overhead LayerNorm weight/bias scaling, (S3) RMSNorm (no bias) vs LayerNorm (with bias) compatibility, (S4) ANSE Maximum Pain atomic rollback on infeasible guard violation, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1001,
+      "head_sha": "843663db03c3f786792d6eb199af1ac4c822f85d"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-15",
+      "title": "feat(swarm): orthogonal multi-gate specialist router preserver and end-to-end WSP S4 production adapter pipeline",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-15-s4-multigate-pipeline",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/orthogonal_multigate_router_surgeon.py"
+      ],
+      "test_file": "tests/test_orthogonal_multigate_router_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/orthogonal_multigate_router_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'oof_snr_margin', 'anse_energy'), and zero network/subprocess calls.",
+        "Codify the winning T4 Stage S4 + virgin vault_skip160 architecture (WSP_S4_multigate_only: mean_diff = -0.5550 nats, E0 = +0.119% on virgin vault, surpassing uncorrected C2_final's -0.5478 nats) into a dedicated cleanroom Orthogonal Multi-Gate Specialist Preserver: (a) partition_sink_vs_preserved_specialists(expert_e0_harm_nats, expert_spec_loss_when_zeroed, *, spec_preserve_floor_nats=0.015, prose_harm_floor_nats=0.002) separating pure prose-harming/rogue ghost-sink experts (e.g. {0,1,3}) from dual-active specialist experts (e.g. expert_5 with +0.0278 nats specialist value); (b) fit_oof_orthogonal_multigate_row_update(router_row, x_prose, domain_spec_activations, *, router_beta=0.35, min_oof_snr=0.25, n_folds=2) computing a 2-fold out-of-fold SNR-gated rank-1 router row shift strictly orthogonal to the joint span of all specialist domain means so preserved specialists close on general prose while firing unimpeded on specialist inputs; and (c) execute_s4_multigate_moe_surgery(...) combining selective FoMoE ghost sinking, beneficial-anchor layer protection, and orthogonal multi-gate router surgery under the ANSE <= +1.0% general-domain guard with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_orthogonal_multigate_router_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) synthetic 8-expert sigma_topk MoE with 3 rogue/prose-harming experts + 1 dual-active specialist (expert_5), proving S4 selective sinking + orthogonal multi-gate beats full {0,1,3,5} sinking on specialist NLL AND beats uncorrected MoE while clearing E0 <= +0.5%, (S2) exact orthogonality (<1e-5 router logit change on all specialist domain centroids), (S3) 2-fold OOF SNR anti-overfitting gate rejecting pure random Gaussian calibration noise with zero router mutation, (S4) ANSE Maximum Pain atomic rollback on adversarial infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1002,
+      "head_sha": "d9ce20d00c77ca89121c3976a595226ecca50f44"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-16",
+      "title": "feat(swarm): monotone multi-stage WSP composition pipeline with per-stage ANSE ratchet and rollback checkpoints",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-16-monotone-wsp-pipeline",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/monotone_wsp_stage_composer.py"
+      ],
+      "test_file": "tests/test_monotone_wsp_stage_composer_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/monotone_wsp_stage_composer.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'stage_delta_nats', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Monotone Multi-Stage Weight-Space Programming (WSP) Composer that chains heterogeneous open-weight surgery stages (e.g., Stage 1 self-healing/ghost-sink -> Stage 2 cross-layer anchor protection -> Stage 3 orthogonal multi-gate router surgery -> Stage 4 folded LayerNorm temperature calibration -> Stage 5 4-bit quantization compensation) under a strict per-stage ANSE thermodynamic ratchet (Delta E_stage < 0 and worst-domain drift <= +1.0% vs pristine base): (a) WSPStageSpec & WSPStageReceipt dataclasses capturing stage name, parameter-edit budget, pre/post SHA-256 tensor digests, domain NLL vector, and ANSE energy; (b) run_monotone_wsp_stage_pipeline(state_dict, stages, eval_fn, *, general_guard_rel=0.01, max_total_edit_fraction=0.05, skip_regressing_stage=True) committing each stage only if it strictly lowers ANSE energy while keeping cumulative edited parameters <= budget and general guard intact, cleanly skipping/rolling back any regressing stage without losing prior stage gains; and (c) verify_holdout_vault_single_shot(champion_state, base_state, vault_eval_fn, *, vault_lock_state) enforcing single-shot holdout evaluation (raising an error on any second vault access attempt to prevent adaptive overfitting).",
+        "Write tests/test_monotone_wsp_stage_composer_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) 4-stage synthetic open-weight MoE surgery pipeline monotonically lowering ANSE energy across every accepted stage while clearing <= +1.0% general guard, (S2) mid-pipeline regressing/corrupting stage automatically rolled back bitwise while preserving Stage 1-2 improvements and continuing to Stage 4, (S3) cumulative edited-parameter fraction ceiling enforcement, (S4) single-shot virgin holdout vault lock rejecting any second evaluation call, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1003,
+      "head_sha": "38e8d9d6ce57231220ddf485e8385a2eb4e1c1df"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-17",
+      "title": "feat(swarm): StreamingLLM attention-sink & GQA value-output null-space stabilizer for open-weight models",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-17-attention-sink-kv-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/attention_sink_kv_surgeon.py"
+      ],
+      "test_file": "tests/test_attention_sink_kv_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/attention_sink_kv_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'sink_norm_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free Grouped-Query Attention (GQA) massive-activation / attention-sink & o_proj null-space surgery for open-weight models (inspired by Sun et al. 2024 'Massive Activations in Large Language Models' & Xiao et al. 'StreamingLLM') to prevent attention-sink residual spikes from corrupting downstream MoE routers while preserving BOS/anchor attention sink stability: (a) detect_massive_sink_heads_and_channels(attn_head_outputs, token_positions, *, sink_positions=(0, 1, 2, 3), spike_ratio_threshold=5.0) identifying GQA query/KV heads and residual channels carrying benign BOS attention sinks vs mid-sequence rogue residual spikes; (b) project_oproj_rogue_spike_into_prose_nullspace(o_proj_weight, rogue_head_slice, rogue_dir, preserve_sink_acts, *, damp_alpha=0.85, max_norm_delta_ratio=0.03) surgically damping mid-sequence rogue head output directions inside the null-space of BOS/anchor sink activations and general-prose keys without altering KV-cache dimensions or RoPE frequencies; and (c) execute_verified_attention_sink_surgery(...) committing edits only when ANSE Delta E < 0 and general/long-context guard <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_attention_sink_kv_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) synthetic GQA + MoE block where a mid-sequence attention spike misroutes tokens into wrong MoE experts, cured by null-space o_proj surgery (>80% spike suppression, improved specialist NLL, general drift <= +0.3%), (S2) exact preservation (<1e-5 drift) of BOS positions 0..3 attention-sink anchor representations, (S3) norm-delta budget enforcement & zero KV-cache shape change, (S4) ANSE Maximum Pain atomic rollback when BOS anchor guard is violated, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1005,
+      "head_sha": "a0d84c798957b9544145bfd6de8b0a5751987933"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-18",
+      "title": "feat(swarm): Byzantine-resilient Multi-Krum & spectral-norm-guarded WSP delta aggregator in prose null-space",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-18-byzantine-wsp-aggregator",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/byzantine_wsp_delta_aggregator.py"
+      ],
+      "test_file": "tests/test_byzantine_wsp_delta_aggregator_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/byzantine_wsp_delta_aggregator.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'krum_distance', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Byzantine-Resilient Federated Weight-Space Programming (WSP) Delta Aggregator so decentralized volunteer/peer LoRA & WSP weight edits can be safely merged into open-weight Sparse MoE models under HiveMind Pillar 3 Byzantine resilience: (a) screen_peer_wsp_deltas_spectral_and_sparsity(peer_deltas, *, max_edit_fraction=0.05, max_spectral_spike_ratio=3.5) rejecting NaN/Inf, dense flood edits, and rank-1 Trojan spectral spikes before aggregation; (b) multi_krum_nullspace_aggregate(peer_deltas, *, num_byzantine_f, select_m=None, p_null=None) filtering up to f < (n - 2)/2 Byzantine poisoned weight deltas via pairwise Euclidean Multi-Krum selection and projecting the surviving consensus delta strictly into the AlphaEdit general-prose null-space P_0; and (c) apply_verified_byzantine_wsp_round(...) committing the consensus edit only when ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_byzantine_wsp_delta_aggregator_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) 7 volunteer WSP peers (5 honest specialist improvers + 2 Byzantine prose-poisoning/sign-flipping attackers, f=2), proving Multi-Krum + null-space aggregation rejects both attackers, improves specialist NLL, and keeps general prose drift <= +0.2% (whereas naive mean corrupts general prose), (S2) rank-1 Trojan spectral-spike pre-filter catching norm-matched backdoor deltas, (S3) exact prose null-space invariance (<1e-5 drift on protected keys), (S4) ANSE Maximum Pain atomic rollback when majority corruption exceeds f, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1007,
+      "head_sha": "a3f98f1a43e5a1536ad78d90fe6fc97976797c78"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-19",
+      "title": "feat(swarm): lifelong sequential null-space basis tracker for non-interfering multi-round WSP skill editing",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-19-sequential-nullspace-memory",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/sequential_nullspace_memory.py"
+      ],
+      "test_file": "tests/test_sequential_nullspace_memory_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/sequential_nullspace_memory.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'retention_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Lifelong Sequential Null-Space Basis Tracker (extending Fang et al. ICLR 2025 AlphaEdit sequential editing to multi-round open-weight skill programming) so dozens of sequential weight-space edits can be applied over time without overwriting general prose OR previously injected skills: (a) SequentialNullspaceBasis stateful orthonormal basis tracker maintaining protected general-prose directions U_0 plus incrementally appended orthonormalized key directions U_{1..t} from prior accepted WSP rounds with explicit capacity/free-dimension monitoring (remaining_null_rank); (b) solve_sequential_guarded_wsp_update(k_new, v_target_delta, basis, *, ridge_lambda=1e-2, min_null_rank=4) solving the closed-form minimum-norm update strictly inside P_t = I - U_t U_t^T and refusing edits cleanly before null-space exhaustion; and (c) commit_sequential_wsp_round_inplace(...) committing round t+1 and expanding U_{t+1} only when ANSE Delta E < 0 and both general-prose and all historical round 1..t skill guards remain <= +1.0% with atomic rollback and SHA-256 receipt.",
+        "Write tests/test_sequential_nullspace_memory_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) 6 sequential WSP skill-injection rounds on the same open-weight FFN/LoRA block retaining >95% efficacy across ALL 6 skills AND <= +0.2% general prose drift (whereas stateless sequential editing overwrites rounds 1-3), (S2) exact orthogonality (<1e-5 drift on historical round keys after subsequent rounds), (S3) null-space capacity exhaustion detection cleanly halting before rank collapse, (S4) ANSE Maximum Pain atomic rollback leaving both weights and basis U_t untouched on an infeasible round, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1009,
+      "head_sha": "24b0423b78d30487411870cc7c9f98e2d726b652"
+    },
+    {
+      "id": "HM-S35-02",
+      "title": "feat(swarm,roadmap): Season 35 Auto Open-Weight S5 PASS-Synergy Engine, CLI & Master Roadmap",
+      "status": "merged",
+      "branch": "feat/s35-auto-open-weight-pass-synergy-roadmap",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/auto_open_weight_engine.py",
+        "scripts/hivemind_auto_open_weight.py",
+        "docs/AUTO_OPEN_WEIGHT_CAPABILITY_PLAN.md",
+        "ROADMAP.md"
+      ],
+      "test_file": "tests/test_auto_open_weight_engine_scenarios.py",
+      "requirements": [
+        "Synthesize all 4 PASS WSP families into S5 PASS-Synergy Engine + CLI + ROADMAP.md Section 3.25."
+      ],
+      "pr": 1008,
+      "head_sha": "bdb81da4"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-20",
+      "title": "feat(swarm): HM-S35-04/05 automatic OpenTrainer post-round WSP surgery hook and ExpertRegistry canary gate",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-20-opentrainer-auto-wsp-hook",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/opentrainer_auto_wsp_hook.py"
+      ],
+      "test_files_hint": "tests/test_opentrainer_auto_wsp_hook_scenarios.py",
+      "test_file": "tests/test_opentrainer_auto_wsp_hook_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/opentrainer_auto_wsp_hook.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'delta_anse_energy', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement HM-S35-04 & HM-S35-05 — Automatic Post-Outer-Round WSP Surgery Hook & ExpertRegistry Promotion Gate (self-contained on origin/main with zero dependency on unmerged PRs): (a) PostRoundWSPHookConfig & PostRoundWSPLineageReceipt dataclasses binding outer DiLoCo/QLoRA round_id, parent_checkpoint_sha256, raw_outer_sha256, sanitized_s5_sha256, raw_anse_energy, s5_anse_energy, general_rel_drift, and promotion_stage ('rejected_fallback_raw' | 'rejected_fallback_parent' | 'promoted_shadow' | 'promoted_live'); (b) run_post_outer_round_auto_wsp_hook(raw_outer_state, base_domain_nll, eval_fn, *, parent_state=None, layer_e0_harm_nats, expert_e0_harm_nats, expert_spec_loss_when_zeroed, layer_prose_inputs=None, layer_specialist_inputs=None, base_final_ln_w=None, base_final_ln_b=None, round_id='round_0', config=None) automatically diagnosing & applying CPU-only S5 PASS-Synergy surgery (beneficial-anchor layer protection + selective ghost-sink zeroing + 2-fold OOF SNR-gated orthogonal multi-gate suppression + folded final-norm temperature calibration under monotone ANSE ratchet) to a freshly completed nocturnal outer round, promoting the sanitized checkpoint iff s5_anse_energy < raw_anse_energy and general_rel_drift <= general_guard_rel (and cleanly falling back to raw_outer_state or parent_state when surgery does not improve energy); and (c) evaluate_shadow_to_live_canary_gate(lineage_receipt, probe_pass_count, probe_total, *, min_pass_ratio=1.0, shadow_general_drift_rel=0.0, max_general_drift_rel=0.01) gating candidate -> shadow -> live promotion on 15/15 router probes + PASS WSP lineage receipt.",
+        "Write tests/test_opentrainer_auto_wsp_hook_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) end-to-end nocturnal DiLoCo outer round producing an E0-drifted MoE checkpoint (+3.2% E0) automatically rescued by the post-round S5 hook into a PASS shadow candidate (E(S5) < E(raw) < E(base), E0 <= +1.0%), (S2) already-clean outer round where surgery yields zero gain cleanly keeps raw_outer_state bitwise without regression, (S3) shadow -> live canary promotion passing at 15/15 probes vs blocked at 14/15 probes or drifted E0, (S4) corrupted/infeasible round rolling back to parent checkpoint with ANSE Maximum Pain receipt, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1012,
+      "head_sha": "acb2e88e516c0d95687cc9d092d93f7e7a76cf10"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-21",
+      "title": "feat(swarm): HM-S35-06/07 volunteer 8GB Gamer-Whisper WSP calibration workunit and 4-bit NF4 edge exporter",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-21-volunteer-wsp-workunit-nf4",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/volunteer_wsp_workunit_exporter.py"
+      ],
+      "test_file": "tests/test_volunteer_wsp_workunit_exporter_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/volunteer_wsp_workunit_exporter.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_gap_nats', 'vram_budget_mib', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement HM-S35-06 & HM-S35-07 from docs/AUTO_OPEN_WEIGHT_CAPABILITY_PLAN.md — Volunteer 8 GB Gamer-Whisper WSP Calibration Workunit & 4-Bit NF4 Edge Exporter: (a) VolunteerWSPWorkunitSpec & VolunteerWSPDeltaSubmission enforcing std_8gb <= 6656 MiB WDDM VRAM ceiling, <1.5s game preemption checkpointing, corporate/managed machine refusal (is_corporate_managed=True immediately rejected), and <50 MB/h rank-bounded compressed WSP delta payload estimation; (b) aggregate_volunteer_wsp_workunits_nullspace(submissions, p_null, *, max_byzantine_peers=1) projecting accepted volunteer rank-r deltas into AlphaEdit prose null-space P_0 and aggregating via Multi-Krum distance filtering to reject poisoned/NaN/norm-spiked peers; and (c) export_nf4_compensated_edge_blocks(fp32_edited_weight, hessian_diag, *, block_size=64) folding S5 continuous weight edits into canonical 16-level NormalFloat4 (NF4) quantized blocks with GPTQ-style diagonal-Hessian intra-block error feedback so 8 GB consumer GPUs retain <0.02 nat NLL gap vs FP32.",
+        "Write tests/test_volunteer_wsp_workunit_exporter_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) 7 home-PC volunteer workunits with 2 Byzantine poisoned peers aggregated cleanly inside prose null-space P_0 with <1e-6 prose key drift and <50 MB/h payload budget, (S2) strict refusal of corporate/managed hosts, >6656 MiB VRAM requests, and game-active preemption pause (<1.5s budget), (S3) 4-bit NF4 Hessian-compensated edge export strictly beating naive round-to-nearest NF4 reconstruction error and preserving held-out specialist gain within <0.02 nats of FP32, (S4) deterministic SHA-256 workunit & edge-export receipt verification, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1013,
+      "head_sha": "9ad1b6b073617e5adf4605ee6ae685f0d50305c6"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-22",
+      "title": "feat(swarm): HM-S35-08 certified algebraic soundness verifier for S5 weight-space programming invariants",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-22-wsp-formal-invariant-verifier",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/wsp_formal_invariant_verifier.py"
+      ],
+      "test_file": "tests/test_wsp_formal_invariant_verifier_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/wsp_formal_invariant_verifier.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'max_residual_norm', 'energy_delta', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement HM-S35-08 runtime mathematical proof-obligation & floating-point soundness verifier for Generation-S5 Weight-Space Programming edits: (a) verify_projector_idempotence_and_symmetry(p_null, *, tol=1e-6) certifying ||P_0^2 - P_0||_F <= tol, ||P_0^T - P_0||_F <= tol, and eigenvalue spectrum in [0, 1]; (b) verify_preserved_key_invariance(delta_w, k_preserved, *, tol=1e-5) certifying ||Delta_W K_0||_F / max(||K_0||_F, 1e-8) <= tol; (c) verify_orthogonal_multigate_centroid_invariance(u_gate, specialist_centroids, prose_centroid, *, tol=1e-5) certifying |u^T mu_s| <= tol for all specialist centroids while u^T mu_0 > 0; (d) verify_anchor_layer_bitwise_immutability(pre_state, post_state, anchor_layer_prefixes) certifying 0-bit mutation on protected beneficial anchor layers; and (e) certify_s5_surgery_bundle(...) aggregating all 5 algebraic obligations + monotone ANSE stage descent into an immutable SHA-256 WSPFormalCertificate.",
+        "Write tests/test_wsp_formal_invariant_verifier_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) end-to-end S5 PASS-Synergy edit passing all 5 algebraic proof obligations with certified SHA-256 receipt, (S2) non-idempotent / asymmetric projector rejection, (S3) preserved-key leakage & specialist centroid interference detection, (S4) anchor-layer single-ULP bit-flip tamper detection & non-monotone ANSE stage rejection, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1014,
+      "head_sha": "c96a80be4e44472fcac569d83f39045f2afea5fd"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-23",
+      "title": "feat(swarm): multi-architecture open-weight WSP adapter for Granite, Qwen, and Llama state dicts",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-23-multi-arch-auto-wsp-adapter",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/multi_arch_auto_wsp_adapter.py"
+      ],
+      "test_file": "tests/test_multi_arch_auto_wsp_adapter_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/multi_arch_auto_wsp_adapter.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'arch_family', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Multi-Architecture Open-Weight WSP Adapter bridging Granite-MoE (blocks.{l}.mlp.experts.{e}.w{1,2,3}_{A,B}), Qwen-MoE/Dense (model.layers.{l}.mlp.experts.{e}.{gate,up,down}_proj), and Llama-GQA (model.layers.{l}.self_attn.{q,k,v,o}_proj + mlp.{gate,up,down}_proj) state-dict layouts into canonical AutoOpenWeightEngine tensors and back without weight copying corruption: (a) detect_open_weight_architecture(state_dict) deterministically identifying architecture family, layer count, expert count (or dense=1), GQA kv_head ratio, and final norm key; (b) canonicalize_state_dict_for_s5(state_dict) & materialize_s5_back_to_native_layout(native_state, canonical_edited_state) preserving exact shapes, dtypes, and untouched keys bitwise across Granite, Qwen, and Llama layouts; and (c) run_multi_arch_auto_open_weight_s5(native_state, base_domain_nll, native_eval_fn, **s5_kwargs) executing S5 PASS-Synergy surgery end-to-end on any supported open-weight family with SHA-256 architecture + roundtrip provenance.",
+        "Write tests/test_multi_arch_auto_wsp_adapter_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios: (S1) Granite-MoE native state-dict auto-detection, S5 surgery, and native round-trip lowering ANSE energy with <= +1.0% general drift, (S2) Qwen-MoE HuggingFace state-dict auto-detection & lossless round-trip preserving untouched attention/embedding tensors bitwise, (S3) Llama-Dense/GQA LoRA state-dict auto-detection & tail-layer null-space + folded RMSNorm temperature calibration, (S4) ANSE Maximum Pain rollback restoring native state-dict bitwise on guard violation, and (S5) validation/unsupported-layout errors and security/stub compliance gates."
+      ],
+      "pr": 1016,
+      "head_sha": "96b50fdf85c70a8c1584b80f5de46704c11fee03"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-24",
+      "title": "feat(lean4,swarm): machine-checked Lean 4 Season 35 WSP soundness theorems (0 sorry) and formal spec bridge",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-24-lean4-s35-wsp-theorems",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/lean4_wsp_theorem_registry.py",
+        "lean4/HiveMindSpec.lean"
+      ],
+      "test_file": "tests/test_lean4_wsp_theorem_registry_scenarios.py",
+      "requirements": [
+        "Extend lean4/HiveMindSpec.lean cleanly (preserving 100% of existing namespaces, theorems, and #print axioms lines, and staging lean4/HiveMindSpec.lean alongside the Python files when publishing!) with a new `namespace Season35_AutoOpenWeightAndWeightSpaceProgramming` proving 5 machine-checked, 0-sorry, 0-user-axiom Lean 4 theorems (with `#print axioms HiveMindSpec.Season35_AutoOpenWeightAndWeightSpaceProgramming.<thm>` appended at the bottom of lean4/HiveMindSpec.lean and verified locally via `cd lean4 && PATH=\"/home/xavkal/.elan/bin:$PATH\" lake build` with 0 errors and 0 warnings): (1) `nullspace_projector_idempotent_scalar`, (2) `preserved_key_zero_drift_under_nullspace_edit`, (3) `orthogonal_multigate_specialist_dot_invariant`, (4) `monotone_anse_stage_ratchet_strictly_descends`, and (5) `single_shot_vault_lock_blocks_second_eval`.",
+        "Create src/hivemind/swarm/lean4_wsp_theorem_registry.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit), and zero network/subprocess calls: parse lean4/HiveMindSpec.lean deterministically in pure Python to verify zero `sorry` / `admit` / custom `axiom` declarations across `Season35_AutoOpenWeightAndWeightSpaceProgramming`, verify every Season 35 theorem has a matching `#print axioms` directive at top level, and bind runtime S5 surgery receipts to their formal Lean 4 theorem identifiers with SHA-256 spec attestation.",
+        "Write tests/test_lean4_wsp_theorem_registry_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage on src/hivemind/swarm/lean4_wsp_theorem_registry.py across 5 deterministic CPU scenarios (<5s runtime): (S1) real `lean4/HiveMindSpec.lean` Season 35 theorem & `#print axioms` audit, (S2) `sorry`/`admit`/custom-`axiom`/missing-`#print axioms` adversarial rejection on synthetic Lean sources, (S3) runtime-to-Lean4 theorem obligation binding & SHA-256 attestation, (S4) tamper detection on modified Lean spec hash, and (S5) validation errors and security/stub compliance gates. Ensure `git add lean4/HiveMindSpec.lean src/hivemind/swarm/lean4_wsp_theorem_registry.py tests/test_lean4_wsp_theorem_registry_scenarios.py` includes all 3 files when committing."
+      ],
+      "pr": 1017,
+      "head_sha": "29bde4e095901bad6be1960bb85b729886434e4e"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-25",
+      "title": "feat(swarm): autonomous open-weight WSP campaign ledger and drift-triggered recalibration scheduler",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-25-auto-wsp-campaign-scheduler",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/auto_wsp_campaign_scheduler.py"
+      ],
+      "test_file": "tests/test_auto_wsp_campaign_scheduler_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/auto_wsp_campaign_scheduler.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement an Autonomous Open-Weight WSP Campaign Ledger & Disjoint Split Allocator managing nocturnal weight-space programming campaigns across generations without holdout contamination: (a) DisjointSplitAllocator deterministically reserving non-overlapping (probe_skip, selection_skip, confirm_skip, virgin_vault_skip) shard quadruples across generations G_1..G_k and permanently sealing consumed virgin vaults; (b) evaluate_drift_recalibration_trigger(telemetry_window, *, general_drift_trigger_rel=0.008, rogue_expert_norm_ratio=2.5, min_free_ram_gib=11.0, is_overnight_window=True) deciding deterministically whether to schedule an offline CPU S5 surgery pass; and (c) AutoWSPCampaignLedger recording hash-chained generation receipts (prev_receipt_sha256 -> receipt_sha256) and enforcing strict cross-generation ANSE monotone improvement.",
+        "Write tests/test_auto_wsp_campaign_scheduler_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) 4-generation campaign allocation certifying 0-overlap across 16 splits and hash-chained monotone ANSE improvement, (S2) permanent vault sealing blocking any attempt to re-allocate a consumed skip offset, (S3) drift-triggered vs daytime/low-RAM deferred recalibration scheduling, (S4) hash-chain tamper detection across campaign ledger entries, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1018,
+      "head_sha": "b47904c483f32a20ed7ae38360ef61c4cc60f1aa"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-26",
+      "title": "feat(swarm): sequential SPRT shadow-canary traffic router and instant rollback for WSP-edited endpoints",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-26-shadow-canary-wsp-router",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/shadow_canary_wsp_traffic_router.py"
+      ],
+      "test_file": "tests/test_shadow_canary_wsp_traffic_router_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/shadow_canary_wsp_traffic_router.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_diff_mean', 'sprt_log_lr', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a Wald Sequential Probability Ratio Test (SPRT) & Confidence-Sequence Shadow-Canary Traffic Router for progressive rollout (0% -> 5% -> 25% -> 100%) of S5 WSP-edited open-weight producer endpoints alongside pinned base checkpoints: (a) ShadowCanaryConfig & ShadowCanaryState tracking paired live/shadow token NLL deltas, general-prose guard violations, latency p95, and repetition-entropy loops; (b) update_sprt_canary_step(state, base_nll, wsp_nll, *, is_general_domain, latency_ratio=1.0, entropy_collapse=False) computing anytime-valid sequential log-likelihood bounds to promote ramp stages when WSP strictly beats base while triggering instant 0-traffic atomic rollback on general-prose drift > +1.0% or entropy collapse; and (c) route_canary_request_deterministic(request_key, ramp_fraction) providing stateless SHA-256 deterministic canary bucketing with cryptographic audit receipt.",
+        "Write tests/test_shadow_canary_wsp_traffic_router_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) progressive 0% -> 5% -> 25% -> 100% live promotion on genuine S5 improvement (-0.55 nats, E0 <= +0.2%), (S2) instant atomic rollback to 0% on general-prose regression (+2.5% E0) or entropy collapse, (S3) neutral/noisy candidate held safely in shadow without premature promotion (Type-I error control), (S4) deterministic SHA-256 request bucketing & receipt provenance, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1020,
+      "head_sha": "c891116e8dda8dc91681b1954e55f056ef725db3"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-27",
+      "title": "feat(swarm): end-to-end AutoOpenWeightOrchestrator wiring multi-arch S5 surgery, formal certificate, and NF4 edge export",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-27-auto-open-weight-orchestrator",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/auto_open_weight_orchestrator.py"
+      ],
+      "test_file": "tests/test_auto_open_weight_orchestrator_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/auto_open_weight_orchestrator.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'nf4_gap_nats', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement the unified top-level AutoOpenWeightOrchestrator chaining the merged Season 35 modules on origin/main (multi_arch_auto_wsp_adapter, auto_open_weight_engine, wsp_formal_invariant_verifier, opentrainer_auto_wsp_hook, and volunteer_wsp_workunit_exporter) into a single deterministic pipeline `run_full_auto_open_weight_pipeline(...)`: (1) architecture detection & preflight rogue-expert/norm diagnosis across Granite, Qwen, and Llama state dicts; (2) CPU float32 S5 PASS-Synergy weight surgery with monotone ANSE ratchet; (3) runtime algebraic soundness certification (WSPFormalCertificate: projector idempotence, preserved-key invariance, orthogonal multi-gate centroid invariance, anchor-layer bitwise immutability); (4) optional single-shot virgin-vault evaluation lock; and (5) 4-bit NF4 Hessian-compensated edge export + ExpertRegistry shadow-canary promotion bundle with unified SHA-256 manifest.",
+        "Write tests/test_auto_open_weight_orchestrator_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<8s runtime): (S1) full Granite-MoE end-to-end pipeline producing S5 checkpoint + PASS WSPFormalCertificate + <0.02 nat NF4 edge bundle + shadow canary gate readiness, (S2) Qwen-MoE & Llama-GQA end-to-end pipeline preserving untouched weights bitwise, (S3) tampered/infeasible guard automatically halting before NF4 export and rolling back bitwise with ANSE Maximum Pain, (S4) single-shot virgin-vault lock enforcement & unified manifest SHA-256 verification, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1021,
+      "head_sha": "77d65bd86f44923bc539985b32e424194a36ee6e"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-28",
+      "title": "feat(swarm): activation-free heavy-tail ESD power-law alpha and effective-rank weight surgeon for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-28-heavy-tail-esd-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/heavy_tail_esd_weight_surgeon.py"
+      ],
+      "test_file": "tests/test_heavy_tail_esd_weight_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/heavy_tail_esd_weight_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'pl_alpha', 'stable_rank', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement activation-free Heavy-Tail Self-Regularization / Empirical Spectral Density (ESD) diagnosis & singular-spectrum surgery (inspired by Martin & Mahoney JMLR 2021 WeightWatcher & TempBalance power-law alpha in [2, 4]) for cold-start open-weight Sparse MoE & Dense checkpoints when calibration activations are limited or noisy: (a) fit_esd_power_law_metrics(weight_matrix, *, tail_quantile=0.25) computing exact singular spectrum, Roy-Vetterli entropy effective rank, Frobenius stable rank, Clauset-Shalizi Hill MLE power-law exponent alpha, and correlation-trap / rank-collapse flags (alpha < 2.0 or correlation spike lambda_max / bulk_edge >> 1); (b) regularize_correlation_trap_spectrum_nullspace(weight_delta, *, p_null=None, target_max_spike_ratio=2.5, preserve_bulk_energy=True) surgically winsorizing hyper-correlated outlier singular modes (alpha < 2 correlation traps) while preserving healthy heavy-tail modes (alpha in [2, 4]) and projecting adjustments into prose null-space P_0 when provided; and (c) execute_verified_esd_moe_surgery(...) scanning all MoE experts/layers, repairing correlation-trapped blocks, and committing only when ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_heavy_tail_esd_weight_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) synthetic 8-expert MoE where 2 over-trained experts develop rank-1 correlation traps (alpha < 1.8, prose NLL spike), cured purely via ESD spectral surgery lowering ANSE energy and clearing <= +0.5% general guard while leaving healthy alpha in [2.2, 3.5] specialists untouched, (S2) exact Hill MLE power-law alpha & Roy-Vetterli effective-rank monotonicity across Gaussian vs power-law vs rank-collapsed matrices, (S3) optional prose null-space P_0 projection preserving protected keys (<1e-5 drift), (S4) ANSE Maximum Pain atomic rollback on forced adverse spectral clipping, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1022,
+      "head_sha": "4dc7f569120adc8e8ee8ae13d01e83c0c53ac9c5"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-29",
+      "title": "feat(swarm): orthogonal Procrustes and CKA cross-checkpoint WSP skill transfer projector across DiLoCo rounds",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-29-procrustes-wsp-transfer",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/procrustes_wsp_skill_transfer.py"
+      ],
+      "test_file": "tests/test_procrustes_wsp_skill_transfer_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/procrustes_wsp_skill_transfer.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'cka_alignment', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free Orthogonal Procrustes & Linear CKA Cross-Checkpoint Weight-Space Skill Transfer so certified S4/S5 WSP edits synthesized on a donor checkpoint (e.g., C2_final) can be transported in closed form onto a newly evolved DiLoCo outer checkpoint (C3_round_k) whose hidden representations rotated slightly, without re-running full-dataset discovery: (a) compute_linear_cka_and_orthogonal_procrustes(acts_donor, acts_recipient, *, eps=1e-8) computing exact debiased/linear CKA representational similarity and solving the SVD Orthogonal Procrustes alignment R = argmin_{Q^T Q = I} ||X_donor Q - X_recipient||_F; (b) transport_wsp_delta_across_checkpoints(delta_w_donor, r_in, r_out, p_null_recipient, *, min_cka_gate=0.70, max_norm_ratio=1.05) rotating donor weight-space updates (R_out^T Delta_W R_in), projecting strictly into the recipient's AlphaEdit general-prose null-space P_0^{(recipient)}, and refusing transfer cleanly when CKA < min_cka_gate; and (c) execute_verified_cross_checkpoint_wsp_transfer(...) applying multi-layer/expert Procrustes skill transfer gated by ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_procrustes_wsp_skill_transfer_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) rotated recipient checkpoint where naive direct delta copy fails/corrupts specialist & prose NLL, whereas Orthogonal Procrustes + recipient P_0 null-space transfer recovers >90% of donor specialist NLL gain while keeping general drift <= +0.3%, (S2) exact orthogonal norm & singular-spectrum preservation under R_out^T Delta_W R_in before null-space projection, (S3) low-CKA incompatible checkpoint (<0.70 CKA) cleanly rejected before weight mutation, (S4) ANSE Maximum Pain atomic rollback on guard violation, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1023,
+      "head_sha": "c5e5196cea82e372d87429502f0ad317a1353a8c"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-30",
+      "title": "feat(swarm): Fisher-Rao natural-gradient KL trust-region weight-space surgeon for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-30-fisher-rao-trust-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/natural_gradient_trust_wsp_surgeon.py"
+      ],
+      "test_file": "tests/test_natural_gradient_trust_wsp_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/natural_gradient_trust_wsp_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'kl_trust_radius', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Closed-Form Fisher-Rao / Kronecker-Factored Natural-Gradient KL Trust-Region Weight-Space Surgeon that bounds expected predictive KL divergence 1/2 Delta_W^T F_prose Delta_W <= delta_kl analytically while maximizing specialist skill descent: (a) estimate_kronecker_fisher_factors(x_prose, grad_out_prose, *, damping=1e-4) computing damped Kronecker empirical Fisher input/output factors (A_prose, G_prose) for an open-weight linear/LoRA expert block; (b) solve_kl_trust_region_wsp_step(specialist_target_delta, a_prose, g_prose, *, max_kl_nats=0.005, p_null=None) solving the closed-form natural-gradient preconditioned update rescaled strictly onto the Fisher-Rao trust ellipsoid 1/2 tr(G Delta_W A Delta_W^T) <= max_kl_nats (and optionally projected into P_0); and (c) execute_verified_fisher_trust_moe_surgery(...) applying trust-region surgery across MoE layers/experts gated by ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_natural_gradient_trust_wsp_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) synthetic 8-expert MoE where Euclidean norm-matched edits violate prose KL/NLL whereas Fisher-Rao trust-region WSP achieves deeper specialist NLL reduction at <= +0.3% general prose drift, (S2) exact quadratic Fisher-Rao KL bound satisfaction 1/2 tr(G Delta_W A Delta_W^T) <= max_kl_nats + 1e-7, (S3) combined P_0 null-space + Fisher trust-region invariance, (S4) ANSE Maximum Pain atomic rollback on infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1025,
+      "head_sha": "51a0bcfc01924c2ad2a320d02023ddf02688789b"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-31",
+      "title": "feat(swarm): zero-overhead contrastive steering vector to null-space weight compiler for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-31-contrastive-weight-compiler",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/contrastive_steering_weight_compiler.py"
+      ],
+      "test_file": "tests/test_contrastive_steering_weight_compiler_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/contrastive_steering_weight_compiler.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'steering_snr', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Contrastive Activation Addition (CAA / RepE) to Static Weight-Space Compiler that compiles paired positive-vs-negative behavior activations (e.g., concise-verified-code vs thinking-loop/hallucination) directly into static rank-1/rank-r down_proj / w3 LoRA or dense weight updates inside the AlphaEdit general-prose null-space P_0 with zero runtime hook overhead: (a) extract_oof_contrastive_steering_subspace(pos_acts, neg_acts, *, rank=2, min_oof_snr=0.25) extracting cross-validated out-of-fold principal contrastive directions and rejecting noisy spurious differences; (b) compile_steering_vector_into_nullspace_weight(weight_or_lora, trigger_keys, steering_vec, p_null, *, strength_alpha=0.5, ridge_lambda=1e-2) folding the contrastive steering shift into static linear/LoRA weights strictly orthogonal to preserved general-prose keys; and (c) execute_verified_contrastive_weight_compilation(...) applying multi-layer contrastive weight compilation gated by ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_contrastive_steering_weight_compiler_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) compiling concise-specialist vs thinking-loop contrastive activations into static MoE weights lowers target specialist NLL and suppresses loop logits while keeping general prose drift <= +0.2% with 0 runtime hooks, (S2) exact preserved-key invariance (<1e-5 drift on protected P_0 keys vs unprojected CAA bias corrupting general prose), (S3) OOF SNR anti-overfitting gate rejecting pure random Gaussian contrastive pairs with zero weight mutation, (S4) ANSE Maximum Pain atomic rollback on over-steered alpha, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1026,
+      "head_sha": "d531dd72d1b827af8578a8fb00cc42664411b230"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-32",
+      "title": "feat(swarm): tangent-space task-vector orthogonalization and multi-skill composition surgeon for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-32-tangent-task-vector-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/tangent_task_vector_surgeon.py"
+      ],
+      "test_file": "tests/test_tangent_task_vector_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/tangent_task_vector_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'cosine_interference', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement training-free Tangent-Space Task-Vector Disentanglement & Orthogonal Multi-Skill Composition (inspired by Ortiz-Jimenez et al. NeurIPS 2023 'Task Arithmetic in the Tangent Space' & Gargiulo et al. TSV-Merge) for merging K specialist LoRA/MoE task vectors (e.g., code, math, astronomy) without cross-skill or general-prose destructive interference: (a) compute_activation_weighted_task_interference(task_deltas, domain_inputs) measuring exact Frobenius and activation-weighted pairwise cosine interference across K skill task vectors; (b) orthogonalize_task_vectors_polar_nullspace(task_deltas, p_null, *, task_weights=None) applying symmetric Loewdin/polar singular-vector orthogonalization across stacked task vectors so distinct skills occupy mutually orthogonal output/input subspaces strictly inside the AlphaEdit general-prose null-space P_0; and (c) execute_verified_tangent_task_composition(...) folding the disentangled multi-skill task sum into open-weight MoE layers gated by ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_tangent_task_vector_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime): (S1) 3 interfering specialist task vectors where naive linear sum suffers cross-task cancellation and prose NLL regression, whereas polar-nullspace tangent orthogonalization achieves strictly lower multi-domain specialist NLL and <= +0.2% general prose drift, (S2) exact prose null-space P_0 key invariance (<1e-5 drift) and reduced pairwise task interference, (S3) skill negation / unlearning of a harmful task vector without hurting retained skills, (S4) ANSE Maximum Pain atomic rollback on infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1029,
+      "head_sha": "ab260aafdaded7d8dc3799f705f58f5f24520e34"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-33",
+      "title": "feat(swarm): isotropy and effective-dimensionality representation-collapse guard for open-weight WSP surgery",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-33-representation-collapse-guard",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/representation_collapse_wsp_guard.py"
+      ],
+      "test_file": "tests/test_representation_collapse_wsp_guard_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/representation_collapse_wsp_guard.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'participation_ratio', 'isotropy_index', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Hidden-State Isotropy, Participation-Ratio & Anisotropy Cone Guard + Post-Norm Whitening Restorer (inspired by Ethayarajh 2019 anisotropy & Garrido et al. ICML 2023 RankMe effective dimensionality) to detect and cure silent representation collapse during aggressive MoE expert sinking or multi-round WSP surgery: (a) measure_hidden_isotropy_and_rankme(hidden_states, *, eps=1e-8) computing spectral RankMe entropy effective rank, participation ratio (sum lambda_i)^2 / sum lambda_i^2, mean pairwise cosine anisotropy, and collapse warning flags; (b) synthesize_anisotropy_centering_and_nullspace_repair(out_weight_or_ln, hidden_states_pre, hidden_states_post, p_null, *, min_rankme_ratio=0.85, max_anisotropy_delta=0.05) folding closed-form mean-cone subtraction and singular-floor restoration into layer output/norm weights inside P_0; and (c) execute_verified_collapse_guarded_wsp_surgery(...) rejecting or repairing representation-collapsing WSP edits under ANSE Delta E < 0 and general-domain drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_representation_collapse_wsp_guard_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<3s runtime): (S1) aggressive MoE edit that looks benign on 1 domain but collapses hidden RankMe dimensionality by >40% caught and repaired in closed form, lowering multi-domain NLL and clearing <= +0.5% general guard, (S2) exact RankMe & participation-ratio monotonicity from rank-1 collapsed cone to isotropic Gaussian representations, (S3) exact prose null-space P_0 preservation (<1e-5 drift), (S4) ANSE Maximum Pain atomic rollback on unrecoverable rank collapse, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1031,
+      "head_sha": "ac5bcab011c97e752b26f51d890ef6e5e3fe3b61"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-34",
+      "title": "feat(swarm): sub-0.02pct thinking-loop and repetition-attractor weight-space suppressor for open-weight models",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-34-thinking-loop-wsp-suppressor",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/thinking_loop_wsp_suppressor.py"
+      ],
+      "test_file": "tests/test_thinking_loop_wsp_suppressor_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/thinking_loop_wsp_suppressor.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'repeat_4gram_ratio', 'edited_param_fraction', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Sub-0.02% Parameter-Budget Thinking-Loop & Degenerate Repetition-Attractor Weight-Space Suppressor (inspired by MIT CSAIL direct <0.02% weight surgery on Qwen3.5-0.8B to eliminate reasoning/thinking loops without gradient descent): (a) diagnose_repetition_attractor_subspace(loop_hidden_states, concise_hidden_states, *, ngram_order=4, min_oof_snr=0.25) measuring n-gram token repetition rates and extracting cross-validated out-of-fold state-transition attractor directions responsible for degenerate thinking loops; (b) synthesize_sub002pct_antiloop_tail_surgery(tail_down_weights, final_norm_weight, attractor_dirs, p_null, *, damp_beta=0.35, tau_temp=1.0, total_model_params=None, max_budget_fraction=0.0002) synthesizing strictly factorized rank-k tail-layer output updates inside the AlphaEdit general-prose null-space P_0 + folded norm scaling strictly obeying <= 0.02% total parameter edit budget; and (c) execute_verified_antiloop_wsp_surgery(...) committing edits only when loop repetition drops, ANSE Delta E < 0, and general-prose NLL drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_thinking_loop_wsp_suppressor_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<4s runtime): (S1) autoregressive open-weight block trapped in a 4-gram thinking-loop attractor cured by <0.02% null-space tail surgery (>75% loop suppression, improved reasoning NLL, <= +0.2% general prose drift), (S2) strict <= 0.0002 edited-parameter budget enforcement and exact P_0 key invariance (<1e-5 drift), (S3) OOF SNR gate rejecting random non-loop noise with zero mutation, (S4) ANSE Maximum Pain atomic rollback on infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1033,
+      "head_sha": "899740e91347f90e5315a9382464fc93370fd054"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-35",
+      "title": "feat(swarm): self-healing discarded checkpoint rescuer via causal layer attribution and null-space repair",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-35-self-healing-checkpoint-rescuer",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/self_healing_checkpoint_rescuer.py"
+      ],
+      "test_file": "tests/test_self_healing_checkpoint_rescuer_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/self_healing_checkpoint_rescuer.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'general_drift_ratio', 'specialist_retention_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Self-Healing Discarded Checkpoint Rescuer (inspired by 'Language Models Can Rewrite Their Own Weights' & our empirical T3.safetensors rescue where a checkpoint with -20.25% specialist astronomy gain failed general E0=+17.53% drift) that repairs drifted fine-tuned/DiLoCo checkpoints in closed form without losing their specialist breakthroughs: (a) triage_drifted_checkpoint_blocks(base_blocks, drifted_blocks, layer_general_harm_nats, layer_specialist_gain_nats, *, anchor_floor_nats=-0.01, corruption_ceiling_nats=0.005) classifying every layer/expert block into protected specialist anchors, salvageable dual-active blocks, or prose-corrupting blocks; (b) repair_drifted_blocks_in_nullspace(base_blocks, drifted_blocks, triage_map, p_null_by_layer, *, fold_ln_lambda=0.8) projecting dual-active block deltas into P_0, zero-reverting pure corruptors to base, preserving specialist anchors bitwise, and calibrating final LayerNorm interpolation; and (c) execute_verified_checkpoint_rescue(...) committing rescue only when general drift drops from >+10% to <= +1.0% while retaining >=70% of specialist NLL gain (ANSE Delta E < 0 vs both base and raw drifted checkpoint) with atomic rollback and SHA-256 receipt.",
+        "Write tests/test_self_healing_checkpoint_rescuer_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<4s runtime): (S1) synthetic discarded MoE checkpoint mimicking T3 (+17.5% general prose regression alongside -20% specialist domain gain) rescued to <= +0.4% general drift while retaining >80% of the specialist gain, beating both base and raw checkpoint, (S2) bitwise preservation of clean specialist anchor layers and exact P_0 invariance, (S3) detection and NaN/spectral-explosion block quarantine, (S4) ANSE Maximum Pain atomic rollback when specialist gain collapses or guard fails, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1035,
+      "head_sha": "ebcf55750692d590bdda0ba8aee6ae930c9bed40"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-36",
+      "title": "feat(swarm): post-DiLoCo router-unfrozen vs router-frozen cross-arm synergy surgeon for open-weight MoEs",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-36-router-freeze-cross-arm-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/router_freeze_cross_arm_surgeon.py"
+      ],
+      "test_file": "tests/test_router_freeze_cross_arm_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/router_freeze_cross_arm_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'router_kl_drift', 'specialist_gain_nats', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Post-DiLoCo Router-Frozen Anchor + Router-Unfrozen Specialist Cross-Arm Synergy Surgeon (directly grounded in Campaign-3 E-MOE-C3 empirical findings where router-frozen Arm D/C preserved E0=+0.098% at mean_diff=-0.0943 nats whereas router-unfrozen Arm B achieved 3x deeper specialist gain E6=-43.16%, mean_diff=-0.2824 nats at the cost of E0=+13.77% router-induced prose drift): (a) decompose_router_vs_expert_prose_drift(base_routers, frozen_arm_routers, unfrozen_arm_routers, unfrozen_experts, prose_hidden_states) attributing general-prose NLL/KL drift between router gate logit shifts and expert MLP deltas; (b) graft_specialist_experts_onto_safe_router(frozen_arm_routers, unfrozen_arm_routers, unfrozen_experts, p_null_by_expert, *, gate_blend_alpha=0.15, sink_experts=()) grafting deep-specialist unfrozen-arm expert deltas (projected into P_0 where needed) onto prose-safe frozen-arm router gates with selective OOF logit gating only on verified specialist tokens; and (c) execute_verified_cross_arm_moe_surgery(...) committing the hybrid MoE checkpoint only when it beats BOTH donor arms under ANSE Delta E < 0 and general-prose drift <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_router_freeze_cross_arm_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<4s runtime): (S1) synthetic 8-expert MoE mimicking Campaign-3 Arm D (safe frozen router, modest specialist gain) + Arm B (unfrozen router, deep -40% specialist gain but +13% general prose drift) where cross-arm grafting beats BOTH Arm D and Arm B simultaneously at <= +0.3% general prose drift, (S2) exact router-vs-expert KL drift decomposition & P_0 invariance, (S3) selective ghost-sink pruning of pure prose-corrupting experts, (S4) ANSE Maximum Pain atomic rollback on infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1038,
+      "head_sha": "66a399d9e0161b4899a477cc65fab739e5c9dc58"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-37",
+      "title": "feat(swarm): zero-overhead folded final RMSNorm/LayerNorm temperature and ECE calibration surgeon for open-weight models",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-37-folded-norm-ece-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/folded_norm_ece_calibrator.py"
+      ],
+      "test_file": "tests/test_folded_norm_ece_calibrator_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/folded_norm_ece_calibrator.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'expected_calibration_error', 'edited_param_fraction', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Sub-0.001% Parameter-Budget Folded Final RMSNorm/LayerNorm Temperature & Expected Calibration Error (ECE) Surgeon (grounded in PILOT3B on Qwen2.5-1.5B where folding tau_temp=1.05 into 1,536 / 1.54B = 0.0000995% final norm parameters reduced virgin-vault ECE by -46.8% [0.0260 -> 0.0138] and NLL by -0.0059 nats while the ANSE stage ratchet honestly rolled back unnecessary tail ESD edits on clean base weights): (a) compute_token_nll_and_ece(logits, targets, *, num_bins=15) computing exact token-level NLL, top-1 accuracy, and binned Expected Calibration Error; (b) fit_folded_norm_temperature_and_interpolation(pre_norm_hidden, base_norm_weight, base_norm_bias, cand_norm_weight, cand_norm_bias, lm_head_weight, targets, is_general_mask, *, norm_kind='rmsnorm', eps=1e-6, max_general_drift_rel=0.01) jointly optimizing (lambda_norm, tau_temp) and folding 1/tau_temp directly into final RMSNorm/LayerNorm weights (plus bias when LayerNorm) with zero inference latency overhead and exact logit equivalence to post-hoc logit/tau_temp scaling; and (c) execute_verified_folded_norm_calibration(...) with an explicit ANSE stage-ratchet gate that rolls back upstream spectral/LoRA stages whenever clean folded-norm calibration achieves lower ANSE energy, atomic bitwise rollback, and SHA-256 receipt.",
+        "Write tests/test_folded_norm_ece_calibrator_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<4s runtime): (S1) overconfident open-weight RMSNorm/LayerNorm LM calibrated via <0.001% folded norm parameters reducing ECE by >40% and lowering multi-domain NLL at <= +0.2% general drift, (S2) bitwise/float32 exact equivalence (<1e-6 max logit diff) between folded norm weights w/tau and explicit logits/tau across both RMSNorm and LayerNorm (with bias), (S3) ANSE stage ratchet honestly rolling back a harmful upstream tail-SVD perturbation on clean base weights while keeping beneficial folded-norm calibration (replicating PILOT3B), (S4) ANSE Maximum Pain atomic rollback on infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1040,
+      "head_sha": "c065482aadc730e835995a40390c4db15d46ddd6"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-38",
+      "title": "feat(swarm): domain-matched multi-arm MoE specialist composer and affine 2-matmul LayerNorm calibrator",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-38-domain-matched-moe-composer",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/domain_matched_moe_arm_composer.py"
+      ],
+      "test_file": "tests/test_domain_matched_moe_arm_composer_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/domain_matched_moe_arm_composer.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'domain_gain_nats', 'matmul_speedup_factor', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Domain-Matched Multi-Arm MoE Specialist Composer & Exact 2-Matmul Affine LayerNorm Calibrator (grounded in PILOT4A and PILOT5 on CROWDGPT-MOE-C3 where Arm A excels on E1_code=-5.212% and Arm B excels on E2_math=-6.499% & E6_stars=-43.162%, while exploiting exact affine logit linearity logits(lambda_ln, tau) = (L_0 + lambda_ln * dL) / tau reduces 50-point 2D LayerNorm calibration from 50 lm_head matmuls to 2): (a) fast_affine_layernorm_temperature_grid(h_pre_ln, base_ln_w, base_ln_b, cand_ln_w, cand_ln_b, head_weight, targets, is_general_mask, *, eps=1e-5, lambda_grid=..., tau_grid=..., max_general_drift_rel=0.006) computing the exact 2D NLL grid using only 2 F.linear head matmuls per chunk batch; (b) select_domain_winning_experts_across_arms(arms_expert_deltas, probe_domain_losses_by_arm, p_null_by_expert) assigning each specialist expert slot to the donor arm achieving the deepest domain NLL drop while projecting out P_0 leakage; and (c) execute_verified_multi_arm_moe_composition(...) committing only when the composed MoE beats every individual donor arm under ANSE Delta E < 0 and general-prose guard <= +1.0%, with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_domain_matched_moe_arm_composer_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<4s runtime): (S1) synthetic multi-domain MoE mimicking C3 Arm A (code winner) + Arm B (math/science winner) where domain-matched composition strictly beats both Arm A and Arm B overall at <= +0.3% general drift, (S2) exact numerical equivalence (<1e-5 max NLL diff and identical optimal (lambda_ln, tau)) between 2-matmul fast_affine_layernorm_temperature_grid and naive 50-matmul grid evaluation, (S3) P_0 null-space projection of prose-leaking donor experts, (S4) ANSE Maximum Pain atomic rollback on infeasible guard, and (S5) validation errors and security/stub compliance gates."
+      ],
+      "pr": 1043,
+      "head_sha": "96dcb8aee2bd3cf72629052a5147d5924052e78a"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-39",
+      "title": "feat(swarm): prefix-cached causal MoE attribution and router-expert co-adaptation detector",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-39-prefix-cached-coadaptation",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/prefix_cached_causal_attribution.py"
+      ],
+      "test_file": "tests/test_prefix_cached_causal_attribution_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/prefix_cached_causal_attribution.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'coadaptation_mismatch_nats', 'block_evals_saved_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Prefix-Cached Layerwise MoE Causal Attribution Engine & Router-Expert Co-Adaptation Mismatch Detector (grounded in PILOT5 on CROWDGPT-MOE-C3 where prefix-caching hidden states h_0..h_{l-1} halves block forward evaluations across L-layer router knockouts by 2.0x with bitwise-exact parity, and where grafting unfrozen-router Arm B experts onto frozen-router Arm D degraded selection_skip560 to +0.0080 nats whereas co-adapted WSP_C3_B_rescued achieved -0.2964 nats): (a) compute_prefix_cached_layerwise_attribution(blocks, embeddings, eval_tail_fn, *, batch_size=24) caching running prefix activations so L single-layer knockouts require L + L(L+1)/2 block calls instead of L^2 (~2.0x speedup) with exact numerical parity; (b) detect_router_expert_coadaptation_mismatch(router_arm_logits, expert_arm_outputs, coadapted_nll, grafted_nll, *, max_mismatch_nats=0.02) quantifying routing KL divergence and NLL co-adaptation loss when grafting cross-arm experts onto an unaligned router; and (c) execute_coadaptation_guarded_surgery(...) automatically vetoing mismatched cross-arm router grafts in favor of co-adapted selective-sink + OOF multi-gate rescue under ANSE Delta E < 0, atomic bitwise rollback, and SHA-256 provenance receipt.",
+        "Write tests/test_prefix_cached_causal_attribution_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) bitwise/float32 exact equivalence (<1e-6 max diff) and ~2x fewer block calls between prefix-cached layer attribution and naive O(L^2) full-forward attribution, (S2) PILOT5 co-adaptation mismatch scenario where grafting unfrozen-trained experts onto a frozen router degrades NLL and is automatically vetoed in favor of co-adapted rescue, (S3) compatible co-adapted graft acceptance when routing KL is small and Delta E < 0, (S4) ANSE Maximum Pain atomic rollback on prose guard violation, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1046,
+      "head_sha": "872186d38d5a03beb47fd00741c95948a680efd2"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-40",
+      "title": "feat(swarm): rank-preserving prose-nullspace LoRA input injector and unfolded safe-tau LayerNorm recalibrator",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-40-rank-preserving-nullspace-injector",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/rank_preserving_nullspace_input_injector.py"
+      ],
+      "test_file": "tests/test_rank_preserving_nullspace_input_injector_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/rank_preserving_nullspace_input_injector.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'prose_invariance_max_diff', 'specialist_gain_nats', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Rank-Preserving Prose-Nullspace LoRA Input Injector & Unfolded Safe-Tau (tau >= 1.0) LayerNorm Recalibrator (grounded in PILOT6 on 3B MoE where preserving co-adapted (router, B_expert) from WSP_S4_multigate_only and injecting multi-campaign T7 & C3_A donor features exclusively on the input factor A_new = A_anchor + sum_k alpha_k * (A_donor_k - A_anchor) @ P_0 guaranteed exact rank-r preservation with 2.86e-6 float32 prose invariance and -0.5147 nats on confirm_skip760 at E0 = +0.406%, while un-folding prior sharpening tau_old < 1.0 and recalibrating over tau >= 1.0 eliminated E0 boundary drift): (a) inject_donor_lora_via_input_nullspace(a_anchor, b_anchor, donor_a_list, alphas, p_null_input) computing A_new = A_anchor + sum_k alpha_k * (A_donor_k - A_anchor) @ P_0 without altering B_anchor or LoRA rank r while proving ||B_anchor @ (A_new - A_anchor) @ x_prose||_inf <= eps; (b) unfold_and_recalibrate_safe_layernorm_temperature(folded_ln_w, folded_ln_b, prior_tau, base_ln_w, base_ln_b, h_pre_ln, head_weight, targets, is_general_mask, *, tau_grid=(1.0, 1.02, 1.05), max_general_ratio=1.002) un-multiplying prior_tau and recalibrating strictly over safe tau >= 1.0; and (c) execute_verified_multicampaign_nullspace_injection(...) under ANSE Delta E < 0 and prose guard <= +1.0% with atomic bitwise rollback and SHA-256 provenance receipt.",
+        "Write tests/test_rank_preserving_nullspace_input_injector_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) multi-campaign S4 + T7_code + C3_science input-side P_0 injection strictly beating the single-campaign anchor on specialist domains while holding prose drift < 1e-5 in float32 with zero rank increase, (S2) comparison proving input-side (A_donor - A_anchor) @ P_0 preserves exact rank r with zero SVD truncation error unlike full delta W @ P_0 re-factorization, (S3) un-folding prior sharpening tau=0.98 and recalibrating over safe tau >= 1.0 rescuing E0 > +1.0% boundary drift back below +0.2%, (S4) ANSE Maximum Pain atomic bitwise rollback on infeasible guard, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1049,
+      "head_sha": "36a3b4b25a7416b18d2a49c33baaef9744b51efa"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-41",
+      "title": "feat(swarm): Reine-Cortex (QueenCortex) active MoE campaign governor, Royal-Jelly round rescuer, and bee foraging pheromone planner",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-41-reine-cortex-moe-campaign-governor",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/queen_cortex_moe_campaign_governor.py"
+      ],
+      "test_file": "tests/test_queen_cortex_moe_campaign_governor_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/queen_cortex_moe_campaign_governor.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'general_drift_ratio', 'anse_energy', 'foraging_priority_weight'), and zero network/subprocess calls.",
+        "Implement Reine-Cortex / QueenCortex (the Royal-Jelly NeuroController of La Ruche) so it participates ACTIVELY inside every HiveMind / CrowdGPT / La Ruche MoE & DiLoCo campaign loop (grounded in PILOT1..PILOT9 empirical findings across C2, C3, Granite-MoE, and Qwen2.5-3B): (a) distill_forager_nectar_to_royal_jelly(base_experts, forager_bee_deltas, p_null_by_expert, *, w_norm_base, normed_unit_probe, head_weight, probe_targets, is_general_mask, ties_density=0.25) purifying raw volunteer 'Abeilles Butineuses' expert deltas via TIES sign election + P_0 prose-nullspace projection + closed-form ker(G_D0) diagonal-Fisher RMSNorm calibration so discarded/drifted outer rounds (kept=[]) are rescued in zero-VRAM closed form before rejection; (b) emit_queen_pheromone_campaign_directive(expert_causal_gains_nats, expert_prose_harm_nats, router_expert_kl_mismatch, domain_nlls, domain_eces, *, anchor_gain_floor_nats=-0.01, coadapt_kl_ceiling=0.05, temperature=0.25) issuing a signed QueenPheromoneDirective for the next campaign round specifying anchor_experts_to_freeze ('Alveoles Ancres'), corruptor_experts_to_sink_or_reseed, router_training_mode ('router_frozen' when co-adaptation KL is fragile vs 'router_unfrozen_coadapted'), and normalized Boltzmann/UCB bee_foraging_domain_weights steering forager bees toward highest-deficit domains; and (c) execute_queen_cortex_campaign_round(...) gating every round under ANSE Delta E < 0 and D0 <= +1.0% ('Operculation d Alveole') with atomic bitwise rollback and SHA-256 provenance receipt.",
+        "Write tests/test_queen_cortex_moe_campaign_governor_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) multi-round simulated La Ruche 8-expert MoE campaign where raw forager bee rounds fail D0 > +2.5% ('kept=[]') when unguarded, whereas active Reine-Cortex Royal-Jelly distillation rescues the round to D0 <= +0.2% with strictly monotone multi-round ANSE energy descent and lower ECE, (S2) exact first-order prose chunk-gradient orthogonality (<1e-4 max |G_D0 @ delta_w|) of the ker(G_D0) Fisher norm step, (S3) QueenPheromoneDirective verification (freezing converged anchor combs, sinking pure corruptor combs, switching router_frozen vs router_unfrozen_coadapted on KL mismatch, and concentrating bee foraging weights on the highest-NLL/ECE specialist domain), (S4) ANSE Maximum Pain atomic bitwise rollback when Byzantine/corrupted nectar violates guardrails, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1051,
+      "head_sha": "7b126248fb0a366b070e590b0bbc34084588acb6"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-42",
+      "title": "feat(swarm): sequential LoRA chain forgetting rescuer via incremental TIES task vectors and factorized null-space projection",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-42-sequential-chain-ties-rescuer",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/sequential_chain_ties_nullspace_rescuer.py"
+      ],
+      "test_file": "tests/test_sequential_chain_ties_nullspace_rescuer_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/sequential_chain_ties_nullspace_rescuer.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Sequential QLoRA Chain Catastrophic-Forgetting Rescuer via Incremental Task-Vector Extraction, TIES Sign Election, and Low-RSS Factorized Null-Space Projection (directly grounded in PILOT7 on IBM Granite-3.1-1B-A400M 32-Expert MoE and PILOT8 on IBM Granite-3.1-3B-A800M 40-Expert MoE where raw sequentially chained 12..22-domain LoRA adapters degraded general prose D0 by +2.88%..+7.16%, whereas differencing consecutive chain checkpoints delta_d = W_d - W_{d-1} + TIES top-k sign election + associative low-RSS factorized (scale * B) @ (A @ P_0) projection + <0.0001% folded RMSNorm calibration flipped virgin-vault NLL to -0.008324 nats and ECE -20.6% with D0 = -0.479% PASS while cutting 3.3B MoE RSS by -64%): (a) extract_incremental_chain_task_vectors(chain_lora_factors) computing pure step-d domain increments from consecutive (B_d, A_d) checkpoints; (b) factorized_associative_nullspace_delta(b_scaled, a_mat, p_null) computing (scale * B) @ (A @ P_0) in O(r * d_in^2 + d_out * r * d_in) without materializing dense B @ A first; (c) ties_elect_and_project_increments(task_vectors, p_null, *, density=0.25) trimming, electing consensus signs, and projecting into P_0; and (d) execute_verified_chain_rescue(...) combining donor + TIES + folded RMSNorm calibration under ANSE Delta E < 0 and D0 <= +1.0% with atomic bitwise rollback and SHA-256 receipt.",
+        "Write tests/test_sequential_chain_ties_nullspace_rescuer_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) synthetic 6-step sequential LoRA chain suffering mid-chain specialist forgetting and +4% prose drift rescued to < 0% prose drift while recovering forgotten step-2/step-4 specialist gains and lowering ECE by >25% (replicating PILOT7/PILOT8), (S2) exact numerical equivalence (<1e-5 max diff) between associative (scale * B) @ (A @ P_0) and materialized ((scale * B) @ A) @ P_0, (S3) TIES sign-conflict cancellation across opposing chain steps, (S4) ANSE Maximum Pain atomic bitwise rollback on infeasible guard, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1052,
+      "head_sha": "4b83cf6570afbb8e8f7f0e5a526f2199af3ea881"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-43",
+      "title": "feat(swarm): closed-loop inter-round Royal-Jelly DiLoCo trophallaxis and pheromone propagation controller",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-43-inter-round-royal-jelly-trophallaxis",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/inter_round_royal_jelly_trophallaxis.py"
+      ],
+      "test_file": "tests/test_inter_round_royal_jelly_trophallaxis_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/inter_round_royal_jelly_trophallaxis.py with AGPL-3.0 header, zero stubs, zero forbidden patterns, and zero network/subprocess calls.",
+        "Implement Gen-3 Direction D1 (Zenodo 10.5281/zenodo.24542441 Section 6): multi-round closed-loop inter-round Royal-Jelly DiLoCo trophallaxis rescuing drifting outer checkpoints before rejection while propagating QueenPheromoneDirective anchor freezes, corruptor isolation, and Boltzmann/UCB foraging weights across consecutive rounds under monotone ANSE Delta E < 0 and D0 <= +1.0% with atomic bitwise rollback and SHA-256 chain receipts.",
+        "Write tests/test_inter_round_royal_jelly_trophallaxis_scenarios.py (CI-safe gwaya guard) achieving >= 95.0% standalone coverage across 5 deterministic CPU scenarios (<5s runtime) proving cumulative multi-round NLL strictly beats unguarded DiLoCo while preserving D0 <= +1.0% at every round, atomic rollback on infeasible rounds, and full security/OwnerOrderGuardrail compliance."
+      ],
+      "pr": 1056,
+      "head_sha": "1f5c7fe10910156caf8c82fcb16ca98ed1422041"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-44",
+      "title": "feat(swarm): Kronecker-factored Riemannian null-space transport surgeon for curved deep-layer prose preservation",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-44-kronecker-riemannian-nullspace-transport",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/kronecker_riemannian_nullspace_transport.py"
+      ],
+      "test_file": "tests/test_kronecker_riemannian_nullspace_transport_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/kronecker_riemannian_nullspace_transport.py with AGPL-3.0 header, zero stubs, zero forbidden patterns, and zero network/subprocess calls.",
+        "Implement Gen-3 Direction D2 (Zenodo 10.5281/zenodo.24542441 Section 6 / Theorem 3.7): Kronecker-factored Riemannian metric (K-FAC input/output Fisher covariance) null-space transport projecting weight updates under damped Fisher-Rao geometry with geodesic KL trust-region scaling under ANSE Delta E < 0 and D0 <= +1.0% with atomic bitwise rollback and SHA-256 receipts.",
+        "Write tests/test_kronecker_riemannian_nullspace_transport_scenarios.py (CI-safe gwaya guard) achieving >= 95.0% standalone coverage across 5 deterministic CPU scenarios (<5s runtime) demonstrating strictly lower prose KL drift under curved anisotropic activations than flat Euclidean P_0, trust-region clamping, atomic rollback, and full compliance gates."
+      ],
+      "pr": 1059,
+      "head_sha": "5a05823b8a1ab485f8863dbac7bca78ee7fc50f2"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-45",
+      "title": "feat(swarm): optimal-transport Hungarian and orthogonal Procrustes cross-arm MoE expert and router fuser",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-45-optimal-transport-moe-arm-fuser",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/optimal_transport_moe_arm_fuser.py"
+      ],
+      "test_file": "tests/test_optimal_transport_moe_arm_fuser_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/optimal_transport_moe_arm_fuser.py with AGPL-3.0 header, zero stubs, zero forbidden patterns, and zero network/subprocess calls.",
+        "Implement Gen-3 Direction D3 (Zenodo 10.5281/zenodo.24542441 Section 6 / Theorem 3.8): Optimal-Transport Hungarian expert permutation matching paired with orthogonal Procrustes subspace alignment to resolve PILOT5 cross-arm router-expert co-adaptation mismatch prior to P_0 fusion, gated by ANSE Delta E < 0 and D0 <= +1.0% with atomic bitwise rollback and SHA-256 provenance receipts.",
+        "Write tests/test_optimal_transport_moe_arm_fuser_scenarios.py (CI-safe gwaya guard) achieving >= 95.0% standalone coverage across 5 deterministic CPU scenarios (<5s runtime) proving OT+Procrustes aligned cross-arm fusion strictly rescues permuted/rotated cross-arm MoEs compared to naive unaligned grafting, atomic rollback, and full compliance gates."
+      ],
+      "pr": 1062,
+      "head_sha": "262b574140913a9b18f818a9e70fae9ea2ab93e6"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-46",
+      "title": "feat(swarm): dynamic Alveole mitosis corruptor recycler and prose-Hessian compensated 4-bit NF4 edge exporter",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-46-alveole-mitosis-hessian-nf4-exporter",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/alveole_mitosis_hessian_nf4_exporter.py"
+      ],
+      "test_file": "tests/test_alveole_mitosis_hessian_nf4_exporter_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/alveole_mitosis_hessian_nf4_exporter.py with AGPL-3.0 header, zero stubs, zero forbidden patterns, and zero network/subprocess calls.",
+        "Implement Gen-3 Direction D4 (Zenodo 10.5281/zenodo.24542441 Section 6): Dynamic Alveole Mitosis recycling causal-knockout corruptor cells into high-deficit specialist domains while compensating 4-bit NF4 quantization error via diagonal prose-Hessian weighted low-rank residuals inside P_0 under the 6,656 MiB 8 GB consumer GPU WDDM envelope, ANSE Delta E < 0, D0 <= +1.0%, and atomic bitwise rollback.",
+        "Write tests/test_alveole_mitosis_hessian_nf4_exporter_scenarios.py (CI-safe gwaya guard) achieving >= 95.0% standalone coverage across 5 deterministic CPU scenarios (<5s runtime) verifying corruptor recycling gains, NF4 prose-Hessian error reduction, WDDM memory budget enforcement, atomic rollback, and full compliance gates."
+      ],
+      "pr": 1066,
+      "head_sha": "90779ef3236fc16b125fe2501ec084ddb3fdb146"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-47",
+      "title": "feat(swarm): proof-carrying ZK-WSP subspace spot-check verifier and Multi-Krum Byzantine multi-hive federation controller",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-47-zk-wsp-federated-hive-verifier",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/zk_wsp_federated_hive_verifier.py"
+      ],
+      "test_file": "tests/test_zk_wsp_federated_hive_verifier_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/zk_wsp_federated_hive_verifier.py with AGPL-3.0 header, zero stubs, zero forbidden patterns, and zero network/subprocess calls.",
+        "Implement Gen-3 Direction D5 (Zenodo 10.5281/zenodo.24542441 Section 6): Proof-carrying ZK-WSP subspace spot-check commitments, canonical Lean 4 WSP theorem attestation receipts, and Multi-Krum Byzantine multi-hive delta aggregation inside P_0 (n >= 2f + 3) enforcing ANSE Delta E < 0, D0 <= +1.0%, and atomic bitwise rollback.",
+        "Write tests/test_zk_wsp_federated_hive_verifier_scenarios.py (CI-safe gwaya guard) achieving >= 95.0% standalone coverage across 5 deterministic CPU scenarios (<5s runtime) verifying Byzantine hive rejection, tamper-evident ZK-WSP spot-checks and Lean 4 receipts, atomic rollback, and full compliance gates."
+      ],
+      "pr": 1069,
+      "head_sha": "8bc44746b953f9619434a9614b0c69b4df5df240"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-48",
+      "title": "feat(swarm): Empirical-Bayes James-Stein rank-k spectral-shrinkage Fisher-Norm surgeon with small-probe overfit guard",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-48-james-stein-spectral-norm-surgeon",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/james_stein_spectral_norm_surgeon.py"
+      ],
+      "test_file": "tests/test_james_stein_spectral_norm_surgeon_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/james_stein_spectral_norm_surgeon.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'shrinkage_factor', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Implement a training-free Empirical-Bayes James-Stein Rank-k Spectral-Shrinkage Final-Norm Surgeon & Small-Probe Overfit Guard (directly grounded in PILOT9 Qwen2.5-3B, PILOT12 Qwen2.5-0.5B where James-Stein rank-4 shrinkage eliminated 896-DOF Fisher overfitting [+0.001874 REJECT] to achieve -0.003061 nats CI95 < 0 on confirm [2.09x deeper than 1-DOF scalar] with |G_D0 @ dw| = 3.26e-9, and PILOT14 ModernBERT-base where unregularized MLM head-norm editing overfit 864 masked tokens and failed D0 +1.025%): (a) compute_effective_probe_dof_and_overfit_risk(chunk_grads, dim, *, min_chunks_per_dof=4.0) diagnosing probe-to-DOF ratio, top-1/top-8 spectral anisotropy, and massive-activation outlier channels; (b) fit_james_stein_rank_k_fisher_norm_step(spec_chunk_grads, general_chunk_grads, *, max_rank=4, ridge_scale=1e-2, max_step_norm=0.05) projecting onto top-k dominant variance modes inside ker(G_D0), computing exact per-mode Empirical-Bayes James-Stein shrinkage factor c_j = max(0, 1 - var_noise_j / (mean_signal_j^2 + var_noise_j / n)), and returning an exact null-space delta_w with |G_D0 @ delta_w| < 1e-6; and (c) execute_verified_james_stein_norm_surgery(...) comparing 1-DOF folded-tau scalar fallback against James-Stein rank-k surgery on held-out selection splits under ANSE Delta E < 0 and D0 <= +1.0%, automatically falling back to scalar or atomic bitwise rollback when probe SNR is insufficient (preventing PILOT14 MLM-style overfit), with SHA-256 provenance receipt.",
+        "Write tests/test_james_stein_spectral_norm_surgeon_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) synthetic small-probe high-DOF model mirroring PILOT12 where unregularized full-DOF Fisher overfits held-out selection (+NLL / D0 violation) while James-Stein rank-4 shrinkage achieves strictly deeper held-out NLL than both full-DOF and 1-DOF scalar with |G_D0 @ dw| < 1e-6, (S2) pure-noise / masked-token low-SNR probe mirroring PILOT14 where James-Stein shrinkage contracts toward 0 and ANSE gate cleanly falls back or rolls back without D0 violation, (S3) scale-dependent spectral anisotropy & massive-activation channel detection (mirroring 0.5B top1=0.35 vs 3B top1=0.69), (S4) ANSE Maximum Pain atomic bitwise rollback on infeasible guard, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1073,
+      "head_sha": "dc63538e0f5a0f8115c605e867895cb8d6e8d5c8"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-49",
+      "title": "feat(swarm): Gen-3 Reine-Cortex five-directions (D1-D5) end-to-end unified hive campaign orchestrator",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-49-reine-cortex-gen3-orchestrator",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/reine_cortex_gen3_orchestrator.py"
+      ],
+      "test_file": "tests/test_reine_cortex_gen3_orchestrator_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/reine_cortex_gen3_orchestrator.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Compose all 5 merged Gen-3 Reine-Cortex directions (D1 inter_round_royal_jelly_trophallaxis, D2 kronecker_riemannian_nullspace_transport, D3 optimal_transport_moe_arm_fuser, D4 alveole_mitosis_hessian_nf4_exporter, and D5 zk_wsp_federated_hive_verifier — validated empirically in PILOT11 pilot11_la_ruche_vault.lock.json at -0.014684 nats, PPL -1.458%, D0 -0.248%, PASS) into a single deterministic, stage-ratcheted end-to-end Gen-3 Multi-Hive Campaign Orchestrator: execute_gen3_five_direction_campaign(...) running D5 Byzantine multi-hive intake -> D3 Hungarian/Procrustes cross-arm fusion -> D2 Kronecker Riemannian P_0 transport -> D1 inter-round Royal-Jelly trophallaxis & QueenPheromoneDirective emission -> D4 Alveole mitosis + prose-Hessian 4-bit NF4 export under the 6,656 MiB consumer WDDM ceiling, accepting each stage iff Delta E < 0 and D0 <= +1.0% with per-stage atomic rollback and chained SHA-256 Merkle provenance.",
+        "Write tests/test_reine_cortex_gen3_orchestrator_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) end-to-end 5-direction synergy pipeline on a multi-hive MoE with 2 Byzantine peers + rotated cross-arm experts + corruptor Alveole proving D1-D5 synergy beats every partial ablation while enforcing D0 <= +1.0% and WDDM <= 6,656 MiB, (S2) per-stage ANSE ratchet rejecting a regressive single stage while retaining all beneficial stages, (S3) deterministic SHA-256 Merkle stage-chain reproducibility across repeated runs, (S4) full pipeline atomic rollback when every stage fails guard, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1076,
+      "head_sha": "12cbfb96e934643e7d5689fb7096b9885e7c8c49"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-50",
+      "title": "feat(swarm): multiscale spectral-anisotropy profiler and causal-vs-MLM WSP operator regime selector",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-50-multiscale-anisotropy-wsp-router",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/multiscale_spectral_anisotropy_router.py"
+      ],
+      "test_file": "tests/test_multiscale_spectral_anisotropy_router_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/multiscale_spectral_anisotropy_router.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'top1_energy_frac', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Crystallize the multi-scale empirical scaling law observed across PILOT3A/3B, PILOT9 (Qwen2.5-3B: top1_sv_energy_frac=0.6874, 60x self-suppressed outlier dims 1819/1874), PILOT12 (Qwen2.5-0.5B: top1=0.3481, 22x outlier dim 490, James-Stein rank-4 beating 1-DOF scalar 2.09x on confirm), and PILOT14 (ModernBERT-base bidirectional MLM: small masked-token probe overfitting D0 +1.025% FAIL) into a deterministic, training-free Multi-Scale Spectral-Anisotropy & Architecture Regime Router: (a) profile_hidden_spectral_anisotropy(hidden_states, norm_weights, *, architecture_kind='causal_lm', effective_tokens_per_split=0) quantifying top-1/top-8 SV energy fraction, massive-activation channel ratio & self-suppression factor, and probe tokens-per-DOF ratio; (b) select_wsp_operator_regime(profile, *, min_causal_tokens_per_dof=4.0, min_mlm_masked_tokens_per_dof=12.0) deterministically routing each model/probe into the mathematically safe regime ('james_stein_rank_k_fisher', 'folded_scalar_rmsnorm_only', 'p0_lora_plus_folded_norm', or 'abstain_insufficient_probe_tokens' for under-sampled MLM probes like PILOT14); and (c) execute_regime_routed_wsp_plan(...) running the selected safe operator under ANSE Delta E < 0 and D0 <= +1.0% with atomic bitwise rollback and canonical SHA-256 provenance receipt.",
+        "Write tests/test_multiscale_spectral_anisotropy_router_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) 0.5B moderate-anisotropy regime routing to James-Stein rank-k vs 3B extreme-anisotropy self-suppressed outlier regime routing safely to 1-DOF folded RMSNorm (replicating PILOT9/PILOT12), (S2) under-sampled bidirectional MLM regime mirroring PILOT14 cleanly routing to 'abstain_insufficient_probe_tokens' or 1-DOF scalar guard to prevent D0 > +1.0% failure, (S3) adequate-sample MLM/causal regime acceptance with verified ANSE Delta E < 0, (S4) ANSE Maximum Pain atomic bitwise rollback on guard breach, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1078,
+      "head_sha": "92504e1187a689310247ce8cd840c6ebfab8a779",
+      "pr_number": 1078
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-51",
+      "title": "feat(swarm): conditional convex P_0/OFC multi-adapter blender and signed-tau Base-vs-Instruct RLHF norm calibrator (PILOT15)",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-51-conditional-p0-ofc-adapter-calibrator",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/conditional_p0_ofc_adapter_calibrator.py"
+      ],
+      "test_file": "tests/test_conditional_p0_ofc_adapter_calibrator_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/conditional_p0_ofc_adapter_calibrator.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'general_drift_ratio', 'ofc_iou', 'anse_energy'), and zero network/subprocess calls.",
+        "Crystallize the PILOT15 real-weight discoveries on Qwen/Qwen2.5-0.5B-Instruct + 3 production LoRAs (locked vault pilot15_qwen25_05b_instruct_multi_adapter_vault.lock.json, -0.037132 nats, ECE -50.51%, D0 -1.67%, Layer-3 <1% OFC AUROC=0.8643 IoU=0.0000 vs massive activations, Instruct tau=0.94 < 1.0 vs Base tau=1.05 > 1.0): (a) diagnose_adapter_d0_alignment_and_ofc_overlap(...) auditing unguarded multi-adapter D0 drift and early-layer <1% OFC value-neuron vs massive-activation IoU confound; (b) compute_conditional_convex_p0_ofc_blend(delta_w, p0, ofc_indices, *, d0_drift_probe, trigger_threshold=0.005) applying lambda=0 (zero stripping) when multi-adapter transfer is benign/synergistic (D0 <= +0.5% as in PILOT15) and smoothly ramping convex null-space + OFC S_val protection (1-lambda)*delta_w + lambda*(delta_w @ P_0)_{S_val^perp} ONLY when unguarded grafting threatens D0 > trigger_threshold; and (c) calibrate_signed_tau_and_crossfit_js_norm(...) exploiting exact logit linearity L(tau, alpha)=tau*L_base+alpha*L_dw to automatically distinguish under-confident Base regimes (tau > 1.0) from over-confident RLHF/Instruct regimes (tau < 1.0, ECE -50%) inside ker(G_D0) intersect S_val^perp under ANSE Delta E < 0 and D0 <= +1.0% with atomic bitwise rollback and SHA-256 provenance receipts.",
+        "Write tests/test_conditional_p0_ofc_adapter_calibrator_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) benign synergistic multi-adapter regime (mirroring PILOT15) selects lambda=0 retaining full adaptation without unconditional P_0 stripping, (S2) hostile/forgetting adapter regime breaching D0 > +1.0% automatically activates convex P_0 + OFC S_val protection rescuing D0 <= +1.0% with 0.0 OFC neuron leak, (S3) signed-tau calibration distinguishes over-confident RLHF Instruct logits (tau < 1.0) from under-confident Base logits (tau > 1.0) while matching exact logit linearity to <1e-6, (S4) ANSE Maximum Pain atomic bitwise rollback on infeasible guard, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1083,
+      "pr_number": 1083,
+      "head_sha": "10f7449f"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-52",
+      "title": "feat(swarm): effective-DOF BIC/MDL complexity-penalized arm selector and two-stage variance-guarded James-Stein promoter (PILOT12 & PILOT16)",
+      "status": "in_pr",
+      "branch": "feat/neural-ctrl-dyn-52-effective-dof-bic-arm-selector",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/effective_dof_bic_arm_selector.py"
+      ],
+      "test_file": "tests/test_effective_dof_bic_arm_selector_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/effective_dof_bic_arm_selector.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'effective_dof', 'bic_penalty', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Crystallize the PILOT12 (Qwen2.5-0.5B) + PILOT16 (Qwen2.5-1.5B, locked vault 957932cc4a6fec6d...) empirical generalization discovery where unregularized Full-DOF (1,536 DOF) narrowly edged out CrossFit JS-Rank-4 (4 DOF) on selection by noisy 0.000287 nats (-0.008264 vs -0.007977) only to drop -25.6% on confirm (-0.006150, last place) while JS-Rank-4 retained 95.3% (-0.007602, #1 NLL and #1 ECE -39.21%): (a) compute_effective_dof_and_bic_penalty(arm_kind, *, rank_k=4, full_dim=1536, n_sel_tokens=5080, shrinkage_factors=None) computing effective degrees of freedom k_eff = sum(c_j) for James-Stein shrinkage arms vs full_dim for unregularized Full-DOF vs 1.0 for 1-DOF scalar and exact MDL/BIC complexity penalty (k_eff * log(n_sel_tokens)) / (2 * n_sel_tokens); (b) select_variance_guarded_champion(arm_selection_metrics, *, ece_weight=0.05, general_guard_rel=0.010, bootstrap_margin_z=1.0) applying BIC/MDL complexity penalization + paired selection-variance guard so high-DOF arms can only displace lower-DOF arms when their held-out improvement exceeds both complexity penalty and paired standard error; and (c) execute_verified_bic_promoted_wsp(...) wiring the promoter into an end-to-end ANSE Delta E < 0 + D0 <= +1.0% ratchet with atomic bitwise rollback and canonical SHA-256 provenance receipts.",
+        "Write tests/test_effective_dof_bic_arm_selector_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) PILOT16 replay scenario where Full-DOF edges JS-Rank-4 by 0.000287 nats on selection -> BIC/MDL complexity penalty cleanly promotes JS-Rank-4, achieving strictly deeper confirm NLL & ECE than unpenalized selection, (S2) genuine high-SNR regime where a higher-DOF arm beats lower-DOF by > BIC + SE margin and is lawfully promoted, (S3) effective-DOF shrinkage monotonicity (1-DOF scalar <= JS-Rank-4 sum(c_j) <= JS-Rank-8 <= Full-DOF) and zero-SNR contraction to scalar fallback, (S4) ANSE Maximum Pain atomic bitwise rollback on infeasible D0 guard, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1088,
+      "head_sha": "850404811d798bbbd9734537b3af835d8f87444c"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-53",
+      "title": "feat(swarm): zero-gradient NF4 Dettmers block64 + D4 Hessian-weighted SVD + <1% OFC FP16 + JS-Norm quantization recovery operator (PILOT17)",
+      "status": "in_pr",
+      "branch": "feat/neural-ctrl-dyn-53-nf4-d4-hessian-ofc-recovery",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/nf4_d4_hessian_ofc_quant_recovery.py"
+      ],
+      "test_file": "tests/test_nf4_d4_hessian_ofc_quant_recovery_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/nf4_d4_hessian_ofc_quant_recovery.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'bits_per_param', 'quant_loss_recovered_pct', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Crystallize the locked PILOT17 single-shot virgin vault breakthrough on 168-layer Qwen/Qwen2.5-0.5B-Instruct (pilot17_qwen25_05b_instruct_nf4_d4_ofc_vault.lock.json, SHA-256 31bf8c08d16f33d3..., PASS: -0.120909 nats vs Naive NF4, 76.32% of FP32->NF4 quantization loss recovered at 4.91 bpp / 0.3069x FP16, PPL -11.389%, ECE -48.48%, D0 -2.843%, 4/4 domains, 0.0 rollback error, 0 gradient steps): (a) quantize_dequantize_dettmers_nf4(weight, *, blocksize=64) exact 16-level NormalFloat4 block quantizer/dequantizer with exact bit/byte storage accounting; (b) protect_ofc_and_outlier_channels_fp16(weight_fp32, weight_nf4, protected_indices, *, mode='columns') restoring <1% OFC value-neuron + massive-activation outlier slices to FP16 precision while certifying matched-bit advantage over random 1% protection; (c) compute_d4_hessian_weighted_svd_residual(weight_fp32, weight_quant, diag_hessian, *, rank=16, eps=1e-6) computing exact closed-form diagonal-Hessian right-weighted thin SVD low-rank residual U_r @ V_r^T minimizing ||(W - W_q - U_r V_r^T) H^{1/2}||_F^2 strictly inside the <= 0.35x FP16 storage ceiling; and (d) execute_verified_nf4_d4_ofc_js_recovery(...) combining NF4 + <1% OFC FP16 + D4 Hessian SVD + final-norm JS-Norm calibration (|G_D0 @ dw| < 1e-6, 0.0 OFC leak) under ANSE Delta E < 0, D0 <= +1.0%, and <= 0.35x FP16 storage budget with exact bitwise rollback and canonical SHA-256 provenance receipt.",
+        "Write tests/test_nf4_d4_hessian_ofc_quant_recovery_scenarios.py with the AGPL-3.0 header (guarding optional gwaya import with try/except ImportError implementing both check_file and audit_python_code) achieving >= 95.0% standalone line coverage across 5 deterministic CPU scenarios (<5s runtime, NEVER setting COVERAGE_CORE=ctrace): (S1) synthetic anisotropic multi-layer transformer reproducing PILOT17 ordering (ARM5 NF4+D4+OFC+JS-Norm > ARM4 D4 SVD > ARM3 OFC+Outlier > ARM2 Random 1% > ARM1 Naive NF4) recovering >65% of NF4 quantization loss at <= 0.35x FP16 storage, (S2) OFC + massive-outlier <1% FP16 protection strictly beating matched-bit random 1% control on Hessian-weighted error and NLL, (S3) D4 Hessian-weighted SVD strictly beating unweighted SVD on anisotropic input curvature, (S4) ANSE Maximum Pain atomic bitwise rollback (0.0 max error) on storage-budget breach or D0 guard violation, and (S5) validation errors and security/stub/OwnerOrderGuardrail compliance gates."
+      ],
+      "pr": 1089,
+      "head_sha": "1d5fc0c4bd1de1cfe4a1898c5064c6d0d0298d8f"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-54",
+      "title": "feat(swarm): adaptive per-layer D4 Hessian-weighted SVD rank and <1% OFC bit-budget allocator (PILOT18)",
+      "status": "in_pr",
+      "branch": "feat/neural-ctrl-dyn-54-hessian-rank-budget-allocator",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/hessian_weighted_rank_budget_allocator.py"
+      ],
+      "test_file": "tests/test_hessian_weighted_rank_budget_allocator_scenarios.py",
+      "requirements": [
+        "Create src/hivemind/swarm/hessian_weighted_rank_budget_allocator.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit; use 'nll_mean', 'ece_value', 'bits_per_param', 'hessian_gain_ratio', 'general_drift_ratio', 'anse_energy'), and zero network/subprocess calls.",
+        "Crystallize the PILOT18 3x-scale (196-layer Qwen/Qwen2.5-1.5B) byte-matched ablation discoveries where (H18-A) <1% OFC+Outlier FP16 at 4.50 bpp recovers 17.5% of NF4 quantization loss (-0.016528 nats on confirm) while Random-1% FP16 regresses (+0.001289) and (H18-B) D4 Diagonal-Hessian SVD Rank-16 at 4.48 bpp recovers 59.81% of NF4 loss (-0.056365 nats confirm, 65.70% selection) while byte-matched Unweighted SVD Rank-16 regresses (+0.001199 confirm): (a) diagnose_hessian_vs_unweighted_svd_gain(weight_fp32, weight_nf4, diag_hessian, *, rank=16, eps=1e-6) computing exact Hessian-weighted residual error ||(E_q - R) H^{1/2}||_F^2 for both unweighted SVD and D4 Hessian-weighted SVD at matched byte cost, verifying strict Hessian dominance; (b) allocate_adaptive_layer_rank_and_ofc_budget(layer_specs, *, max_avg_bpp=4.80, candidate_ranks=(0, 8, 16, 32), ofc_channel_cap_frac=0.01) solving marginal-gain-per-byte greedy/Lagrangian rank + <1% OFC FP16 allocation across heterogeneous layers strictly within max_avg_bpp (<= 0.30x FP16); and (c) execute_verified_budgeted_hessian_recovery(...) enforcing ANSE Delta E < 0, D0 <= +1.0%, global bit budget <= max_avg_bpp, exact 0.0 bitwise rollback on violation, and canonical SHA-256 provenance receipt.",
+        "Write tests/test_hessian_weighted_rank_budget_allocator_scenarios.py with the AGPL-3.0 header (guarding optional gwaya imports with try/except ImportError), >=5 deterministic CPU scenarios (<10s runtime, torch.Generator().manual_seed(...)) verifying Hessian vs unweighted SVD dominance at identical bpp, strict <=max_avg_bpp budget conservation across heterogeneous layers, <1% OFC vs random-1% advantage, ANSE Delta E < 0 + D0 <= +1.0% gating with 0.0 atomic rollback, and canonical SHA-256 receipt tamper rejection at >=95.0% standalone line coverage.",
+        "Update docs/NEURO_CONTROLLER_ROADMAP.md and docs/NEURO_CONTROLLER_IMPLEMENTATION_PLAN.md with NEURAL-CTRL-DYN-54 and latest PILOT18 empirical receipts."
+      ],
+      "pr": 1090,
+      "head_sha": "0c7221a36d6a5d9e02664b99823425de31baddd4"
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-55",
+      "title": "feat(swarm): Hessian-OFC Jensen-Shannon trust-region and domain-Pareto gain governor (PILOT14 & PILOT18)",
+      "status": "in_pr",
+      "branch": "feat/neural-ctrl-dyn-55-hessian-ofc-js-pareto-governor",
+      "pr": 1094,
+      "head_sha": "ec932b9a28e9c8ea2505cace1d52803346b9c908",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/hessian_ofc_js_pareto_governor.py"
+      ],
+      "test_file": "tests/test_hessian_ofc_js_pareto_governor_scenarios.py",
+      "requirements": [
+        "Create cleanroom module src/hivemind/swarm/hessian_ofc_js_pareto_governor.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars (plus optional SPDX-License-Identifier: AGPL-3.0-or-later), using strictly Python standard library and numpy (zero external network calls, zero subprocess calls, zero GPU/CUDA dependencies, zero stubs, zero forbidden patterns such as JSON key 'score' with a digit, 0.00 EUR / 0.00 USD).",
+        "Implement immutable dataclasses DomainEvalMetrics, HessianOFCConfig, and GovernorDecisionReceipt (with deterministic SHA-256 canonical JSON receipt digest for vault/summary auditability, bridging missing summary telemetry cleanly without touching pilot directories).",
+        "Implement compute_hessian_ofc_gain(hessian_diag, lambda_u) computing closed-form rank-d Optimal Feedback Control shrinkage factors h_i / (h_i + lambda_u) with strict positivity/PSD validation, spectral clipping into [0.0, 1.0], and effective degrees-of-freedom trace tr(K_ofc).",
+        "Implement numerically stable jensen_shannon_divergence_probs(p_base, p_cand) in nats bounded in [0.0, ln(2)] and compute_js_trust_scale(js_div, tau_js) returning min(1.0, sqrt(tau_js / max(js_div, 1e-12))) to enforce logit-distribution stability and ECE non-inflation.",
+        "Implement evaluate_pareto_domain_gate(domains, max_domain_rel_regression, min_agg_dnll, max_dece) enforcing multi-domain dominance (4/4 domain pass criterion as in PILOT18) and catching single-domain regressions (such as PILOT14 ModernBERT d0 +1.03% / cand_nll 1.2750 > 1.2749) with exact per-domain relative delta diagnostics.",
+        "Implement govern_low_rank_actuation(...) combining rank-d (d=4 default) Hessian-OFC gain scaling, JS-divergence trust-region normalization, optional deterministic alpha-backtracking line search over candidate convex interpolants, PPL percent delta (exp(dNLL) - 1) * 100, quantization recovery ratio (nll_quant - nll_cand) / max(nll_quant - nll_fp16, eps), and structured LOCKED_PASS vs HONEST_FAIL receipt emission (with atomic zero-actuation veto on Pareto failure).",
+        "Create deterministic CPU test suite tests/test_hessian_ofc_js_pareto_governor_scenarios.py with the AGPL-3.0 header (guarding optional gwaya imports with try/except ImportError, NEVER setting COVERAGE_CORE=ctrace) executing in <10s on CPU with >=95.0% standalone line coverage on src/hivemind/swarm/hessian_ofc_js_pareto_governor.py, covering 5 explicit scenarios: (S1) PILOT18-calibrated NF4 d=4 Hessian-OFC + JS-Norm 4/4 domain LOCKED_PASS reproduction (dNLL ~= -0.073691, -7.104% PPL, 74.34% recovery, -9.06% ECE); (S2) PILOT14-calibrated ModernBERT d0 +1.03% regression & 1.2750 vs 1.2749 NLL HONEST_FAIL veto to zero actuation; (S3) High JS-divergence spike triggering continuous sqrt(tau_js / JS) trust-region damping and alpha-backtracking recovery; (S4) Degenerate/near-singular Hessian curvature (h_i -> 0 vs h_i >> lambda_u) verifying exact spectral bounds and zero NaN/Inf propagation; (S5) Invalid input invariants (negative curvature, mismatched probability simplexes, empty domain list), deterministic SHA-256 receipt idempotence, and security/stub compliance gates.",
+        "Update docs/NEURO_CONTROLLER_ROADMAP.md and docs/NEURO_CONTROLLER_IMPLEMENTATION_PLAN.md with NEURAL-CTRL-DYN-55 and latest PILOT18 empirical receipts, preserving all prior NEURAL-CTRL-DYN-* IDs and strictly NOT modifying ROADMAP.md, pyproject.toml, .github/workflows/, src/hivemind/security/, src/hivemind/cli/community_orchestrator.py, or any claimed other-workflow file."
+      ]
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-56",
+      "title": "feat(swarm): Pareto-Barrier James-Stein Optimal Feedback Controller for NF4+D4 quantization recovery and anchor-drift guarding (PILOT14 & PILOT18)",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-56-pareto-js-ofc",
+      "pr": 1099,
+      "head_sha": "4221ab686113ed2289c4dbad46601cc2d8e0f5cc",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/pareto_js_ofc_controller.py"
+      ],
+      "test_file": "tests/test_pareto_js_ofc_controller_scenarios.py",
+      "requirements": [
+        "Create cleanroom module src/hivemind/swarm/pareto_js_ofc_controller.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars (plus optional SPDX-License-Identifier: AGPL-3.0-or-later); pure Python 3.11+ cleanroom implementation with zero external network calls, zero subprocess calls, zero GPU dependencies, zero stubs, zero forbidden patterns (never emit JSON key 'score' with a digit), and 0.00 EUR / 0.00 USD cost.",
+        "Implement positive-part precision-weighted James-Stein multi-domain estimator (p >= 3 domains, explicitly supporting p=4 domains as in PILOT18) with degenerate/zero-dispersion guard and analytical Stein unbiased risk estimate (SURE) reduction diagnostics.",
+        "Implement backward discrete-time Riccati recursion and Optimal Feedback Control (OFC) law u_t* = -K_t x_t coupled with NF4+D4 quantization-budget scaling (footprint_ratio <= 0.30x FP16 reference, quantization recovery ratio eta_rec computation, and perplexity delta conversion exp(dNLL) - 1).",
+        "Implement closed-form Control Barrier Function (CBF) active-set projection over joint safety constraints (D0 <= 0.0 anchor drift guard, dECE <= 0.0 calibration guard, worst-domain dNLL_d <= 0.0 domain-uniformity guard) to mathematically eliminate PILOT14-class calibration/anchor-drift decoupling with deterministic rollback=0.0 fallback.",
+        "Implement deterministic SHA-256 vault receipt synthesizer capable of verifying and locking pilots_offload raw arm telemetry (e.g., sha 57ec031a without summary.json) into canonical immutable audit records.",
+        "Deliver 5 deterministic CPU-only (<10s total runtime) pytest scenarios in tests/test_pareto_js_ofc_controller_scenarios.py with the exact AGPL-3.0 copyright header (guarding optional gwaya imports with try/except ImportError, NEVER setting COVERAGE_CORE=ctrace) achieving >=95.0% standalone line coverage on src/hivemind/swarm/pareto_js_ofc_controller.py: (S1) PILOT18 Qwen2.5-1.5B NF4+D4+OFC+JS 4/4-domain Pareto lock & 74.34% quant recovery reproduction, (S2) PILOT14 ModernBERT D0=+1.025% / ECE=-29.57% Honest FAIL barrier interception & safe guard_ok=false classification, (S3) James-Stein p=4 vs p<3 boundary & zero-variance collinearity stability, (S4) Active CBF half-space projection rescuing marginal anchor drift into zero-rollback (rollback=0.0) feasibility, and (S5) Summary-less pilots_offload deterministic SHA-256 receipt synthesis and tamper rejection.",
+        "Update docs/NEURO_CONTROLLER_ROADMAP.md and docs/NEURO_CONTROLLER_IMPLEMENTATION_PLAN.md with NEURAL-CTRL-DYN-56 and latest PILOT18 empirical receipts (preserving all prior NEURAL-CTRL-DYN-* IDs), and strictly avoid touching scripts/noel_idle_resume_service.py, ROADMAP.md, pyproject.toml, .github/workflows/, src/hivemind/security/, and src/hivemind/cli/community_orchestrator.py."
+      ]
+    },
+    {
+      "id": "NEURAL-CTRL-DYN-57",
+      "title": "feat(swarm): Hessian OFC with Discrete Control Barrier Function D0 anchor guard and curvature-weighted NF4 residual controller (PILOT14 & PILOT18)",
+      "status": "merged",
+      "branch": "feat/neural-ctrl-dyn-57-hessian-ofc-cbf-nf4",
+      "pr": 1101,
+      "head_sha": "fe7e45171db702c7685def289121031ca6724d39",
+      "touches_gateway": false,
+      "target_files": [
+        "src/hivemind/swarm/hessian_ofc_cbf_nf4_controller.py"
+      ],
+      "test_file": "tests/test_hessian_ofc_cbf_nf4_controller_scenarios.py",
+      "requirements": [
+        "Create cleanroom module src/hivemind/swarm/hessian_ofc_cbf_nf4_controller.py with the exact AGPL-3.0 copyright header ('# Copyright (c) 2024-2026 Xavier Callens / Project HiveMind. Licensed under the AGPL-3.0.') in the first 300 chars, using only the Python standard library and NumPy (zero GPU requirement, zero external network calls, zero subprocess calls, zero stubs, zero forbidden patterns such as JSON key 'score' with a digit, 0.00 EUR / 0.00 USD cost).",
+        "Provide canonical 16-level NormalFloat (NF4) blockwise quantizer/dequantizer (block_size configurable, default 64, handling non-divisible dimensions cleanly) and curvature-weighted Voronoi centroid rounding to eliminate dead-zone quantization bias on the quantization residual delta_NF4 = Q_NF4(W) - W.",
+        "Implement PSD-projected multi-domain (K >= 1, default K=4 domains D0..D3) diagonal-plus-low-rank Gauss-Newton Hessian Optimal Feedback Control (OFC) with empirical Bayes James-Stein ridge shrinkage (lambda_JS) minimizing J(u) = (1/2) sum_k alpha_k (delta_NF4 + u)^T H_k (delta_NF4 + u) + (lambda_JS / 2) ||u||_2^2 subject to the D0 Discrete-Time Control Barrier Function (DCBF) invariant h_0(u) = eps_D0 - (1/2)(delta_NF4 + u)^T H_0 (delta_NF4 + u) >= (1 - gamma_CBF) h_0(0) (gamma_CBF in (0, 1]), via closed-form KKT duality u*(mu) = -(sum_k alpha_k H_k + mu H_0 + lambda_JS I)^{-1} (sum_k alpha_k H_k + mu H_0) delta_NF4 solved by safeguarded Newton-bisection on the monotone secular equation phi(mu) = (1/2)(delta_NF4 + u*(mu))^T H_0 (delta_NF4 + u*(mu)) - bar_eps_D0 = 0 so d0_drift <= eps_d0 (guard_ok=True, preventing PILOT14 +1.03% anchor drift).",
+        "Include bit-exact reversible weight/scale vault snapshot journaling (verifying rollback_err == 0.0 via exact array equality on automatic rollback when a guard breach occurs) and deterministic canonical SHA-256 lock and summary receipt generation (bridging summary-less pilots_offload vault telemetry such as pilot18 sha 57ec031a without touching pilot archive directories).",
+        "Implement tests/test_hessian_ofc_cbf_nf4_controller_scenarios.py with the exact AGPL-3.0 copyright header (guarding optional gwaya imports with try/except ImportError, NEVER setting COVERAGE_CORE=ctrace) executing 5 deterministic fixed-seed CPU scenarios in <10s with >=95.0% standalone line coverage on src/hivemind/swarm/hessian_ofc_cbf_nf4_controller.py: (S1) nominal 4-domain PILOT18-regime >=74.34% quantization loss recovery across 4/4 domains, (S2) adversarial cross-domain conflict triggering active DCBF dual mu > 0 to block PILOT14-style >1.0% D0 anchor drift, (S3) rank-deficient/zero Hessian & outlier stability under empirical Bayes James-Stein shrinkage, (S4) guard breach automatic bit-exact rollback (rollback_err == 0.0) + deterministic SHA-256 lock/summary receipt verification & tamper detection, and (S5) NF4 Voronoi midpoint tie-breaking, strict input validation error paths, and security/stub/OwnerOrderGuardrail compliance gates.",
+        "Update docs/NEURO_CONTROLLER_ROADMAP.md and docs/NEURO_CONTROLLER_IMPLEMENTATION_PLAN.md with NEURAL-CTRL-DYN-57 and latest PILOT18 empirical receipts (preserving all prior NEURAL-CTRL-DYN-* IDs), and strictly avoid modifying root ROADMAP.md, pyproject.toml, .github/workflows/, src/hivemind/security/, src/hivemind/cli/community_orchestrator.py, and all claimed other-workflow files."
+      ]
+    }
+  ]
+}

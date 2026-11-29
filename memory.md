@@ -657,3 +657,14 @@ Fully implemented, documented (`docs/ANTIGRAVITY_HARNESS.md`), and tested (`test
 - **`GOAL-HLAYA-MOE-ARCHITECTURE` CONVERGED (`8/8` slices, `0` retries, Tesla T4 CUDA + Gemini 4 Carbon `APPROVED`):**
   - Sprints 2–4 landed in `sub_projects/hivemind-hlaya-moe/`: H-Net `(3,3)-DC` (`500/500` Hypothesis causality, `0.0` leak), Appendix F distillation (`11.22 GiB <= 15.2 GiB`), `OpenLaya` (`p99 = 1.015 ms` T4 CUDA / `1.647 ms` CPU `<< 35 ms`) + `DeepSeek` DAG + Latent MCTS, 4 QLoRA MoEs (`6.88 GiB <= 7.20 GiB`, `86.18%` WAN FP8 reduction, `DiLoCo` INT8), StrongGravity Tri-Axial Gate (`100%` `31/31` Lean 4 + `nanoda` soundness, `100%` `100/100` semantic drift recall, `100%` `100/100` physical vacuity detection), Cloud Run `min_replicas = 0`, `0` orphan Spot GPUs (`$0.00/hr` idle).
   - Verified `21/21` Cargo + `49/49` local pytest + `4/4` Tesla T4 CUDA pytest + `hlaya-ast-guard` `0` violations across `50` files; `t4_agy_dispatcher.py` hardened (`4/4` live Tesla T4 CUDA dispatches `ok=True` across Sprints 3–4).
+
+---
+
+## 13. v14.17.0 — Overnight Tiered Autonomy Convergence, Complete Durability Ledgers & Parallel Memory Sync (2026-11-29)
+
+- **Durable Autonomy Ledgers & Plans Synced (`19` files under `.agents/autonomy/`, `0` secrets):**
+  - Published `PILOT1_WSP_ALPHAEDIT_spec.json`, `PILOT13_BRAIN_REWARD_SUBSYSTEM_spec.json`, `neural_control_backlog.json`, `noel_improvement_backlog.json`, `daily_roadmap_paper_backlog.json`, `goal_loop_runs.jsonl`, `model_tier_telemetry.jsonl`, `neural_control_runs.jsonl`, `noel_improvement_runs.jsonl`, `daily_roadmap_paper_runs.jsonl`, `plan_adoption_noel_2026.md`, `plan_auto_open_weight_hivemind.md`, `plan_daily_roadmap_paper_chantiers.md`, `plan_pilot1_alphaedit_c2_b3.md`, and updated `goals.json` alongside existing `hlaya_moe_*`, `t4_agy_dispatch_telemetry.jsonl`, and `patches/hivemind_ci_swarm_tests_unblock.patch`.
+- **Overnight HiveMind Tiered Cron Outcomes (`Gemini 4 Carbon / Neon / Hydrogen / Flash-Lite`):**
+  - Merged `6` verified owner PRs on `xaviercallens/HiveMind` `main`: `#1099` (`NEURAL-CTRL-DYN-56`, `21dfa0d8`), `#1101` (`NEURAL-CTRL-DYN-57`, `34549461`, `61`st NeuroController Code PR), `#1087` (`DAILY-C1-S3`, `ea10e49e`), `#1092` (`f4e63082`), `#1097` (`961c1b12`), and `#1102` (`8c4cbff1`, `28` tests / `99%` cov).
+  - Fixed PR `#1100` deterministic `ScaleReadinessModules` reload identity test (line 569; `11` cross-suite tests passing, `96.92%` cov) and rebased active owner PRs onto `origin/main` (`8c4cbff1`) under `callensxavier@gmail.com` (`0` security findings).
+  - Verified full `AutoevolveAI v14.17.0` quality gates: `75` autonomy/harness/performance pytest passed, Lean 4 `lake build` (`8,829` ANSE + `5` H-Laya jobs), `21/21` Cargo `--release`, `hlaya-ast-guard` (`50` files, `0` violations), `49/49` H-Laya-MoE pytest, and parallel Redis STM/LTM + ChromaDB sync via `scripts/run_cron_memory_sync.sh`.

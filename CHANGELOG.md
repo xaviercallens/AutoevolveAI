@@ -2,6 +2,15 @@
 
 All notable changes to AutoevolveAI / SuperGravity are documented here.
 
+## [14.16.0] — H-Laya-MoE Complete 4-Sprint / 8-Slice Convergence (Tesla T4 CUDA + Gemini 4 Carbon APPROVED) (2026-11-29)
+
+- **H-Laya-MoE Sprints 2–4 Shipped (`sub_projects/hivemind-hlaya-moe/`, `GOAL-HLAYA-MOE-ARCHITECTURE` → `completed`):**
+  - **Sprint 2 (`HLAYA-S2-01`, `HLAYA-S2-02`):** PyTorch H-Net `(3,3)-DC` causal byte-level dynamic chunking (`500/500` `Hypothesis` causality tests, `0.0` future gradient leak, Lean 4 compression `[6.5, 8.0]` bytes/chunk), Appendix F distillation (`11.22 GiB <= 15.2 GiB` peak), and `mcp-vram-telemetry` SHA-256 profiler (`6.88 GiB <= 7.20 GiB`).
+  - **Sprint 3 (`HLAYA-S3-01`, `HLAYA-S3-02` — Tesla T4 CUDA `ok=True`, Gemini 4 Carbon `APPROVED`):** System 1 `OpenLaya` (`p99 = 1.647 ms` CPU / `1.015 ms` T4 CUDA `<< 35 ms`) + System 2 `DeepSeek` DAG + Latent MCTS, 4 federated QLoRA MoE pools (`r=32, α=64`, `614.68 µs` hot-swap), `HiveChunkPacket` FP8/QUIC bridge (`86.18%` WAN byte reduction, `cosine=0.999681`), and `DiLoCo` INT8 (`3.9993x` compression, BOINC SHA-256 ledger).
+  - **Sprint 4 (`HLAYA-S4-01`, `HLAYA-S4-02` — Tesla T4 CUDA `ok=True`, Gemini 4 Carbon `APPROVED`):** StrongGravity Tri-Axial Gate (`100%` `31/31` Lean 4 + Rust `nanoda` soundness, `100%` `11/11` adversarial block, `100%` `100/100` Type I semantic drift recall, `100%` `100/100` Type II physical vacuity detection), `wf4` E2E benchmark (`49/49` local pytest + `4/4` T4 CUDA pytest + `21/21` Cargo + `0` stub violations across `50` files), Cloud Run scale-to-zero (`min_replicas = 0`, `0` orphan Spot GPUs, `$0.00/hr` idle).
+- **Lease-Safe Remote GPU T4 `agy` Dispatcher Hardening (`.agents/workflows/t4_agy_dispatcher.py`, `hlaya_moe_sprint_loop_workflow.py`):**
+  - Fixed `-p "$PROMPT_TEXT"` CLI ordering and pinned the T4 CUDA venv (`/mnt/disks/disk-socrateai-local-1/offload_from_boot/autoevolve-venv/bin/python3.11`), achieving `4/4` live Tesla T4 remote `agy` CUDA dispatches (`ok=True`) across Sprints 3–4.
+
 ## [14.15.0] — H-Laya-MoE Architecture, Gemini 4 Tiered Autonomy & Lease-Safe GPU T4 AGY Dispatch (2026-11-28)
 
 - **H-Laya-MoE Architecture & Sprint 1.1 Rust Workspace (`sub_projects/hivemind-hlaya-moe/`, `docs/specs/H_LAYA_MOE_ARCHITECTURE_SPEC.md`, `ROADMAP.md` Phase 6):**

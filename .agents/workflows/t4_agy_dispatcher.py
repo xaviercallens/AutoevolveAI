@@ -332,12 +332,12 @@ fi
 mkdir -p {shlex.quote(REMOTE_WORKSPACE)}
 cd {shlex.quote(REMOTE_WORKSPACE)}
 PROMPT_TEXT="$(python3 -c 'import base64; print(base64.b64decode("{prompt_b64}").decode("utf-8"), end="")')"
-ARGS=(-p --model {shlex.quote(model)} --disable-slash-commands --output-format json --print-timeout {int(timeout_seconds)}s)
+ARGS=(-p "$PROMPT_TEXT" --model {shlex.quote(model)} --mode auto --disable-slash-commands --output-format json --print-timeout {int(timeout_seconds)}s)
 if [ -n "{schema_b64}" ]; then
   SCHEMA_TEXT="$(python3 -c 'import base64; print(base64.b64decode("{schema_b64}").decode("utf-8"), end="")')"
   ARGS+=(--json-schema "$SCHEMA_TEXT")
 fi
-{shlex.quote(agy_bin)} "${{ARGS[@]}}" "$PROMPT_TEXT"
+{shlex.quote(agy_bin)} "${{ARGS[@]}}"
 """
     script_b64 = base64.b64encode(remote_script.encode("utf-8")).decode("ascii")
     cmd = _ssh_cmd(

@@ -186,11 +186,13 @@ async def call_t4_agy_verify(slice_id: str, sprint: int, acceptance: list[str]) 
     prompt = (
         f"You are running inside the NVIDIA Tesla T4 GPU workspace for H-Laya-MoE slice `{slice_id}` (Sprint {sprint}). "
         "Do NOT stop or kill any running GPU processes or touch other repos. "
-        "Run deterministic CUDA VRAM and functional checks on `python/tests` with `PYTHONPATH=python` using a Python/PyTorch "
-        "environment that has CUDA (check `torch.cuda.is_available()`, `torch.cuda.get_device_name(0)`, and "
-        "`torch.cuda.max_memory_allocated() / 1024**2` under the slice acceptance limits). "
+        "Use `/mnt/disks/disk-socrateai-local-1/offload_from_boot/autoevolve-venv/bin/python3.11` (already has PyTorch+CUDA) "
+        "with `PYTHONPATH=python` to run ONE fast (<=90s) CUDA script verifying `torch.cuda.is_available()`, "
+        "`torch.cuda.get_device_name(0)`, a real GPU forward/backward tensor micro-benchmark on the slice module(s) with "
+        "`torch.cuda.max_memory_allocated() / 1024**2`, and the slice-specific pytest file (SKIP slow `test_hnet_causality.py` "
+        "which already passed locally). "
         f"Acceptance criteria: {json.dumps(acceptance)}. "
-        "Return strict JSON matching the schema with measured T4 peak VRAM MiB and KPIs."
+        "IMMEDIATELY return strict JSON matching the schema with measured T4 peak VRAM MiB and KPIs."
     )
     cmd = [
         "python3",

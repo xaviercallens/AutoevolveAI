@@ -9,7 +9,7 @@ This repo supports two agent environments side by side:
 | MCP | `.antigravity/mcp_config.json` | `.mcp.json` (same `mcp_guard_server.py`) |
 | Guards | `.antigravity/hooks/hardened_gate.py` | `.claude/hooks/*.py` (PreToolUse / PostToolUse) |
 
-Each environment normally leaves the other's config directory alone; change it only when the user asks. Branch `antigravity` is the integration branch for Antigravity-driven work. Specialized agent skills live in `.agents/skills/` (`mathematics-symbolic-prover`, `computational-physics-engine`, `high-performance-numeric-kernels`, `strong-gravity-coding-assistant`, `anse-evolution-lab`, `phd-multidisciplinary-benchmark`, `supergravity-guard`).
+Each environment normally leaves the other's config directory alone; change it only when the user asks. Branch `antigravity` is the integration branch for Antigravity-driven work. Specialized agent skills live in `.agents/skills/` (`jepa-leanlm-prover`, `mathematics-symbolic-prover`, `computational-physics-engine`, `high-performance-numeric-kernels`, `strong-gravity-coding-assistant`, `anse-evolution-lab`, `phd-multidisciplinary-benchmark`, `supergravity-guard`).
 
 ## Shared engineering rules
 Follow `.antigravity/rules.md`. The essentials:
@@ -56,7 +56,7 @@ Read `LL.md` before starting research or proving work. Non-negotiables:
 - Lean verification goes through `anse/formal/lean_runner.py` only: compile + `#print axioms`, `sorryAx` rejected, axiom whitelist `{propext, Classical.choice, Quot.sound}`. `sorry` and smuggled axioms both exit 0.
 - Never emit `import Mathlib` — the local build is partial. Pin imports to built modules (header of `formal/ANSE/MasterMathTribunal.lean` is known-good).
 - Every experiment runs a positive and a negative control before its numbers are reported.
-- Prover: `DeepSeek-Prover-V2-7B` via Ollama (plain completion prompt). Goedel-Prover needs its chat template first. One model fits the T4; don't interleave embedding jobs with prover jobs.
+- Prover (Option B — `jepa-leanlm-prover` skill): Use `jepa-leanlm:latest` (`DeepSeek-Prover-V2-7B-GGUF:Q8_0`) via local Ollama (`http://127.0.0.1:11434/api/generate`) with `"raw": True`, `"num_gpu": 26`, `"num_ctx": 2048` (preserving `>= 5,500 MiB` free Tesla T4 VRAM), a `:= by\n  ` completion prefix, and top-3 `J_pairs` retrieved premises via `python -m anse.formal.jepa_leanlm_prover --prove "<signature>"` or `POST http://127.0.0.1:8094/v1/jepa/prove` (`"use_ollama": true`). Every synthesized proof is audited by the `J_stp` Tri-Axial Epistemic Trap Gate and `anse/formal/lean_runner.py`. Goedel-Prover needs its chat template first. One model fits the T4; don't interleave embedding jobs with prover jobs.
 - Number theory ground truth: PARI/GP + Sage, never hand-rolled arithmetic.
 - Every LLM call is logged (APIExtractor default-ON → JSONL + Redis + Chroma `llm_calls`). Training rows need real verdicts; `scripts/ltm_learning_mix.py` enforces the ≤30% dilution cap for unverified signal.
 - Simulated agents (stubs returning canned results) are banned; a stage that cannot run reports BLOCKED.

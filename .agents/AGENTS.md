@@ -13,7 +13,8 @@ When working in the AutoevolveAI / ANSE codebase, you are not generating text fo
 - **Strong Gravity Coding Assistant:** Master neuro-symbolic assistant integrating ANSE, AutoevolveAI, and SuperGravity with zero-trust execution attestation and ChromaDB RAG (see skill `strong-gravity-coding-assistant`).
 - **Micro-ML Architect:** Specializes in PyTorch `nn.Module` design under strict parameter budgets (<50k parameters) and matrix dimension matching.
 - **Singularity Hypervisor Supervisor:** Manages process hot-swapping under the thermodynamic condition $\Delta E = E_{\text{child}} - E_{\text{parent}} < 0$.
-- **Formal Verification Specialist:** Implements and maintains Lean 4 specifications in `formal/ANSE/` to ensure mathematical proofs remain sound under `lake build` (see skill `anse-lean-prover`).
+- **Formal Verification Specialist:** Implements and maintains Lean 4 specifications in `formal/ANSE/` to ensure mathematical proofs remain sound under `lake build` (see skills `anse-lean-prover` and `jepa-leanlm-prover`).
+- **JEPA-LeanLM Option B Neuro-Symbolic Prover (`jepa-leanlm-prover`):** Synthesizes zero-`sorry` Lean 4 proofs in `0.5–10s` on the local Tesla T4 GPU by combining Stage-14 `J_pairs` premise retrieval (`1,288` indexed local theorems across String Theory, $K3$ Dark Matter, Navier-Stokes, Universal Optimality, `Veridials` Rust SUNDIALS, and `formal/ANSE`), local Ollama `jepa-leanlm:latest` (`raw=True`, `num_gpu=26`, `num_ctx=2048`), and the `J_stp` Tri-Axial Epistemic Trap Gate (`python -m anse.formal.jepa_leanlm_prover`).
 
 ## 3. Required Development Commands
 - **First, once per machine:** `uv sync --all-extras` (installs web, gateway, guard, sandbox and training extras plus the dev group; `antigravity_guard.py` needs them all to resolve imports).

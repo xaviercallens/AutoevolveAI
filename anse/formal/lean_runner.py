@@ -938,7 +938,7 @@ class LeanKernelVerifier:
         seen: dict[str, str] = {}
         collisions: list[str] = []
         for entry in loaded:
-            for name in entry["declared"]:  # type: ignore[union-attr]
+            for name in entry["declared"]:  # type: ignore[union-attr,attr-defined]
                 owner = seen.get(name)
                 if owner is not None and owner != entry["id"]:
                     collisions.append(f"{name!r} declared by both {owner!r} and {entry['id']!r}")
@@ -999,7 +999,7 @@ class LeanKernelVerifier:
                 )
                 axiom_lines.extend(
                     f"#print axioms {defeq_theorem_name(name)}"
-                    for name in entry["obligations"]  # type: ignore[union-attr]
+                    for name in entry["obligations"]  # type: ignore[union-attr,attr-defined]
                 )
             combined = (
                 "\n".join(imports) + "\n\n"
@@ -1021,7 +1021,7 @@ class LeanKernelVerifier:
                 cand_id = str(entry["id"])
                 obligations = entry["obligations"]  # type: ignore[assignment]
                 ok = True
-                for thm_name in obligations:  # type: ignore[union-attr]
+                for thm_name in obligations:  # type: ignore[union-attr,attr-defined]
                     r = by_name.get(defeq_theorem_name(thm_name))
                     # No row at all means the obligation was never elaborated, so
                     # it is unchecked and must fail -- never pass by omission.
